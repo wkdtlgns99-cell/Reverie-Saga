@@ -1,7 +1,7 @@
 # Reverie Saga — Session Handoff
 
 
-Updated:2026-11-08 | Resume context only;[BACKLOG](BACKLOG.md) owns task states.
+Updated:2026-11-20 | Resume context only;[BACKLOG](BACKLOG.md) owns task states.
 Current workspace `C:\ReverieSaga` (canonical MASTER location);reference `C:\Quilltale` is read-only.
 Observed current checkout:`C:\Reverie Saga`;run commands in the actual checkout.
 
@@ -14,6 +14,28 @@ Observed current checkout:`C:\Reverie Saga`;run commands in the actual checkout.
 5. Latest user request governs scope. No automatic next task,agent,publication,remote administration or checkpoint waiver.
 
 ## Checkout and Local Work
+
+Asset intake and reacquisition: [Reverie Saga asset library](docs/ASSET_LIBRARY.md).
+
+MOUNTAIN_VILLAGE2026-11-30: The existing Unity village uses prefab-based shop and smithy visuals, a fixed right-oblique camera, and a gray rock-and-iron dungeon entrance. Unity locally rendered walking and the authored same-map ambush through the actual village bridge. The local eight-direction resident sheets are license-restricted. The public checkout falls back to distributable sprites. See the [asset library](docs/ASSET_LIBRARY.md) for sources and local-only art.
+
+ADVENTURER_SWORD2026-11-21: Enable **금발 모험가 · 검 휘두르기** in the 2D stone room presentation lab and select **검 · 베기**. The eight-sprite atlas and slash render passed a Unity graphics batch. [Art and verification](2D-Sprites/SpriteCook-Blond-Adventurer/manifest.md#unity-verification).
+
+COMBAT_PRESENTATION_LAB2026-11-21: Use **Reverie → 2D 석굴 전투 연출 테스트** to repeat attacks, spells and guard retaliation with the existing sprite art and local effects. Editor assembly compilation passed. Interactive Unity verification is pending.
+
+PRESENTATION_PLAN2026-11-21: Continue from the [local asset loading and shared lighting plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md) when authorized.
+
+PROGRESSION2026-11-21: The director selected direct walking through connected areas for Reverie Saga. See [backlog](BACKLOG.md#current-delivery).
+
+VILLAGE_ART_HOLD2026-11-21: The director paused village art and map remodeling because the mixed pixel densities break visual cohesion. Use only director-designated assets when that work resumes. See [backlog](BACKLOG.md#current-delivery).
+
+ENVIRONMENT2026-11-21: **Reverie → 마을 걷기** uses animated 2D player sprites within a 3D village, with signed buildings, a market merchant and a visible smith by the forge. **Reverie → 2D 석굴 전투** uses the existing Torpil sheets and slash on a remade stepped stone chamber. The current editor verified walking, reaching the market, rendering both areas and the combat turn sequence. The legacy dungeon retains its Y Bot rig. [Environment receipt](docs/reviews/RS-OWN-ENVIRONMENT_REMODEL_EXECUTION.md#village-sprite-and-masonry-pass).
+
+LOCAL_2D_SLICE2026-11-21: **Reverie → 2D 석굴 전투** opens a native sprite trial using the existing guard rules and Basic Slash Blue particle effect. The visible editor confirmed attack, hit, guard retaliation and player turn return. The supplied PixelLab still is an optional guard skin. [Assets and verification](docs/reviews/RS-OWN-DUNGEON_2D_EXECUTION.md).
+
+DIRECTOR_DIRECTION2026-11-20: Current Reverie Saga is moving to 2D sprites. Use the [future 3D game handoff](docs/FOLLOW_UP_3D_GAME_HANDOFF.md) to recover the prior approach, prototype scope and local dependencies for a separate project. This records the direction and preservation memo. The 2D sprite and node implementations have yet to begin.
+
+CURRENT_RESUME2026-11-20: The director deferred further VFX work and requested a session checkpoint. Local HEAD is `2acbbb9` (merged loadout PR76). Attack VFX and four combat spells are implemented and locally accepted but remain uncommitted and unpublished; do not mistake them for GitHub main content. Full local regression passed 4100 tests in 2288.51 s (`tmp/dungeon-elements/full-tests.log`). Native captures verified distinct ice/fire/wind casting gestures, effects and committed HP 3 → 1. See [element receipt](docs/reviews/RS-OWN-DUNGEON_ELEMENTS_EXECUTION.md); the shown recording is `tmp/dungeon-elements/elements.gif`. Imported assets remain in the ignored `clients/unity/Assets/Reverie/LocalVillageArt/DungeonVfx` tree, with original archives under `%APPDATA%/Unity/Asset Store-5.x`; neither assets nor temporary captures are backed up by Git. The director expects to work on this home computer for now. RS-OWN-NEXT remains a proposal, without a concrete approved next order. Resume from these files and the existing dirty checkout; this checkpoint authorizes no new implementation or publication.
 
 LATEST_PRODUCT_DIRECTION2026-11-05:director approved Option C (complete authored base game,optional free-form NPC dialogue),API payment/access HOLD. Finish transport acceptance/PR/main synchronization FIRST,then actual data ownership A–J review and ranked proposals;no Qdrant/runtime expansion yet. [Accepted compromise and sequencing](docs/PRODUCT_DIRECTION_2026-11-05.md) supersede prior mandatory-live/BYOK-only product wording. Native/device/independent/release/agent holds remain.
 
@@ -87,6 +109,10 @@ The village's **3D 도트 화면** uses 320 × 180 point filtering, local Mixamo
 In the stone room, **짧은 검** is equipped. **베기** deals 2 HP. **칼자루 치기** deals 1 HP once per fight and costs the surviving orc its next action. Unity uses anchored poses and pre-sampled body bounds, while Python commits the damage, skill use and turn. Both bodies recoil in the preview after a hit. [Verification](docs/reviews/RS-OWN-DUNGEON_CONTACT_EXECUTION.md)
 
 Use the stone room's equipment row to switch between **짧은 검**, **연습용 창** and **전투 망치**. A combat switch spends the player's turn. Each weapon supplies its own one-use skill. Old stone room saves retain their position, health, next turn and spent pommel. The **Reverie → 석굴 전투 실험** submenu creates isolated slime and guard encounters. [Loadout verification](docs/reviews/RS-OWN-DUNGEON_LOADOUT_EXECUTION.md)
+
+With the local dungeon VFX installed, the sword slash, pommel strike and hammer crush replay their particle prefabs at the existing contact time. On the player's turn in dungeon combat, **낙뢰 · 피해 2** spends the turn and its one charge. The pose raises and extends the left hand, followed by the blue bolt and HP change. [VFX verification](docs/reviews/RS-OWN-DUNGEON_VFX_EXECUTION.md) and [lightning verification](docs/reviews/RS-OWN-DUNGEON_LIGHTNING_EXECUTION.md).
+
+The dungeon combat row also offers **얼음 결정**, **화염 폭발** and **돌풍**. Each spends one turn and its own charge for two damage. Unity shows a two-handed push, an overhand throw and a torso-led sweep with the corresponding local prefabs. [Element verification](docs/reviews/RS-OWN-DUNGEON_ELEMENTS_EXECUTION.md)
 
 Latest director scope is unattended work on settled tasks, beginning with transport performance. [PR46](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/46) merged at `c6484d8`. Both final CI runs passed 4052 full and 32 boundary tests each. The hidden-window median was 23.9704 s → 6.5920 s, and three visible runs after merge met the current-host 30 s journey and 2 s segment targets with exact trace and save parity. Defer unanswered product decisions and retain current-world command bridge, other-device and release boundaries. [Performance verification](docs/reviews/RS-PLAY-001I-PERF_EXECUTION_2026-11-07.md)
 

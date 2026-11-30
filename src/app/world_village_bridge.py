@@ -33,7 +33,15 @@ from domain.primitives import MAX_INT
 from domain.world_combat import BANDIT, BANDIT_POSITION, CombatRecord, CombatState
 from domain.world_conversation import ConversationRecord
 from domain.world_dungeon import ENTRY, DungeonRecord, DungeonState, in_melee_range
-from domain.world_dungeon_loadout import ORC_ENCOUNTER, TRIAL_OPPONENTS, WEAPONS
+from domain.world_dungeon_loadout import (
+    LIGHTNING,
+    LIGHTNING_DAMAGE,
+    LIGHTNING_NAME,
+    ORC_ENCOUNTER,
+    SPELLS,
+    TRIAL_OPPONENTS,
+    WEAPONS,
+)
 from domain.world_dungeon_loadout import DungeonOpponent, opponent_by_kind
 from domain.world import WorldCatalog
 from domain.world_social import SocialCatalog
@@ -283,6 +291,14 @@ class VillageBridge:
             "skill_damage": weapon.skill_damage,
             "skill_staggers": weapon.staggers,
             "skill_used": room.skill_used(weapon.skill_id),
+            "spell_id": LIGHTNING,
+            "spell_name": LIGHTNING_NAME,
+            "spell_damage": LIGHTNING_DAMAGE,
+            "spell_used": room.skill_used(LIGHTNING),
+            "spells": tuple(
+                {"id": key, "name": name, "damage": damage, "used": room.skill_used(key)}
+                for key, name, damage in SPELLS
+            ),
             "last_skill": room.last_skill,
             "weapons": tuple({"id": w.id, "name": w.name, "switch_ticks": w.switch_ticks} for w in WEAPONS),
             "pommel_name": WEAPONS[0].skill_name,

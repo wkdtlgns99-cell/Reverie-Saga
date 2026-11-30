@@ -1,0 +1,47 @@
+{
+  "source": "f3_grandmasternoshrak",
+  "impact": 9,
+  "clips": [
+    {
+      "name": "idle",
+      "width": 130,
+      "height": 130,
+      "count": 20,
+      "seconds": 0.08,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "width": 130,
+      "height": 130,
+      "count": 35,
+      "seconds": 0.08,
+      "loop": false
+    },
+    {
+      "name": "hit",
+      "width": 130,
+      "height": 130,
+      "count": 3,
+      "seconds": 0.08,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "width": 130,
+      "height": 130,
+      "count": 24,
+      "seconds": 0.08,
+      "loop": false
+    },
+    {
+      "name": "run",
+      "width": 130,
+      "height": 130,
+      "count": 8,
+      "seconds": 0.08,
+      "loop": true
+    }
+  ],
+  "baseline": 18
+}

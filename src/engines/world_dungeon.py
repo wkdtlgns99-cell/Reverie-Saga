@@ -14,7 +14,7 @@ from contracts.world_dungeon import (
 from domain.primitives import Phase
 from domain.world_combat import POMMEL, STAGGER, OpeningActor, perform_action, resolve_opening
 from domain.world_dungeon import ENTRY, DungeonState, dungeon_step
-from domain.world_dungeon_loadout import ORC_ENCOUNTER, SWITCH_USES_TURN
+from domain.world_dungeon_loadout import ORC_ENCOUNTER, SWITCH_USES_TURN, spell_damage
 from domain.world_dungeon_loadout import DungeonOpponent, weapon_by_id, weapon_for_skill
 from domain.world_travel import WORLD_ACTOR
 from domain.world_village import DIRECTIONS
@@ -25,6 +25,7 @@ from domain.world_village_layout import DungeonBlueprint
 class DungeonEngine:
     blueprint: DungeonBlueprint
     opponent: DungeonOpponent = ORC_ENCOUNTER
+    spells: tuple[str, ...] = ()
 
     @property
     def manifest(self) -> CapabilityManifest:
@@ -78,8 +79,10 @@ class DungeonEngine:
             opening = resolve_opening((player, enemy), player, enemy, player_damage=state.weapon.damage)
             return replace(state, combat=opening)
         weapon = state.weapon
-        if operation == weapon.skill_id:
-            hit = perform_action(state.combat, "attack", player_damage=weapon.skill_damage)
+        damage = spell_damage(operation) if operation in self.spells else None
+        if damage is not None or operation == weapon.skill_id:
+            damage = weapon.skill_damage if damage is None else damage
+            hit = perform_action(state.combat, "attack", player_damage=damage)
             if operation == POMMEL:
                 return replace(state, combat=replace(hit, last_action=POMMEL), pommel_used=True)
             return replace(

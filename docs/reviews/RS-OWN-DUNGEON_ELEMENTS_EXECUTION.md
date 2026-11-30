@@ -1,0 +1,7 @@
+# Dungeon elemental spells
+
+Primary 2 internal simulation with 3 data, 5 presentation and 6 persistence. Ice, fire and wind deal two damage each, spend one turn and each have one charge per encounter. The version-four rules pin includes the added spell definitions. The three prior dungeon rulesets remain available for reads and upgrade.
+
+Unity 6000.3.25f1 rendered the two-handed ice push, overhand fire throw and torso-led wind sweep. Local prefab sources are Magic VFX – Ice (FREE), Free Fire VFX and Wind VFX. The wind mesh and opacity mask use a Built-in additive material and particles constrained to the dungeon tile. The capture harness used a fresh guard encounter per spell, sent its real command and asserted HP 3 → 1 and the turn change. The combined GIF crops the Unity camera frames and adds captions from the committed values. See `tmp/dungeon-elements/elements.gif` and the three final `DUNGEON_ELEMENTS_NATIVE_PASS` results in `tmp/dungeon-elements/unity.log`.
+
+The broader focused run passed 33 tests. The final dungeon run passed 13 tests, including all four spell commands and migration from versions one through three. Ruff, quality lint, strict mypy and both import lints passed. Full local regression completed with 4100 passed in 2288.51 s (38:08), recorded in `tmp/dungeon-elements/full-tests.log`. This is local evidence, not remote CI or publication; the implementation remains uncommitted above `2acbbb9`.

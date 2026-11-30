@@ -38,4 +38,13 @@ clients/unity/UserSettings/
 clients/unity/Builds/
 /clients/unity/Assets/Reverie/LocalVillageArt/
 /clients/unity/Assets/Reverie/LocalVillageArt.meta
+/local-archives/
+/2D-Sprites/*.zip
+/3D VFX/
+/VFX/
+/meshy-blacksmith-*.jpg
+/clients/unity/Assets/Reverie/EnvironmentArt/VillageSprites/hero-*.png*
+/clients/unity/Assets/Reverie/Dungeon2DArt/pixellab-guard.png*
+/clients/unity/Assets/Reverie/Dungeon2DArt/adventurer-*.png*
+/2D-Sprites/SpriteCook-Blond-Adventurer/*.png
 

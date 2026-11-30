@@ -10,6 +10,21 @@ SPEAR = "spear"
 HAMMER = "hammer"
 THRUST = "thrust"
 CRUSH = "crush"
+LIGHTNING = "lightning"
+LIGHTNING_NAME = "낙뢰"
+LIGHTNING_DAMAGE = 2
+SPELLS = (
+    (LIGHTNING, LIGHTNING_NAME, LIGHTNING_DAMAGE),
+    ("ice", "얼음 결정", 2),
+    ("fire", "화염 폭발", 2),
+    ("wind", "돌풍", 2),
+)
+LIGHTNING_ONLY = (LIGHTNING,)
+ELEMENTAL_SPELLS = tuple(spell_id for spell_id, _, _ in SPELLS)
+
+
+def spell_damage(spell_id: str) -> int | None:
+    return next((damage for key, _, damage in SPELLS if key == spell_id), None)
 ORC = EntityId("actor:mulbeodeul-orc")
 SWITCH_USES_TURN = True
 

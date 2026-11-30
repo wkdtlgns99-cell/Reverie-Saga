@@ -1,0 +1,7 @@
+# Dungeon lightning
+
+Primary 2 internal simulation, with 3 skill data, 5 presentation and 6 persistence. Lightning spends one player turn, deals two damage against the current dungeon opponent and has one charge per encounter. It uses the existing dungeon state encoding under a new rule fingerprint. Existing pinned profiles remain available and their progress can upgrade to a separate working file.
+
+Unity 6000.3.25f1 on the current workstation rendered the casting pose and local Zap VFX in the actual dungeon camera. The capture harness sent live encounter and lightning commands, asserted committed HP 3 → 1 and rendered the resulting animation. The GIF adds captions from the committed values. A separate click on the ordinary combat button reduced the guard's HP to 1 and showed the spell as spent. See `tmp/dungeon-lightning/lightning.gif` and `DUNGEON_LIGHTNING_NATIVE_PASS` in `tmp/unity-dungeon-vfx-editor.log`.
+
+The focused dungeon, seeded village, village and engineering suite passed 29 cases, including exact retry, preserved spent status after reopening and wrong-turn rejection. The subsequent dungeon run passed all nine cases, including migration of both prior rulesets with their pending turn intact. Ruff, quality lint, both import checks, pip check and strict mypy passed. The restricted full run hit loopback timeouts in existing Gemini HTTP tests. The first failing case passed with local loopback access, and the host full rerun is recorded in `tmp/dungeon-lightning/full-tests-host.log`.

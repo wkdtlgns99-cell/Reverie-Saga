@@ -4,6 +4,15 @@ AI-produced HD-2D/2.5D graphical turn-based RPG in development.
 Current prototype:Python deterministic rules,3x3rooms,combat/NPC events,one quest,two NPC conversation
 records,SQLite save/load/recovery/replay,Tk and provisional Unity. [Current status](BACKLOG.md).
 
+## Start here for a project review
+
+1. [Game structure in seven areas](docs/GAME_STRUCTURE_GUIDE_EN.md) and the [Korean game summary](GAME_SYSTEM_SUMMARY_KO.md) explain the whole game at a glance.
+2. [Master game architecture](docs/MASTER_GAME_ARCHITECTURE.md) defines the product direction. [Engine architecture v2.6](docs/ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md) defines engineering boundaries.
+3. [Backlog](BACKLOG.md) records implementation and verification status. [Session handoff](SESSION_HANDOFF.md) provides recent changes and history.
+4. [Unity play guide](clients/unity/README.md), [asset sources](docs/ASSET_LIBRARY.md), and the [rendering and loading plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md) cover the 3D maps, 2D sprites and effects. Asset acquisition notes identify local-only art.
+
+The current presentation direction is directly walkable 3D maps with 2D pixel-art characters. The Unity presentation prototype renders the village ambush in the same map from a fixed right-oblique camera. This is one verified encounter. General same-map combat across generated regions is future work.
+
 ## Runtime
 
 Commands run from `C:\Reverie Saga` in PowerShell. Reuse local `.venv`;for another computer

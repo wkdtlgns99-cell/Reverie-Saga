@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from domain.primitives import EntityId, TypeKey, require_integer
 from domain.state_types import ComponentRecord
 from domain.world_combat import POMMEL, STAGGER, CombatState
-from domain.world_dungeon_loadout import ORC, SWORD, WEAPONS, DungeonWeapon, weapon_by_id
+from domain.world_dungeon_loadout import ELEMENTAL_SPELLS, ORC, SWORD, WEAPONS, DungeonWeapon, weapon_by_id
 from domain.world_village import DIRECTIONS
 from domain.world_village_layout import ROOM_SIZE, DungeonBlueprint
 
@@ -37,7 +37,7 @@ class DungeonState:
             raise ValueError("DUNGEON_SKILL")
         if weapon_by_id(self.weapon_id) is None:
             raise ValueError("DUNGEON_WEAPON")
-        known = tuple(weapon.skill_id for weapon in WEAPONS if weapon.skill_id != POMMEL)
+        known = (*ELEMENTAL_SPELLS, *(weapon.skill_id for weapon in WEAPONS if weapon.skill_id != POMMEL))
         if (
             type(self.other_skills_used) is not tuple
             or any(skill not in known for skill in self.other_skills_used)

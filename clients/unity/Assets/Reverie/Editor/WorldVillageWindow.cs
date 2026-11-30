@@ -102,6 +102,15 @@ namespace ReverieSaga
             public WeaponOption[] weapons;
             public string last_action, last_skill, weapon, weapon_id, attack_name;
             public string opponent_kind, opponent_name, skill_id, skill_name;
+            public SpellOption[] spells;
+        }
+
+        [Serializable]
+        sealed class SpellOption
+        {
+            public string id, name;
+            public int damage;
+            public bool used;
         }
 
         [Serializable]
@@ -144,7 +153,7 @@ namespace ReverieSaga
         readonly List<KeyCode> keys = new List<KeyCode>();
         VillageConnection connection;
         Task<string> pending;
-        Snapshot snapshot;
+        [NonSerialized] Snapshot snapshot;
         Font font;
         [SerializeField] string workingPath;
         string error;
@@ -159,14 +168,18 @@ namespace ReverieSaga
         double nextIdle;
         double nextStep;
         double nextCombatAction;
+        int? hpBeforeCast;
         double animationEnd;
         Vector2 animationFrom;
         Vector2 scroll;
         Village3DPreview preview;
+        Dungeon2DPreview spritePreview;
+        bool pixelLabGuard;
         bool show3D = true;
         bool previewFailed;
         [SerializeField] string worldSeed;
         [SerializeField] string dungeonTrial;
+        [SerializeField] bool spriteTrial;
 
         [MenuItem("Reverie/마을 걷기")]
         public static void Open() => OpenWorking(null);
@@ -187,10 +200,16 @@ namespace ReverieSaga
         [MenuItem("Reverie/석굴 전투 실험/경비병 견습생")]
         static void OpenGuardTrial() => OpenTrial("guard", "석굴 실험 · 경비병 견습생");
 
+        [MenuItem("Reverie/2D 석굴 전투")]
+        static void OpenSpriteTrial() => OpenVillage(
+            Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N"), null,
+            "2D 석굴 전투", "guard", true);
+
         static void OpenTrial(string trial, string title) => OpenVillage(
             Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N"), null, title, trial);
 
-        static WorldVillageWindow OpenVillage(string seed, string path, string title, string trial = null)
+        static WorldVillageWindow OpenVillage(string seed, string path, string title, string trial = null,
+            bool useSprites = false)
         {
             foreach (var open in Resources.FindObjectsOfTypeAll<WorldVillageWindow>())
                 if ((open.worldSeed ?? "") == (seed ?? "") &&
@@ -205,6 +224,7 @@ namespace ReverieSaga
             var window = CreateInstance<WorldVillageWindow>();
             window.worldSeed = seed;
             window.dungeonTrial = trial;
+            window.spriteTrial = useSprites;
             window.workingPath = path;
             window.titleContent = new GUIContent(title);
             window.minSize = new Vector2(500, 440);
@@ -217,6 +237,7 @@ namespace ReverieSaga
         {
             error = null;
             snapshot = null;
+            hpBeforeCast = null;
             requestId = 0;
             paused = false;
             idle = 0;
@@ -290,6 +311,15 @@ namespace ReverieSaga
                 }
                 var prior = snapshot?.Battle;
                 var battle = next.Battle;
+                if (spriteTrial && spritePreview != null && next.InDungeon &&
+                    (snapshot?.InDungeon ?? false) && next.revision > snapshot.revision)
+                {
+                    bool playerHit = next.Room.orc_hp < snapshot.Room.orc_hp;
+                    bool enemyHit = next.Room.player_hp < snapshot.Room.player_hp;
+                    if (playerHit || enemyHit)
+                        spritePreview.Hit(now, playerHit, playerHit && next.Room.weapon_id == "sword",
+                            snapshot.Room.player_hp, snapshot.Room.orc_hp);
+                }
                 if (preview != null && snapshot != null && (show3D || next.InDungeon) &&
                     next.InDungeon == snapshot.InDungeon && next.revision > snapshot.revision)
                 {
@@ -299,7 +329,10 @@ namespace ReverieSaga
                         prior != null && battle != null && battle.player_hp < prior.player_hp;
                     if (playerHit || enemyHit)
                     {
-                        preview.Hit(playerHit, now, next.InDungeon ? next.Room.last_skill : "");
+                        bool cast = playerHit && next.InDungeon && FindSpell(next.Room) != null;
+                        hpBeforeCast = cast ? snapshot.Room.orc_hp : null;
+                        preview.Hit(playerHit, now, next.InDungeon ? next.Room.last_skill : "",
+                            next.InDungeon ? next.Room.weapon_id : "", cast);
                         nextCombatAction = Math.Max(nextCombatAction, now + .55);
                     }
                 }
@@ -413,7 +446,13 @@ namespace ReverieSaga
                 if (option == null || !Village3DPreview.KnownWeapon(option.id) ||
                     String.IsNullOrEmpty(option.name) || option.switch_ticks < 1 || !ids.Add(option.id))
                     return false;
-            return ids.Contains(room.weapon_id);
+            if (!ids.Contains(room.weapon_id))
+                return false;
+            foreach (var spell in room.spells ?? Array.Empty<SpellOption>())
+                if (spell == null || String.IsNullOrEmpty(spell.id) || String.IsNullOrEmpty(spell.name) ||
+                    spell.damage < 1 || !ids.Add(spell.id))
+                    return false;
+            return true;
         }
 
         static bool Interior(int x, int y) => x > 0 && y > 0 &&
@@ -442,8 +481,9 @@ namespace ReverieSaga
             lastSample = now;
             bool wasPending = pending != null;
             Receive(now);
-            if (now < animationEnd || ((show3D || (snapshot?.InDungeon ?? false)) &&
-                (preview?.IsPlaying(now) ?? false)))
+            if (now < animationEnd || (spritePreview != null && (snapshot?.InDungeon ?? false)) ||
+                ((show3D || (snapshot?.InDungeon ?? false)) &&
+                (preview?.NeedsRepaint(now) ?? false)))
                 Repaint();
             if (focusedWindow == this)
                 AdvanceInput(now, elapsed, wasPending);
@@ -459,7 +499,8 @@ namespace ReverieSaga
             if ((combat?.active ?? false) || (room?.active ?? false))
             {
                 bool playerTurn = snapshot.InDungeon ? room.player_turn : combat.player_turn;
-                if (!playerTurn && String.IsNullOrEmpty(error) && now >= nextCombatAction)
+                if (!playerTurn && String.IsNullOrEmpty(error) && now >= nextCombatAction &&
+                    !PlayingCombat(now))
                 {
                     nextCombatAction = now + .35;
                     Send(snapshot.InDungeon ? "dungeon" : "world-combat", "advance");
@@ -633,7 +674,9 @@ namespace ReverieSaga
         {
             var room = snapshot.Room;
             EditorGUILayout.LabelField(room.active ? "남쪽 석굴 · 턴제 전투" : "남쪽 석굴 · 탐색", text);
-            if (!Draw3D(text))
+            if (spriteTrial)
+                DrawSpriteDungeon(room, text);
+            else if (!Draw3D(text))
             {
                 for (int y = 0; y < VillageLayout.RoomSize; y++)
                 {
@@ -648,22 +691,46 @@ namespace ReverieSaga
                     EditorGUILayout.EndHorizontal();
                 }
             }
-            EditorGUILayout.LabelField($"내 체력 {room.player_hp} · {room.opponent_name} 체력 {room.orc_hp}", text);
-            EditorGUILayout.LabelField($"장착 무기 · {room.weapon}", text);
+            bool casting = hpBeforeCast.HasValue &&
+                (preview?.CastingBeforeImpact(EditorApplication.timeSinceStartup) ?? false);
+            double now = EditorApplication.timeSinceStartup;
+            int enemyHp = spritePreview?.EnemyHp(now, room.orc_hp) ??
+                (casting ? hpBeforeCast.GetValueOrDefault() : room.orc_hp);
+            int playerHp = spritePreview?.PlayerHp(now, room.player_hp) ?? room.player_hp;
+            EditorGUILayout.LabelField($"내 체력 {playerHp} · {room.opponent_name} 체력 {enemyHp}", text);
+            if (spriteTrial)
+            {
+                var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(Dungeon2DPreview.Art + "sword-icon.png");
+                EditorGUILayout.LabelField(new GUIContent($"장착 무기 · {room.weapon}", icon), text);
+            }
+            else
+                EditorGUILayout.LabelField($"장착 무기 · {room.weapon}", text);
             if (room.active)
                 EditorGUILayout.LabelField(String.Join(" → ", room.order), text);
-            else if (room.orc_hp == 0 || room.player_hp == 0)
+            else if (!casting && !PlayingCombat(now) && (room.orc_hp == 0 || room.player_hp == 0))
                 EditorGUILayout.LabelField(room.orc_hp == 0 ? "전투 승리" : "전투 패배", text);
-            if (!String.IsNullOrEmpty(room.last_skill) && room.active && room.skill_staggers)
+            if (spriteTrial && room.active)
+                EditorGUILayout.LabelField(PlayingCombat(now) ? "공격 연출 중" :
+                    room.player_turn ? "내 차례" : $"{room.opponent_name} 차례", text);
+            var lastSpell = FindSpell(room);
+            if (hpBeforeCast.HasValue && lastSpell != null)
+                EditorGUILayout.LabelField(casting ? $"{lastSpell.name} 시전 중" :
+                    $"{lastSpell.name} 적중 · 피해 {hpBeforeCast.Value - room.orc_hp}", text);
+            else if (room.last_skill == room.skill_id && room.active && room.skill_staggers)
                 EditorGUILayout.LabelField($"{room.opponent_name} · 비틀거림", text);
             else if (room.last_action == "stagger")
                 EditorGUILayout.LabelField($"{room.opponent_name} · 균형을 잃어 차례를 넘김", text);
-            using (new EditorGUI.DisabledScope(paused || pending != null ||
-                (preview?.IsPlaying(EditorApplication.timeSinceStartup) ?? false)))
+            using (new EditorGUI.DisabledScope(paused || pending != null || PlayingCombat(now) ||
+                (spriteTrial && spritePreview == null)))
             {
                 if (room.active && room.player_turn)
                 {
                     if (GUILayout.Button($"{room.attack_name} · 피해 {room.attack_damage}")) Send("dungeon", "attack");
+                    if (spriteTrial)
+                    {
+                        if (GUILayout.Button("자리 지키기")) Send("dungeon", "hold");
+                        return;
+                    }
                     using (new EditorGUI.DisabledScope(room.skill_used))
                     {
                         string effect = room.skill_staggers ? ", 상대 차례 넘기기" : "";
@@ -671,13 +738,20 @@ namespace ReverieSaga
                             $"{room.skill_name} · 피해 {room.skill_damage}{effect}";
                         if (GUILayout.Button(skill)) Send("dungeon", room.skill_id);
                     }
+                    EditorGUILayout.BeginHorizontal();
+                    foreach (var spell in room.spells ?? Array.Empty<SpellOption>())
+                        using (new EditorGUI.DisabledScope(spell.used))
+                            if (GUILayout.Button(spell.used ? $"{spell.name} · 사용함" :
+                                $"{spell.name} · 피해 {spell.damage}"))
+                                Send("dungeon", spell.id);
+                    EditorGUILayout.EndHorizontal();
                     if (GUILayout.Button("자리 지키기")) Send("dungeon", "hold");
                 }
                 else if (room.active && !String.IsNullOrEmpty(error) && GUILayout.Button("행동 다시 시도"))
                     Send("dungeon", "advance");
                 else if (room.can_engage && GUILayout.Button($"{room.opponent_name} 공격"))
                     Send("dungeon", "engage");
-                if (!room.active || room.player_turn)
+                if (!spriteTrial && (!room.active || room.player_turn))
                 {
                     EditorGUILayout.LabelField(room.active ? "무기 교체 · 내 차례 사용" : "무기 교체", text);
                     EditorGUILayout.BeginHorizontal();
@@ -692,9 +766,44 @@ namespace ReverieSaga
             }
         }
 
+        bool PlayingCombat(double now) =>
+            spriteTrial ? spritePreview?.IsPlaying(now) ?? false : preview?.IsPlaying(now) ?? false;
+
+        void DrawSpriteDungeon(DungeonView room, GUIStyle text)
+        {
+            pixelLabGuard = EditorGUILayout.ToggleLeft("PixelLab 갑옷 기사 외형", pixelLabGuard);
+            if (previewFailed)
+            {
+                EditorGUILayout.LabelField("2D 전투 자산을 열지 못했습니다. Unity Console을 확인하세요.", text);
+                return;
+            }
+            var area = GUILayoutUtility.GetAspectRect(16f / 9, GUILayout.ExpandWidth(true));
+            if (Event.current.type != EventType.Repaint)
+                return;
+            try
+            {
+                spritePreview ??= new Dungeon2DPreview();
+                var image = spritePreview.Render(EditorApplication.timeSinceStartup,
+                    room.player_hp, room.orc_hp, pixelLabGuard);
+                GUI.DrawTexture(area, image, ScaleMode.ScaleToFit, false);
+            }
+            catch (Exception failure) when (ExpectedFailure(failure))
+            {
+                Debug.LogException(failure);
+                spritePreview?.Dispose();
+                spritePreview = null;
+                previewFailed = true;
+                Repaint();
+            }
+        }
+
+        static SpellOption FindSpell(DungeonView room) =>
+            Array.Find(room.spells ?? Array.Empty<SpellOption>(), spell => spell.id == room.last_skill);
+
         bool Draw3D(GUIStyle text)
         {
-            if (previewFailed || (preview == null && !Village3DPreview.HasRig))
+            bool needsDungeonRig = snapshot.InDungeon && !(preview?.HasDungeonRig ?? false);
+            if (previewFailed || (needsDungeonRig && !Village3DPreview.HasRig))
             {
                 EditorGUILayout.LabelField(previewFailed ? "3D 화면을 열지 못했습니다." :
                     Village3DPreview.RigInstructions, text);
@@ -705,10 +814,15 @@ namespace ReverieSaga
                 return true;
             try
             {
-                if (preview == null)
-                    preview = new Village3DPreview(snapshot.rows, snapshot.layout, snapshot.Room?.opponent_kind ?? "orc");
+                if (needsDungeonRig)
+                {
+                    preview?.Dispose();
+                    preview = null;
+                }
+                preview ??= new Village3DPreview(snapshot.rows, snapshot.layout,
+                    snapshot.InDungeon ? snapshot.Room.opponent_kind ?? "orc" : null);
                 foreach (var npc in snapshot.supply.residents)
-                    preview.SetResident(npc.id, npc.x, npc.y);
+                    preview.SetResident(npc.id, npc.x, npc.y, snapshot.rows[npc.y][npc.x] == 'M');
                 double now = EditorApplication.timeSinceStartup;
                 var target = snapshot.Location;
                 var direction = target - animationFrom;
@@ -728,6 +842,7 @@ namespace ReverieSaga
                     snapshot.available || bandit, bandit,
                     battle == null ? Vector2.zero : new Vector2(battle.bandit_x, battle.bandit_y), now);
                 GUI.DrawTexture(area, image, ScaleMode.ScaleToFit, false);
+                DrawTownSigns(area);
             }
             catch (Exception failure) when (ExpectedFailure(failure))
             {
@@ -738,6 +853,28 @@ namespace ReverieSaga
                 Repaint();
             }
             return true;
+        }
+
+        void DrawTownSigns(Rect area)
+        {
+            var label = new GUIStyle(EditorStyles.boldLabel)
+            {
+                font = font,
+                fontSize = 12,
+                alignment = TextAnchor.MiddleCenter,
+                normal = { textColor = new Color(.99f, .91f, .72f) }
+            };
+            foreach (var (name, viewport) in preview.TownLabels())
+            {
+                if (viewport.z < 0 || viewport.x < .08f || viewport.x > .92f ||
+                    viewport.y < .08f || viewport.y > .94f)
+                    continue;
+                float width = label.CalcSize(new GUIContent(name)).x + 16;
+                var sign = new Rect(area.x + area.width * viewport.x - width / 2,
+                    area.y + area.height * (1 - viewport.y) - 12, width, 18);
+                EditorGUI.DrawRect(sign, new Color(.16f, .12f, .09f, .93f));
+                GUI.Label(sign, name, label);
+            }
         }
 
         void DrawWorldCombat(GUIStyle text)
@@ -961,6 +1098,8 @@ namespace ReverieSaga
 
         void Disconnect()
         {
+            spritePreview?.Dispose();
+            spritePreview = null;
             preview?.Dispose();
             preview = null;
             previewFailed = false;

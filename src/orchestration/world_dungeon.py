@@ -42,7 +42,7 @@ from domain.world_dungeon import (
     dungeon_step,
     in_melee_range,
 )
-from domain.world_dungeon_loadout import ORC, SWORD, weapon_by_id, weapon_for_skill
+from domain.world_dungeon_loadout import ELEMENTAL_SPELLS, ORC, SWORD, weapon_by_id, weapon_for_skill
 from domain.world_travel import WORLD_ACTOR
 from domain.world_village import DIRECTIONS
 from domain.world_village_layout import DungeonBlueprint
@@ -80,8 +80,11 @@ class DungeonAdapter:
     key = DUNGEON
     schema = DUNGEON_SCHEMA
 
-    def __init__(self, opponent: EntityId = ORC, *, loadouts: bool = False) -> None:
+    def __init__(
+        self, opponent: EntityId = ORC, *, loadouts: bool = False, spells: tuple[str, ...] = ()
+    ) -> None:
         self.opponent, self.loadouts = opponent, loadouts
+        self.spells = spells
 
     def _record(self, record: ComponentRecord) -> DungeonRecord:
         if (
@@ -90,6 +93,10 @@ class DungeonAdapter:
             or type(record.state) is not DungeonState
             or record.state.combat.opponent != self.opponent
             or (not self.loadouts and (record.state.weapon_id != SWORD or record.state.other_skills_used))
+            or any(
+                skill in ELEMENTAL_SPELLS and skill not in self.spells
+                for skill in record.state.other_skills_used
+            )
         ):
             raise ValueError("DUNGEON_RECORD")
         return record
@@ -160,9 +167,13 @@ class DungeonAdmission:
     schema = DungeonAction.SCHEMA
     reads = (DUNGEON_FAMILY, COMBAT_FAMILY, VILLAGE_FAMILY, TRAVEL_FAMILY)
 
-    def __init__(self, blueprint: DungeonBlueprint, place_id: EntityId, *, loadouts: bool = False) -> None:
+    def __init__(
+        self, blueprint: DungeonBlueprint, place_id: EntityId, *, loadouts: bool = False,
+        spells: tuple[str, ...] = (),
+    ) -> None:
         self.blueprint, self.place_id = blueprint, place_id
         self.loadouts = loadouts
+        self.spells = spells
 
     def _enter(self, state: ReadPort, room: DungeonState) -> str:
         if room.tile is not None:
@@ -199,7 +210,8 @@ class DungeonAdmission:
             return "DUNGEON_ALREADY_EQUIPPED" if target.id == room.weapon_id else ""
         if fight.order:
             skill = weapon_for_skill(operation) if self.loadouts or operation == POMMEL else None
-            if skill is None and operation not in ("advance", "attack", "hold"):
+            spell = operation in self.spells
+            if skill is None and not spell and operation not in ("advance", "attack", "hold"):
                 return "DUNGEON_COMBAT_ACTIVE"
             if (operation == "advance") == (fight.current == WORLD_ACTOR):
                 return "COMBAT_WRONG_TURN"
