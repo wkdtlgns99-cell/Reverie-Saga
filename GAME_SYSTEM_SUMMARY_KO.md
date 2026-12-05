@@ -1,6 +1,6 @@
 # Reverie Saga — 게임 시스템 진행 요약
 
-**세계관 v1.2는 디렉터 재검토 중입니다.** 세계관에는 공통 법칙과 큰 구조를 두고, 개별 마법·종족·문화·장소 세부 설정은 각 소유자가 맡도록 정리했습니다. 숨겨진 확정 사실, 집단이 믿는 주장, 의도적으로 답을 정하지 않은 설정을 구분합니다. 스키마 49건과 참조·의존성 22건을 로컬에서 확인했습니다. 장기 서사와 복선의 실제 플레이 적용은 후속 설계입니다. [검토본](templates/world-foundation-v1.2-draft/REVIEW.md) · [서사 로드맵](templates/world-foundation-v1.2-draft/NARRATIVE_ROADMAP.md)
+**세계관 v1.2의 근본 법칙 검토를 마쳤습니다.** 시작 세계는 고전 중세 검과 마법 판타지로 통일하고, 마법·신·영혼·마나의 시작 시점 존재를 별도 사실로 기록합니다. 세계별 근본 법칙과 사전 정의된 예외는 플레이 중 고정됩니다. 다음 검토는 WF-02의 우주론과 형이상학이며, 천체 체계와 힘의 규모도 열려 있습니다. v1.2 전체는 디렉터 검토 중입니다. [검토본](templates/world-foundation-v1.2-draft/REVIEW.md#confirmed-fundamental-laws-review)
 
 **Fab 에셋 26개를 로컬에 보관했습니다.** 출처·라이선스와 원본 파일을 기록했습니다. 앞으로 에셋이 필요한 작업은 착수 전에 필요한 것과 로컬 보유분·부족분을 알리고, 납품할 때 실제로 쓴 에셋과 출처를 보고합니다. 새 Fab 에셋의 Unity 적용은 별도 작업입니다. [Fab 보관 기록](docs/ASSET_LIBRARY.md#local-fab-source-archives) · [에셋 규칙](docs/ART_RULES.md#asset-preflight-and-source-reporting)
 

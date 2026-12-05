@@ -42,6 +42,13 @@ or automatic significance assessment has been qualified.
 
 ## Shared validation boundary
 
+The [confirmed starting requirements](REVIEW.md#confirmed-fundamental-laws-review)
+fix the overall genre in `WF-01.genre` and add the required
+`WF-05.initial_world_facts` record. The four facts describe existence at game
+start. World-specific `WF-02.fundamental_laws` govern later outcomes and own
+their predeclared exceptions. Apply geographic bounds to extreme environments
+in the existing world geography and downstream geographic owners.
+
 The schema checks shape, required content fields and conditional truth,
 roster and resolution fields. Exact IDs, reference types, duplicate owners,
 matching companion ID, correct world/revision/locator, graph cycles and approved

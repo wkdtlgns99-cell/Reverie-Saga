@@ -12,7 +12,7 @@
     "WF-01": {
       "premise": "Prepared stone can hold the last natural daylight. The two known continental coasts now share signals across the strait, and their common crossing still depends on rare clear twilight.",
       "player_experience": "Explore a world in which access to light shapes passage, trade and political cooperation.",
-      "genre": "Coastal fantasy",
+      "genre": "classic medieval sword-and-sorcery fantasy",
       "themes": ["Who should control infrastructure that everyone depends on?"],
       "distinguishing_refs": ["law:real-dusk", "connection:duskglass-straits", "event:open-beacons"],
       "overall_atmosphere": "Luminous workrooms, unsettled fog and patient coastal craft."
@@ -117,6 +117,7 @@
       ]
     },
     "WF-05": {
+      "initial_world_facts": {"magic": true, "gods": true, "souls": true, "mana": true},
       "facts_and_claims": [
         {
           "id": "claim:voices-in-lenses",

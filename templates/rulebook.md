@@ -22,10 +22,12 @@ and [game design rules](../docs/GAME_DESIGN_RULES.md).
   open fact or change committed history. Discovery can disclose an existing fact;
   a supported later event can create new facts. A closed roster applies to its
   stated scope and time. Otherwise a list records the identities provided so far.
-- Preserve the rule's scope, conditions, limits and authorized exceptions. Hard
-  constraints apply within their scope. An applicable default can admit local
-  variation. Where information is unspecified, permit compatible invention within
-  the brief. Track newly proposed details separately from confirmed facts.
+- Preserve the rule's scope, conditions, limits and authorized exceptions.
+  Established fundamental laws are immutable during play. A departure from an
+  applicable law requires an exception defined by its owner before play, and
+  local details can vary within an established default's permitted scope.
+  Where information is unspecified, permit compatible invention within the
+  brief. Track newly proposed details separately from confirmed facts.
 - Use typed relationships and exact stable IDs. Use tags or similarities for
   discovery. Preserve the distinction between an existing definition, a declared
   outline awaiting detail, an open design question and an invalid reference.
@@ -54,11 +56,12 @@ personal adventure, ordinary work, prosperity, discovery and cooperation. Trace
 the causes and consequences appropriate to the target. Use examples to see
 different ways a template can be filled, then develop fresh settings and ideas.
 
-Magic is a shared Reverie Saga creative requirement. The brief may depict it as
-rare, inaccessible, hidden, undiscovered or widely practiced. The world need
-only state supernatural rules that matter to its foundation. Independent Magic
-System owners determine resources, which may include none as a consumable.
-Creative direction and typical behavior guide invention within binding laws.
+Apply the [starting-world requirements](../docs/MASTER_GAME_ARCHITECTURE.md#06-starting-world-requirements--2026-12-05).
+Keep shared genre guidance, the objective facts at game start and the
+world-authored fundamental laws separate. Magic may be rare or hidden at the
+start. Magic System owners determine their own resource requirements within
+applicable laws. Creative direction and typical behavior guide invention within
+binding laws.
 
 ## Truth and access
 

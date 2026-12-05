@@ -13,7 +13,7 @@
       "premise": "",
       "player_experience": "",
       "creative_direction": "",
-      "genre": "",
+      "genre": "classic medieval sword-and-sorcery fantasy",
       "themes": [],
       "distinguishing_refs": [],
       "overall_atmosphere": ""
@@ -30,7 +30,12 @@
       "global_reserve_currency_ref": ""
     },
     "WF-04": {"initial_era_ref": "", "initial_world_dynamics": []},
-    "WF-05": {"facts_and_claims": [], "collective_knowledge": [], "narrative_refs": []},
+    "WF-05": {
+      "initial_world_facts": {"magic": true, "gods": true, "souls": true, "mana": true},
+      "facts_and_claims": [],
+      "collective_knowledge": [],
+      "narrative_refs": []
+    },
     "WF-06": {"declared_entities": []}
   }
 }

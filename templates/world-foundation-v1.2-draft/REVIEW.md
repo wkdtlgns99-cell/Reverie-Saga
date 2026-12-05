@@ -27,10 +27,28 @@ concerns 4 in-play AI, 2 authoritative rules and 6 persistence.
 
 ## Decisions for the joint review
 
+### Confirmed fundamental laws review
+
+The director confirmed the [starting-world requirements](../../docs/MASTER_GAME_ARCHITECTURE.md#06-starting-world-requirements--2026-12-05).
+`WF-01.genre` records the shared genre, `WF-05.initial_world_facts` records
+the four required existence facts at game start, and `WF-02.fundamental_laws`
+records only world-authored laws and their predeclared exceptions. Extreme
+terrain is geographically scoped in the authored geography. An event that
+ends a god's life, depletes mana or ends magic changes current state while
+preserving the starting facts and the applicable laws. The Duskglass example
+retains both of its existing laws. Its unresolved folklore concerns a
+particular claim and leaves the starting existence of gods and souls intact.
+
+The fundamental-laws decision is settled. The remainder of WF-02 stays open
+for joint review. Continue with cosmology and metaphysics, then celestial
+systems and power scale. The overall v1.2 candidate still awaits approval.
+
+### Remaining world review
+
 1. **World payload.** Review the single reservation structure for all downstream
    owners, the world map and strategic links, and the placement of workflow and
-   representation intentions in the companion. Review the amount of prose in a
-   world-level law, cosmology, era or geographic anchor.
+   representation intentions in the companion. Review the level of detail in
+   cosmology, era and geography anchors.
 2. **Canon and expansion.** Review explicit editorial resolution authority for
    deliberately open truths, the scoped baseline roster and protected visibility.
    Runtime authority for resolving protected questions needs a later accepted
@@ -54,10 +72,11 @@ links. It can supply the skill owner with system-wide limits and intrinsic costs
 
 | Local command | Scope and result |
 |---|---|
-| `& ./tmp/world-foundation-ownership/verify-refinement.ps1` | PASS, 49 JsonSchema.Net evaluations of the world and companion entry points, retired fields, authority states, and positive and negative cases. |
+| `& ./tmp/world-foundation-ownership/verify-confirmed-wf02.ps1` | PASS, 64 JsonSchema.Net evaluations. Rechecked the 49 prior shapes with the revised minimum world and added 15 cases for starting genre, existence facts, and predeclared exceptions. The bounded terrain example checks shape; assess geographic and genre consistency editorially. |
 | `python tmp/world-foundation-ownership/verify-refinement-links.py` | PASS, six positive relationship probes and 16 expected rejections. Duskglass has 24 IDs and six expansion jobs. The two full world law records, fixed brief inputs, form coverage and local document links were checked. Source-pin cases are fixtures. |
 | `& ./tmp/world-foundation-ownership/verify-structure.ps1` and `python tmp/world-foundation-ownership/verify-relationships.py` | PASS on the previous v1.1 artifact and its preserved comparisons. |
 | `git diff --check` | PASS for tracked changes. |
+| `python -m pytest -q tests/unit/test_engineering_rules.py` | PASS, 11 document and engineering guard tests on the current workstation. |
 
 Scripts are local review aids. The example is a converted non-canonical record.
 Fresh generation, real pinned downstream sources, spoiler projection, runtime

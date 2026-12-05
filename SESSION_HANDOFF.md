@@ -24,7 +24,13 @@ captures and save data use the separate recovery paths below.
 
 ### Resume World Foundation review
 
-**Next step is joint review of the [v1.2 candidate](templates/world-foundation-v1.2-draft/REVIEW.md).**
+**Resume the [v1.2 joint review](templates/world-foundation-v1.2-draft/REVIEW.md#confirmed-fundamental-laws-review)
+at WF-02 cosmology and metaphysics.** Celestial systems and power scale also
+remain open. The director confirmed the fundamental-laws decision and starting
+requirements. The shared genre is in WF-01, required existence at game start
+is in WF-05, and immutable in-play law and predeclared exceptions are in WF-02.
+The v1.2 candidate still awaits approval.
+
 The director's two December 5 briefs superseded the v1.1 field-by-field starting
 point. The revised World Foundation owns the premise, laws, macro conditions,
 initial era and world-scale truths, with lightweight reservations for downstream
@@ -38,7 +44,7 @@ and earlier examples remain available.
   resolution. Record the director's decisions before promoting the candidate.
   [Field audit](templates/world-foundation-v1.2-draft/OWNERSHIP_AUDIT.md)
 - The converted Duskglass reference retains the two exact world laws. Local
-  detail is parked with its destination owners. Local checks passed 49 schema
+  detail is parked with its destination owners. Local checks passed 64 schema
   probes and 22 relationship probes covering 24 example IDs and six expansion
   jobs. [Evidence](templates/world-foundation-v1.2-draft/REVIEW.md#local-verification)
   · [Preservation](templates/world-foundation-v1.2-draft/DUSKGLASS_MIGRATION.md)
