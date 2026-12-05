@@ -1,0 +1,55 @@
+{
+  "template_version": "1.2",
+  "world_ref": "world:duskglass-straits",
+  "generation": {
+    "fixed_conditions": {"shared_navigation_treaty": true, "mandatory_global_threat": false},
+    "protected_references": ["law:real-dusk", "law:spent-light"],
+    "allowed_proposals": ["How nations and regions apply the treaty while keeping the hard limits on duskglass."],
+    "expansion_targets": [
+      {
+        "target_ref": "continent:long-shelf",
+        "template": "continent",
+        "context_refs": ["resource:duskglass", "law:real-dusk"]
+      },
+      {"target_ref": "continent:red-terrace", "template": "continent"},
+      {
+        "target_ref": "nation:beacon-coast",
+        "template": "nation",
+        "context_refs": ["agreement:open-signals", "religion:lamplighter", "trade:duskglass-east"],
+        "generation_dependency_refs": ["continent:long-shelf"]
+      },
+      {
+        "target_ref": "region:duskglass-channel",
+        "template": "region",
+        "context_refs": ["connection:duskglass-straits", "law:real-dusk"],
+        "generation_dependency_refs": ["continent:long-shelf", "continent:red-terrace"]
+      },
+      {
+        "target_ref": "route:night-channel",
+        "template": "transportation",
+        "context_refs": ["connection:duskglass-straits", "agreement:open-signals", "law:real-dusk"],
+        "generation_dependency_refs": ["region:duskglass-channel"]
+      },
+      {
+        "target_ref": "magic:glass-tending",
+        "template": "magic_system",
+        "context_refs": ["law:real-dusk", "law:spent-light", "resource:duskglass"]
+      }
+    ]
+  },
+  "representation_intents": [
+    {
+      "name": "World-map record of the cross-strait passage and its limiting condition",
+      "intended_representation": ["L1", "L2"]
+    }
+  ],
+  "validation": {
+    "material_conflicts": [],
+    "assumptions": ["A future route brief will establish when the daylight convoy is available."],
+    "dependencies": ["Night passage requires direct twilight for charging and line of sight for signaling."],
+    "unresolved_questions": [
+      "Whether the voices in freshly charged lenses are real.",
+      "Which local restrictions and harbor fees apply under each nation's own law."
+    ]
+  }
+}

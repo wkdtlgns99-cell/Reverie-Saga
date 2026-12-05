@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 
 namespace ReverieSaga
 {
-    internal sealed class Village3DPreview : IDisposable
+    internal sealed partial class Village3DPreview : IDisposable
     {
         const string Art = "Assets/Reverie/VillageArt/";
         const string Rig = "Assets/Reverie/LocalVillageArt/";
@@ -30,6 +30,10 @@ namespace ReverieSaga
         }
         internal const string RigInstructions = "3D 모델 준비: LocalVillageArt에 Y Bot 및 검·방패 FBX 3개를 넣어 주세요.";
         const float StrikeSeconds = .54f;
+        const float FieldStrikeSeconds = .96f;
+        const float FieldStrikeImpact = .40f;
+        const float FieldMeleeGap = .54f;
+        internal const double FieldStepSeconds = .68;
         const float CastSeconds = 1.28f;
         const float CastImpact = .36f;
         const float BodyGap = .035f;
@@ -40,6 +44,22 @@ namespace ReverieSaga
         readonly List<Material> materials = new List<Material>();
         readonly Dictionary<string, SpriteRenderer> residents = new();
         readonly List<SpriteRenderer> backgroundResidents = new();
+        readonly Dictionary<string, VillageMixamoActor> mixamoResidents = new();
+        readonly List<VillageMixamoActor> mixamoActors = new();
+        readonly VillageMixamoActor fieldPlayer, fieldBandit;
+        readonly bool mixamoVillage;
+        readonly Shader fieldCelShader;
+        readonly Material fieldContactShadow;
+        readonly Dictionary<(Material source, bool ground), Material> fieldCelMaterials = new();
+        readonly List<(Renderer renderer, Material[] original, Material[] cel)> fieldSurfaces = new();
+        bool fieldCelEnabled, fieldPaletteEnabled;
+        float fieldWalkWeight;
+        double lastFieldPose = double.NaN;
+        double fieldWalkCycles;
+        double banditApproachAt = double.NaN;
+        float banditWalkWeight;
+        Vector3 previousFieldFeet;
+        bool hasPreviousFieldFeet;
         readonly List<(string name, Vector3 position)> townLabels = new();
         readonly VillageSpriteCast spriteCast;
         readonly GameObject model;
@@ -69,6 +89,7 @@ namespace ReverieSaga
         readonly Queue<(float time, Vector3 position)> dungeonTrail = new();
         Vector3 heading = Vector3.forward;
         double hitAt = double.NegativeInfinity;
+        float strikeDuration = StrikeSeconds;
         bool playerHit;
         string hitSkill = "";
         bool castingSpell;
@@ -78,12 +99,17 @@ namespace ReverieSaga
             Clip("Idle") != null && Clip("Attack") != null;
 
         internal bool HasDungeonRig => player != null;
+        internal bool HasFieldRig => fieldPlayer != null;
+        internal VillageMixamoActor FieldPlayer => fieldPlayer;
+        internal VillageMixamoActor FieldOpponent => fieldBandit;
 
         static AnimationClip Clip(string action) => AssetDatabase.LoadAllAssetsAtPath(
             Rig + "Y Bot@Sword And Shield " + action + ".fbx").OfType<AnimationClip>()
             .FirstOrDefault(clip => !clip.name.StartsWith("__preview__", StringComparison.Ordinal));
 
-        internal Village3DPreview(string[] rows, VillageLayout layout, string opponentKind = null)
+        readonly bool forgeArt;
+
+        internal Village3DPreview(string[] rows, VillageLayout layout, string opponentKind = null, bool forgeArt = false)
         {
             scene = EditorSceneManager.NewPreviewScene();
             try
@@ -96,8 +122,16 @@ namespace ReverieSaga
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = new Color(.12f, .19f, .24f);
                 camera.allowHDR = camera.allowMSAA = false;
-                target = new RenderTexture(640, 360, 24)
-                    { filterMode = FilterMode.Point, name = "Mulbeodeul 640x360" };
+                mixamoVillage = VillageMixamoActor.CanLoad();
+                this.forgeArt = forgeArt && mixamoVillage && opponentKind == null;
+                if (mixamoVillage)
+                {
+                    fieldCelShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Reverie/Editor/VillageCel.shader");
+                    fieldContactShadow = Material("Hidden/Reverie/Village Contact Shadow", new Color(.12f, .14f, .20f));
+                }
+                bool useVillageProfile = mixamoVillage && opponentKind == null;
+                target = new RenderTexture(useVillageProfile ? 480 : 640, useVillageProfile ? 270 : 360, 24)
+                    { filterMode = FilterMode.Point, name = "Mulbeodeul pixel viewport" };
                 camera.targetTexture = target;
                 Light(new Vector3(47, -30, 0), new Color(1f, .90f, .76f), .87f);
                 Light(new Vector3(22, 145, 0), new Color(.68f, .80f, 1f), .33f);
@@ -106,6 +140,29 @@ namespace ReverieSaga
                 town.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "colormap.png");
                 spriteCast = new VillageSpriteCast(scene);
                 BuildTown(rows, layout, town);
+                if (mixamoVillage)
+                {
+                    fieldPlayer = MakeMixamo("Player Paladin", VillageMixamoActor.Hero, 1.14f, Vector3.zero,
+                        VillageMixamoActor.HeroGuard, VillageMixamoActor.Walk, VillageMixamoActor.Attack);
+                    if (this.forgeArt)
+                        TintForgeActor(fieldPlayer.Root, new Color(.69f, .87f, 1f), "Forge player");
+                    var fieldBlade = AssetDatabase.LoadAssetAtPath<GameObject>(Art + "sword.fbx");
+                    if (fieldBlade == null || fieldPlayer.Grip == null)
+                        throw new InvalidOperationException("Missing player sword or grip.");
+                    var fieldSteel = Material("Standard", Color.white);
+                    fieldSteel.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "sword-colormap.png");
+                    var palm = fieldPlayer.MakeWeaponGrip(Make("Player sword palm").transform);
+                    var fieldSword = Fit(fieldBlade, Vector3.down * .060f, .47f, fieldSteel, palm);
+                    fieldSword.transform.localScale = Vector3.Scale(fieldSword.transform.localScale, new Vector3(.54f, 1, .70f));
+                    fieldBandit = MakeMixamo("Bandit", "Ganfaul M Aure", 1.10f, Vector3.zero,
+                        VillageMixamoActor.Guard, VillageMixamoActor.Walk, VillageMixamoActor.Attack);
+                    if (fieldCelShader != null)
+                    {
+                        foreach (var root in scene.GetRootGameObjects())
+                            TrackFieldSurfaces(root);
+                        SetFieldArt(true, true);
+                    }
+                }
                 sparkMaterial = Material("Sprites/Default", Color.white);
                 sparkMaterial.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "spark_01.png");
                 spark = Primitive("Hit spark", PrimitiveType.Quad, Vector3.zero, Vector3.one, sparkMaterial);
@@ -276,10 +333,101 @@ namespace ReverieSaga
 
         internal static Vector3 Tile(float x, float y) => new Vector3(x, 0, -y);
 
+        VillageMixamoActor MakeMixamo(string name, string assetName, float height, Vector3 position,
+            params string[] clips)
+        {
+            var root = Make(name);
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(VillageMixamoActor.Folder + assetName + ".fbx");
+            var actor = new VillageMixamoActor(root, Fit(asset, Vector3.zero, height, null, root.transform), clips,
+                assetName == VillageMixamoActor.Hero);
+            root.transform.position = position;
+            mixamoActors.Add(actor);
+            GroundContact(Vector3.zero, new Vector2(.57f, .42f)).SetParent(root.transform, false);
+            return actor;
+        }
+
+        Transform GroundContact(Vector3 position, Vector2 size)
+        {
+            var shadow = Primitive("Ground contact", PrimitiveType.Quad, position + Vector3.up * .012f,
+                new Vector3(size.x, size.y, 1), fieldContactShadow);
+            shadow.transform.rotation = Quaternion.Euler(90, 0, 0);
+            return shadow.transform;
+        }
+
+        void TrackFieldSurfaces(GameObject root)
+        {
+            if (fieldCelShader == null)
+                return;
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer is not MeshRenderer && renderer is not SkinnedMeshRenderer)
+                    continue;
+                bool ground = renderer.name is "Valley floor" or "Earth lane";
+                var original = renderer.sharedMaterials;
+                var cel = original.Select(m => FieldMaterial(m, ground)).ToArray();
+                if (original.SequenceEqual(cel))
+                    continue;
+                fieldSurfaces.Add((renderer, original, cel));
+                if (fieldCelEnabled)
+                    renderer.sharedMaterials = cel;
+            }
+        }
+
+        Material FieldMaterial(Material source, bool ground)
+        {
+            if (source == null || !source.HasProperty("_Color") || source.renderQueue > 2450 ||
+                (source.HasProperty("_Mode") && source.GetFloat("_Mode") > 0))
+                return source;
+            var key = (source, ground);
+            if (fieldCelMaterials.TryGetValue(key, out var cached))
+                return cached;
+            var material = new Material(fieldCelShader) { color = source.color };
+            if (source.HasProperty("_MainTex"))
+            {
+                material.mainTexture = source.mainTexture;
+                material.mainTextureScale = source.mainTextureScale;
+                material.mainTextureOffset = source.mainTextureOffset;
+            }
+            material.SetFloat("_TextureWeight", ground ? .57f : .83f);
+            material.SetFloat("_Ground", ground ? 1 : 0);
+            material.SetFloat("_Palette", fieldPaletteEnabled ? 1 : 0);
+            fieldCelMaterials.Add(key, material);
+            materials.Add(material);
+            return material;
+        }
+
+        internal void SetFieldArt(bool cel, bool palette)
+        {
+            if (fieldCelEnabled != cel)
+            {
+                fieldCelEnabled = cel;
+                foreach (var surface in fieldSurfaces)
+                    surface.renderer.sharedMaterials = cel ? surface.cel : surface.original;
+            }
+            if (fieldPaletteEnabled != palette)
+            {
+                fieldPaletteEnabled = palette;
+                foreach (var material in fieldCelMaterials.Values)
+                    material.SetFloat("_Palette", palette ? 1 : 0);
+            }
+        }
+
+        void AddBackgroundResident(string skin, int model, Vector3 position)
+        {
+            if (mixamoVillage)
+            {
+                var actor = MakeMixamo(skin, VillageMixamoActor.ResidentModels[model], 1.06f, position, VillageMixamoActor.Standing);
+                if (forgeArt && skin == "smith")
+                    DressForgeSmith(actor.Root);
+            }
+            else
+                backgroundResidents.Add(spriteCast.Resident(skin, position));
+        }
+
         void BuildTown(string[] rows, VillageLayout layout, Material material)
         {
             var grass = Material("Standard", new Color(.16f, .29f, .18f));
-            var road = Material("Standard", new Color(.64f, .58f, .48f));
+            var road = Material("Standard", new Color(.63f, .49f, .33f));
             road.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Reverie/EnvironmentArt/lane-texture.png");
             road.SetFloat("_Glossiness", 0);
             var edge = Material("Standard", new Color(.24f, .32f, .22f));
@@ -298,7 +446,7 @@ namespace ReverieSaga
             if (mountainArt)
             {
                 grass.mainTexture = meadowTexture;
-                grass.color = new Color(.69f, .73f, .65f);
+                grass.color = mixamoVillage ? new Color(.37f, .62f, .43f) : new Color(.69f, .73f, .65f);
                 grass.SetFloat("_Glossiness", 0);
                 for (int i = 0; i < pavingVariants.Length; i++)
                 {
@@ -370,8 +518,8 @@ namespace ReverieSaga
                     case "road":
                         Primitive("Earth lane", PrimitiveType.Cube, tile + Vector3.down * .038f,
                             new Vector3(1.002f, .075f, 1.002f),
-                            mountainArt && (Vector3.Distance(tile, market) <= 2 ||
-                                Vector3.Distance(tile, workshop) <= 2.5f)
+                            mountainArt && (Vector3.Distance(tile, market) <= 1.45f ||
+                                Vector3.Distance(tile, workshop) <= 1.55f)
                                 ? pavingVariants[(item.x + 2 * item.y) % pavingVariants.Length]
                                 : road);
                         break;
@@ -427,8 +575,11 @@ namespace ReverieSaga
             {
                 Fit(shopPrefab, market + placement.market_offset, placement.market_width,
                     null, Make("Market facade").transform, true);
-                Fit(smithyPrefab, workshop + placement.smithy_offset, placement.smithy_width,
-                    null, Make("Smithy facade").transform, true);
+                if (forgeArt)
+                    BuildForgeArt(workshop + placement.smithy_offset);
+                else
+                    Fit(smithyPrefab, workshop + placement.smithy_offset, placement.smithy_width,
+                        null, Make("Smithy facade").transform, true);
                 var rockMaterial = Material("Standard", new Color(.70f, .69f, .66f));
                 rockMaterial.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(MountainTextures + "Rocks_Diffuse.png");
                 rockMaterial.SetFloat("_Glossiness", 0);
@@ -453,6 +604,18 @@ namespace ReverieSaga
             Prop("stall-green", market + new Vector3(1.07f, 0, .61f), 1.28f);
             Prop("stall-bench", market + new Vector3(.44f, 0, -.27f), .50f);
             Prop("cart", market + new Vector3(-1.05f, 0, .61f), .77f, -28);
+            Prop("lantern", market + new Vector3(.76f, .19f, -.46f), .23f);
+            Prop("lantern", plaza + new Vector3(-.88f, .09f, .99f), .24f);
+            if (mixamoVillage)
+            {
+                GroundContact(market + new Vector3(.61f, 0, -.18f), new Vector2(2.8f, 1.7f));
+                GroundContact(workshop + new Vector3(1.06f, 0, -.39f), new Vector2(2.8f, 1.8f));
+                GroundContact(plaza + new Vector3(-.25f, 0, .28f), new Vector2(2.0f, 1.75f));
+                Prop("hedge", plaza + new Vector3(.79f, 0, .67f), .43f, 31);
+                Prop("hedge", plaza + new Vector3(-.75f, 0, .50f), .32f, -18);
+                Prop("hedge", market + new Vector3(1.51f, 0, .27f), .37f, 19);
+                Prop("hedge", workshop + new Vector3(2.16f, 0, .21f), .34f, -40);
+            }
             Prop("cart-high", workshop + new Vector3(2.29f, 0, -.88f), .52f, 27);
             var apron = workshop + new Vector3(1.40f, 0, -1.31f);
             Primitive("Forge work apron", PrimitiveType.Cube, apron - Vector3.up * .024f,
@@ -479,11 +642,11 @@ namespace ReverieSaga
             townLabels.Add(("상점", market + new Vector3(-.12f, 1.05f, -.13f)));
             townLabels.Add(("대장간", workshop + new Vector3(1.37f, 1.50f, -.66f)));
             townLabels.Add(("마법 학교", hall + new Vector3(1.56f, 1.93f, -.90f)));
-            backgroundResidents.Add(spriteCast.Resident("smith", apron + new Vector3(.19f, .01f, -.27f)));
-            backgroundResidents.Add(spriteCast.Resident("neighbor-green", Tile(2.53f, 2.55f)));
-            backgroundResidents.Add(spriteCast.Resident("neighbor-plum", Tile(4.72f, 2.6f)));
-            backgroundResidents.Add(spriteCast.Resident("neighbor-gold", Tile(10.8f, 3.15f)));
-            backgroundResidents.Add(spriteCast.Resident("neighbor", Tile(3.58f, 6.48f)));
+            AddBackgroundResident("smith", 0, apron + new Vector3(.19f, .01f, -.27f));
+            AddBackgroundResident("neighbor-green", 1, Tile(2.53f, 2.55f));
+            AddBackgroundResident("neighbor-plum", 1, Tile(4.50f, 2.4f));
+            AddBackgroundResident("neighbor-gold", 2, Tile(10.8f, 3.15f));
+            AddBackgroundResident("neighbor", 3, Tile(3.58f, 6.48f));
 
             for (int x = 0; x < width; x++)
             {
@@ -596,18 +759,36 @@ namespace ReverieSaga
             playerHit = playerAttacked;
             hitSkill = skill;
             castingSpell = playerAttacked && cast;
+            strikeDuration = mixamoVillage && string.IsNullOrEmpty(weapon)
+                ? playerAttacked ? VillageReferenceStrike.Duration : FieldStrikeSeconds : StrikeSeconds;
             dungeonEffects?.Begin(playerAttacked && weapon == "sword" && skill == "" ? "slash" :
                 playerAttacked ? skill : "");
             dungeonTrail.Clear();
         }
 
-        internal bool IsPlaying(double now) => now - hitAt < (castingSpell ? CastSeconds : StrikeSeconds);
+        internal bool IsPlaying(double now) => now - hitAt < (castingSpell ? CastSeconds : strikeDuration);
         internal bool CastingBeforeImpact(double now) => castingSpell && now - hitAt < CastImpact;
         internal bool NeedsRepaint(double now) => IsPlaying(now) || (dungeonEffects?.IsVisible ?? false);
+        internal bool NeedsVillageIdleRepaint(double now) =>
+            mixamoVillage && fieldPlayer.Root.activeSelf && now - lastFieldPose >= 1.0 / 60;
         internal bool ShowDefeated(double now) => playerHit && IsPlaying(now);
 
         internal void SetResident(string id, int x, int y, bool merchant)
         {
+            if (mixamoVillage)
+            {
+                if (!mixamoResidents.TryGetValue(id, out var actor))
+                {
+                    actor = MakeMixamo(merchant ? "Merchant" : "Courier",
+                        VillageMixamoActor.ResidentModels[merchant ? 0 : 2], 1.08f, Vector3.zero,
+                        VillageMixamoActor.Standing);
+                    mixamoResidents.Add(id, actor);
+                    TrackFieldSurfaces(actor.Root);
+                }
+                actor.Root.transform.position = Tile(x, y) +
+                    (merchant ? new Vector3(.29f, 0, -.55f) : new Vector3(0, 0, -.28f));
+                return;
+            }
             if (!residents.TryGetValue(id, out var resident))
             {
                 resident = spriteCast.Resident(merchant ? "merchant" : "courier", Vector3.zero);
@@ -615,6 +796,66 @@ namespace ReverieSaga
             }
             resident.transform.position = Tile(x, y) +
                 (merchant ? new Vector3(.29f, 0, -.55f) : new Vector3(0, 0, -.28f));
+        }
+
+        void PoseFieldActors(Vector3 feet, Vector3 opponent, bool showVillage,
+            bool showBandit, bool walking, float swing, float elapsed, double now, float banditDistance, bool approaching)
+        {
+            var delta = double.IsNaN(lastFieldPose) ? 0 : Mathf.Clamp((float)(now - lastFieldPose), 0, .1f);
+            lastFieldPose = now;
+            if (showVillage && hasPreviousFieldFeet)
+            {
+                float distance = Vector3.Distance(feet, previousFieldFeet);
+                if (distance <= 1.001f)
+                    fieldWalkCycles += distance / VillageMixamoActor.WalkCycleDistance;
+            }
+            hasPreviousFieldFeet = showVillage;
+            previousFieldFeet = feet;
+            fieldWalkWeight = Mathf.MoveTowards(fieldWalkWeight, walking ? 1 : 0, delta * 12);
+            banditWalkWeight = Mathf.MoveTowards(banditWalkWeight, approaching ? 1 : 0, delta * 12);
+            for (int i = 0; i < mixamoActors.Count; i++)
+            {
+                var actor = mixamoActors[i];
+                actor.Root.SetActive(showVillage && (actor != fieldBandit || showBandit));
+                if (!actor.Root.activeSelf)
+                    continue;
+                if (actor == fieldPlayer)
+                {
+                    actor.Root.transform.SetPositionAndRotation(feet, Quaternion.LookRotation(heading));
+                    actor.Pose(now, fieldWalkWeight, swing, fieldWalkCycles);
+                }
+                else if (actor == fieldBandit)
+                {
+                    actor.Root.transform.SetPositionAndRotation(opponent, Quaternion.LookRotation(-heading));
+                    actor.Pose(now, banditWalkWeight, !playerHit && elapsed < FieldStrikeSeconds ?
+                        Mathf.Clamp01(elapsed / FieldStrikeSeconds) : -1,
+                        banditDistance / VillageMixamoActor.WalkCycleDistance);
+                }
+                else
+                {
+                    var facing = feet - actor.Root.transform.position;
+                    facing.y = 0;
+                    actor.Root.transform.rotation = Quaternion.LookRotation(
+                        facing.sqrMagnitude is > .001f and <= 9 ? facing : Vector3.back);
+                    actor.Pose(now + i * .31);
+                }
+            }
+        }
+
+        (Vector3 position, float travel, bool walking) PresentFieldBandit(Vector3 feet, Vector3 opponent,
+            bool visible, double now)
+        {
+            if (!visible)
+            {
+                banditApproachAt = double.NaN;
+                return (opponent, 0, false);
+            }
+            if (double.IsNaN(banditApproachAt))
+                banditApproachAt = now;
+            var towardsPlayer = feet - opponent;
+            float total = Mathf.Max(0, towardsPlayer.magnitude - FieldMeleeGap);
+            float travel = Mathf.Min(total, (float)((now - banditApproachAt) / FieldStepSeconds));
+            return (opponent + towardsPlayer.normalized * travel, travel, travel < total);
         }
 
         void SampleDungeonPose(AnimationClip clip, float normalized)
@@ -739,6 +980,8 @@ namespace ReverieSaga
             var offset = dungeon ? DungeonOffset + Vector3.up * .14f : Vector3.zero;
             var feet = offset + Tile(point.x, point.y);
             var opponent = offset + Tile(banditTile.x, banditTile.y);
+            var bandit = PresentFieldBandit(feet, opponent, mixamoVillage && !dungeon && visible && showBandit, now);
+            opponent = bandit.position;
             if (direction.sqrMagnitude > .01f)
                 heading = Tile(direction.x, direction.y).normalized;
             if (showBandit && (opponent - feet).sqrMagnitude > .01f)
@@ -747,8 +990,9 @@ namespace ReverieSaga
                 player.SetActive(visible && dungeon);
             float elapsed = (float)(now - hitAt);
             float impact = elapsed - (castingSpell ? CastImpact :
+                !dungeon && mixamoVillage ? playerHit ? .50f : FieldStrikeImpact :
                 playerHit ? (hitSkill == "pommel" || !dungeon ? .17f : .25f) : .06f);
-            bool swinging = playerHit && !castingSpell && elapsed < StrikeSeconds;
+            bool swinging = playerHit && !castingSpell && elapsed < strikeDuration;
             if (dungeon)
             {
                 EquipVisual(weapon);
@@ -768,6 +1012,11 @@ namespace ReverieSaga
                 new Vector3(3.9f, 4.95f, -7.75f));
             camera.transform.LookAt(focus + Vector3.up * .2f);
             bool showVillage = visible && !dungeon;
+            float swing = swinging ? Mathf.Clamp01(elapsed / strikeDuration) : -1;
+            if (mixamoVillage)
+                PoseFieldActors(feet, opponent, showVillage, showBandit, walking, swing, elapsed, now,
+                    bandit.travel, bandit.walking);
+            showVillage = showVillage && !mixamoVillage;
             var rotation = Quaternion.Euler(0, camera.transform.eulerAngles.y, 0);
             var walker = spriteCast.Player;
             walker.enabled = showVillage;
@@ -782,7 +1031,6 @@ namespace ReverieSaga
             }
             if (showVillage)
             {
-                float swing = swinging ? Mathf.Clamp01(elapsed / StrikeSeconds) : -1;
                 walker.transform.SetPositionAndRotation(feet + heading *
                     (swinging ? Mathf.Sin(swing * Mathf.PI) * .20f : 0), rotation);
                 spriteCast.Pose(walker, heading, now, walking, swing);
@@ -830,12 +1078,16 @@ namespace ReverieSaga
                 target.Release();
                 Object.DestroyImmediate(target);
             }
+            foreach (var actor in mixamoActors)
+                actor.Dispose();
             if (scene.IsValid())
                 EditorSceneManager.ClosePreviewScene(scene);
             dungeonEffects?.Dispose();
             spriteCast?.Dispose();
             foreach (var material in materials)
                 Object.DestroyImmediate(material);
+            foreach (var texture in forgeTextures)
+                Object.DestroyImmediate(texture);
         }
     }
 }

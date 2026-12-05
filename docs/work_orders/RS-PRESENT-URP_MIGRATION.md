@@ -1,0 +1,28 @@
+# URP migration draft
+
+**RS-PRESENT-URP · DRAFT · awaiting explicit implementation request.** Primary area 5 presentation. Related areas 1 asset compatibility and 7 integration. The target, estimate and sequence are planning inputs. Complete the [work-order contract](../prompts/SOL_CODING_WORK_ORDER.md) from the live checkout before executing. Current product direction is in [MASTER](../MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03).
+
+## Scope and baseline
+
+Move the existing Unity 6.3 project from Built-in to a compatible URP Universal Renderer and verify visual and gameplay parity on current prototype entry points. Starting reference is PR #77 at `2213e706b2d8053f752dd85a367fed376b7b4cec` plus the current planning edits. Recheck HEAD, dirty state, local art, graphics/quality overrides, project/package pins and local Unity readiness before starting.
+
+The [Built-in visual comparison](../RENDERING_AND_ASSET_LOADING_PLAN.md#controlled-visual-comparison) precedes the migration. Retain its captures and review outcome as reference. Preserve smooth animation and the underlying committed game timing during parity checks.
+
+Keep the existing maps, sprites, portraits, save/command interfaces and Python simulation paths for comparison. New character art, full shader stylization, a standalone village implementation, all-effect VFX Graph conversion, runtime asset generation and paid services belong to later orders.
+
+## Migration sequence
+
+1. **Capture the Built-in reference.** On owned test saves, capture the fixed right-oblique view at 640 × 360, plaza with the shop and smithy, cave entrance, residents, walking and the existing south-lane ambush. Capture the 384 × 216 2D stone room, a representative strike and an existing spell. Record editor/version, quality settings, source commit, local and fallback asset inventory, the reproduction route and any pre-existing failures. Back up the affected ignored materials, VFX and metadata before any in-place conversion. Preserve user saves and keep license-restricted files out of Git.
+2. **Prove the URP preview render path.** Pin the Unity 6.3-compatible package and configure a Universal Renderer/URP asset in Graphics and the relevant Quality profiles. Use the supported render request API for the explicit offscreen output of the editor previews. Confirm that the target texture is updated and remains point-filtered before converting the rest of the scene. [Unity 6.3 render requests](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/User-Render-Requests.html)
+3. **Convert the materials actually used.** Review converter output and edits to serialized materials in the village and PlayRoom. Update the materials created in `Village3DPreview.cs` and `Dungeon2DPreview.cs`, including Standard/smoothness, texture and emission bindings, and the legacy additive path in `DungeonEffects.cs`. Check `PlaytestBuild.cs` and the shaders it assigns. Verify sprite alpha/order/depth, low-resolution sharpness, torch/forge lights, trails and the used local VFX prefabs. Inventory failures by asset. Preserve original copies and license metadata. [Unity 6.3 Render Pipeline Converter](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/features/rp-converter.html)
+4. **Test the real entry points.** Open **Reverie → 마을 걷기**. Walk to the existing ambush, perform a turn and confirm the committed result and saved resume. Exercise **Reverie → 2D 석굴 전투** and the animation lab for a strike and a spell, including fallback art. Check representative output for missing materials, blank renders, depth/alpha errors and Unity errors. Run the existing PlayRoom Windows build/smoke path if the build prerequisites are available. Record editor, existing standalone build and target device evidence separately. [Unity play and build guide](../../clients/unity/README.md)
+5. **After parity, recheck the selected style when in scope.** Replay the matching Built-in comparison in URP using the same body, motion, camera, materials and light intent. Check any renderer-specific adaptation against the reference captures. A separate VFX Graph trial may use one complex effect after verifying package compatibility and a usable fallback. [Rendering plan](../RENDERING_AND_ASSET_LOADING_PLAN.md#controlled-visual-comparison)
+
+## Acceptance and open preparation
+
+- Both current editor previews render at the original internal resolutions, update during normal play, preserve readable sprites and geometry, and display a working representative strike and spell. Compare captures on the same scene and camera.
+- The real village bridge completes the existing walking-to-ambush route, commits an action and resumes the owned test save. The existing dungeon and animation lab render playable or repeatable actions as applicable. Capture the actual outcomes, logs and failing paths.
+- Restore compatibility of the local effect prefabs actually exercised or record the failing shader and visual gap. Demonstrate the distributable fallback separately. Keep unrelated assets, authoritative runtime, schema and packaging scope outside the migration.
+- Confirm the live Unity install, exact render package pins, backup location, exact edit paths and native verification entry points at execution time. Resolve baseline failures before attributing them to URP. CP06 release/device and independent qualification retain their own evidence.
+
+Planning estimate from source and local-asset inspection: half a day to one day for an initial village image, two to four total workdays for existing village and dungeon parity, four to seven total workdays if used local effects need material/shader work. No migration or target-hardware timing has been run.

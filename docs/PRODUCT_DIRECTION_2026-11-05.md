@@ -4,6 +4,8 @@ APPROVED_DIRECTION2026-11-05 by the director after reviewing the two supplied te
 business proposals and the assistant's corrections. Primary7 (integration/design support),
 related1/2/3/4/5/6. Requirements are not implementation or release evidence.
 
+2026-12-03 update: [MASTER presentation direction](MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03) adds the modular 3D pixel-art and planned URP path. Option C remains the base-game and optional dialogue policy. Additional runtime asset generation is under consideration. Developer-operated paid credits and official reuse of player-generated assets remain HOLD. [Optional assets and rights](RENDERING_AND_ASSET_LOADING_PLAN.md#optional-runtime-assets)
+
 ## Accepted product compromise
 
 - Option C:ship a complete authored main RPG with state-aware scripted conversations and
@@ -39,7 +41,7 @@ requires live-AI disclosure/guardrail explanation. Its external live-AI service 
 developers to manage service access and collect payment using a Steam-supported method.
 No BYOK exception was established. Validate the concrete distribution/payment design with
 Valve and applicable provider terms before commercial implementation;no platform approval
-or legal conclusion is claimed. This supersedes MASTER7.2's prior BYOK-only business rule.
+or legal conclusion is claimed. See [MASTER §7.2](MASTER_GAME_ARCHITECTURE.md#72-business-rule) for the current policy.
 
 ## Execution order and boundaries
 

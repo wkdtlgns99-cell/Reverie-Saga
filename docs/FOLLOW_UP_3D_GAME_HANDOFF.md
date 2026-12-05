@@ -1,10 +1,10 @@
 # Reverie Saga 3D prototype handoff for a future game
 
-Recorded 2026-11-20. This is a preservation memo for a separate future project.
+Recorded 2026-11-20 as a preservation memo for a separate future project. The [2026-12-03 presentation decision](MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03) now plans modular 3D pixel art for Reverie Saga itself. The original trial and local asset recovery notes below remain relevant.
 
-## Director decision
+## Historical November direction
 
-Current Reverie Saga is moving to a 2D sprite presentation. The director previously described a node-based route where the player picks their next encounter, shop, rest stop, or event after clearing a location. That direction reduces the need to author walkable connecting routes. The existing 3D approach is the reference for a later game with its own scope. This decision records a direction. Node progression and modular 2D characters are proposals awaiting implementation, and the combat choice between random draws and equipped skills remains open.
+The director considered a 2D sprite presentation and node-based routing in November. The later direct-walking decision and current modular 3D field presentation plan supersede those proposals for Reverie Saga.
 
 In the [project structure](GAME_STRUCTURE_GUIDE_EN.md), the 3D work primarily supports **5, Presentation**, with **1, External production** for assets, **2, Internal simulation** for world and combat rules, **3, Internal data** for definitions and bindings, **6, Persistence** for stable saved state, and **7, Integration** for the playable flows. Optional NPC dialogue belongs to **4, AI during play**.
 

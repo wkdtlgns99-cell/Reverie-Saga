@@ -1,0 +1,14 @@
+{
+  "template_version": "1.2",
+  "world_ref": null,
+  "generation": {
+    "fixed_conditions": {},
+    "protected_references": [],
+    "allowed_proposals": [],
+    "reference_sources": [],
+    "local_variations": [],
+    "expansion_targets": []
+  },
+  "representation_intents": [],
+  "validation": {"material_conflicts": [], "assumptions": [], "dependencies": [], "unresolved_questions": []}
+}

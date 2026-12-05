@@ -1,6 +1,25 @@
 # Reverie Saga asset library
 
-Updated 2026-11-21. Use creator pages to reacquire packs and record exact files, terms and provenance when importing. The assets listed as candidates are reference links. Only the selected project assets are installed. Preserve included notices and Unity metadata. Use authorized Unity Asset Store accounts for reacquisition.
+Inventory baseline 2026-11-21. Updated planning links 2026-12-03. Use creator pages to reacquire packs and record exact files, terms and provenance when importing. Only selected assets are installed. Preserve included notices and Unity metadata. Use authorized Unity Asset Store accounts for reacquisition.
+
+The current art remains the comparison baseline for the [real-time 3D pixel-art plan](RENDERING_AND_ASSET_LOADING_PLAN.md). The [AI asset production catalog](AI_ASSET_PRODUCTION_CATALOG.md) records tool candidates separately from acquired assets. Before URP conversion, identify the local prefabs actually used and preserve their original materials, shaders and metadata. See the [migration draft](work_orders/RS-PRESENT-URP_MIGRATION.md).
+
+## Local Fab source archives
+
+The December 4 Fab intake verified 30 local files across all 26 director-selected listings. See `local-archives/Fab/index.csv` for the exact archive paths, checksums, creators, original listings, license tiers and NoAI flags. The archive is outside version control. The Unity packages and selected separate audio and supplemental files are candidates for the [asset preflight](ART_RULES.md#asset-preflight-and-source-reporting).
+
+- Most entries use [Fab Standard License](https://www.fab.com/eula). [Weapon Bundle by Andrew Ermakov](https://www.fab.com/listings/2e2241e7-b6be-496e-8c71-f55ac78e8a21) is listed as CC BY. Retain its creator, source, license and modification notices for attribution when used.
+- [Free Pack - Basic Motions](https://www.fab.com/listings/6c1ce1a7-51a5-4ed7-ba6c-de49dc25363c) includes Unity Humanoid `Idle.anim` and `Walk.anim`. Both downloaded clips have Loop Time disabled. For looping states, enable looping in the project's copies and check the seam, target Avatar and visible skinning under the [3D motion gate](ART_RULES.md#3d-motion-acceptance-gate).
+- [Inferno World Free](https://www.fab.com/listings/de629205-4662-42b9-939a-3c783c63fdf2) includes a Unity 6 Built-in conversion package for a small lava-area art comparison. [Ancient Village Pack](https://www.fab.com/listings/81d0200f-825e-45f2-9fe8-ae4ee18708be) and [Free Slash VFX](https://www.fab.com/listings/192cfced-5884-4104-98ec-adf39fd2a88f) are URP candidates. Verify material and shader compatibility before selection.
+- [MapMagic 2](https://www.fab.com/listings/94f02067-7728-4fb1-a39d-d6372a6161a7) is a Unity terrain authoring candidate. A future trial can evaluate exporting a terrain chunk for an authored region. The game's [world and persistence contracts](MASTER_GAME_ARCHITECTURE.md#3-determinism--causality) own authoritative terrain-related data, navigation and reloading state.
+
+## Local Quaternius source archives
+
+The December 4 intake verified 19 distinct ZIPs on this workstation. The 14 official Google Drive folder ZIPs and five free itch.io Standard ZIPs are under `local-archives/Quaternius/`, outside version control. The adjacent `index.csv` records each creator page, distribution source, archive location, included notice paths, model formats and SHA-256. The creator lists the 19 packs as [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). New entries are source candidates awaiting Unity selection and integration.
+
+The complete [Medieval Village Pack](https://quaternius.com/packs/medievalvillage.html) includes both buildings and props. Seven building FBXs in the archive byte-match the existing Unity files. [Medieval Village MegaKit](https://quaternius.itch.io/medieval-village-megakit) is a separate release. The [Stylized Nature MegaKit](https://quaternius.com/packs/stylizednaturemegakit.html) archive contains the Mulbeodeul boundary rock sources `Rock_Medium_1.fbx` and `Rock_Medium_2.fbx`.
+
+For the river approach, the [Animated Cute Fish Pack](https://quaternius.com/packs/cutefish.html) supplies `Dock_Stairs.fbx`, `Dock_Long.fbx`, `Dock_Wide.fbx`, `Dock_Long_NoRope.fbx` and `Boat.fbx`. These are prop candidates. The original archive also retains its fish models. See the [Ships Pack](https://quaternius.com/packs/ships.html) for additional boats.
 
 ## 3D environment models
 
@@ -27,11 +46,15 @@ Recorded 2026-11-22 from the director's selected mountain village image. Layout 
 - **Distinct silhouettes:** shop with a striped awning and counter, smithy with an open gable, forge and anvil, and school with a round tower, tall arched window, emblem and banners. Reuse matching prop meshes once verified. Trade opens from the entrance with a portrait, interior backdrop and UI. Add the roofed well, gardens, woodshed and coop as follow-up props. Forge fire, smoke and running water are effects.
 - **First playable layout:** lower approach → plaza → shop/smithy entrances → school stairs → upper landing. Validate walking and entrance access with a 2D character and check the cliff silhouette and material density in the exploration camera before expanding the scene.
 
+## Local Mixamo characters and animation
+
+The December 3 intake uses the 83 FBXs in the local `local-archives/Mixamo/inventory.csv`. The village uses Paladin J Nordstrom from `Assets/Reverie/LocalVillageArt/Mixamo/`, with the original Generic Y Bot sword attack from the parent folder as the joint-motion reference. The village also uses Humanoid idle and walking clips under `Mixamo/`. The archive and source FBXs stay outside Git. [Paladin attack evidence](reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md#reference-strike-on-paladin)
+
 ## 2D characters, equipment, maps and effects
 
 The public source uses Kenney fallback sprites when the locally acquired RetroLab player strips are absent. The optional PixelLab guard and SpriteCook adventurer images are local. Source ZIPs, paid effects and restricted resident sheets are excluded from the public checkout. Quaternius CC0 mountain village prefabs and their referenced art are shared with their notices.
 
-Mountain village residents use three eight-direction idle sheets from [Nooboo Work — 3 Character Starter Kit](https://nooboo-work.itch.io/free-3-character-starter-kit), downloaded 2026-11-29. The adapted 64×64 cells and accompanying license are local under `clients/unity/Assets/Reverie/LocalVillageArt/NoobooResidents/`. The license allows use and modification in commercial games and prohibits standalone distribution of original or modified files. These are provisional resident visuals.
+The mountain village sprite fallback uses three eight-direction idle sheets from [Nooboo Work — 3 Character Starter Kit](https://nooboo-work.itch.io/free-3-character-starter-kit), downloaded 2026-11-29. The adapted 64×64 cells and accompanying license are local under `clients/unity/Assets/Reverie/LocalVillageArt/NoobooResidents/`. The license allows use and modification in commercial games and prohibits standalone distribution of original or modified files.
 
 | Source | Status |
 |---|---|

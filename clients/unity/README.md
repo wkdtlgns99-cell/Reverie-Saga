@@ -1,5 +1,7 @@
 # Unity Prototype
 
+The current checkout uses Unity 6.3 Built-in rendering. The release plan targets a URP Universal Renderer baseline for modular 3D characters in a real-time pixel-art world, with 2D dialogue portraits. Use the current editor menus below to capture the comparison baseline. [Rendering plan](../../docs/RENDERING_AND_ASSET_LOADING_PLAN.md) · [URP migration draft](../../docs/work_orders/RS-PRESENT-URP_MIGRATION.md)
+
 ## Walk the current village
 
 Close the Python game and open **Reverie → 마을 걷기** in the Unity editor. Walk around
@@ -32,10 +34,19 @@ their own turns automatically while the window is focused. Closing the window pr
 fight and reopening resumes at the saved turn. Each action advances the shared game clock.
 [Encounter rules](../../docs/work_orders/RS-OWN-COMBAT_WORLD_FIRST.md)
 
-The **3D 도트 화면** toggle shows the same saved village with 2D villagers and a
-four-direction player sprite within a 640 × 360 point-filtered 3D map. Korean signs mark
-the market, blacksmith and academy. The market retains the existing merchant conversation.
-[Village art sources](../../docs/ASSET_LIBRARY.md)
+The **3D 도트 화면** toggle shows the same saved village with Paladin J Nordstrom and
+seven 3D residents when the local Humanoid FBXs are present. The 480 × 270 point-filtered
+view uses three-band cel shading on people and scenery. The 640 × 360 sprite-based view
+is available automatically when the local models or clips are missing. Korean signs mark
+the market, blacksmith and academy. [Village art sources](../../docs/ASSET_LIBRARY.md) ·
+[Visual evidence](../../docs/reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md#reference-strike-on-paladin)
+
+For changes to the local cast, motion or weapon pose, run **Reverie → 검증 → 물버들 3D 모션**
+or run the Unity editor with `-batchmode -quit -projectPath <Unity project path>` and
+`-executeMethod ReverieSaga.VillageMotionCheck.Run`. Use graphics and the local Humanoid kit.
+The check uses an isolated save under `tmp/village-motion-check` and throws on failure.
+Review the action at normal speed from the game camera and a close view before approval.
+[3D motion acceptance gate](../../docs/RENDERING_AND_ASSET_LOADING_PLAN.md#3d-motion-acceptance-gate)
 
 The original 3D stone room uses the local `Y Bot.fbx`, `Y Bot@Sword And Shield Idle.fbx`,
 and `Y Bot@Sword And Shield Attack.fbx` in `Assets/Reverie/LocalVillageArt/`. Unity imports

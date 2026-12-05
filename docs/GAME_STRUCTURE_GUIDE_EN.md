@@ -1,7 +1,7 @@
 # Reverie Saga — Work Classification 1–7
 
 Purpose:locate project work in the final structure;not implementation authorization or completion evidence.
-Authority:[MASTER](MASTER_GAME_ARCHITECTURE.md),including the superseding [2026-11-03 clarification](MASTER_GAME_ARCHITECTURE.md#04-director-clarification--2026-11-03). Detail:[Korean guide](GAME_STRUCTURE_KO.md).
+Authority: [MASTER](MASTER_GAME_ARCHITECTURE.md), especially [gameplay decisions](MASTER_GAME_ARCHITECTURE.md#04-director-clarification--2026-11-03) and [presentation direction](MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03). Detail: [Korean guide](GAME_STRUCTURE_KO.md).
 Current status:[BACKLOG](../BACKLOG.md),relevant sources/callers and execution receipts.
 Read this compact file for location questions;open detailed references only for unresolved scope.
 
@@ -18,11 +18,11 @@ Read this compact file for location questions;open detailed references only for 
 
 | ID | Korean name | Scope |
 |---|---|---|
-| 1 | 외부 제작 | Prepare images/portraits/icons,3D characters/equipment/environments,animation,BGM/SFX/short voice,lore/story/character premises. Candidate → validation/approval → import/build check. “External” means before ordinary play,not necessarily a remote service. |
+| 1 | 외부 제작 | Prepare 2D illustrated dialogue portraits, compatible 3D body/equipment/environment modules and clips, mixed 2D/3D effects, audio and story materials. Candidate → validation/approval → import/build check. [Production tool candidates](AI_ASSET_PRODUCTION_CATALOG.md) |
 | 2 | 내부 계산 | Authoritative Python rules:movement/range/combat,materials/destruction,visibility/noise/weather,hazards/injury/disease/food/fatigue,clock/delayed events,economy/trade/factions,NPC cognition/off-screen actions,quest stages/rewards. Accepted formulas execute as code. VS Code only edits source. |
 | 3 | 내부 데이터 | Structured NPC/monster/item/equipment/skill/status/material/place/faction/quest/event/dialogue definitions;fields,IDs,conditions,effects and asset bindings. Examples are not finalized schemas. Text proposals require supported mechanics and valid bindings. |
 | 4 | 플레이 중 AI | Approved Option C:optional live free-form NPC conversation grounded in each NPC's personality/memories alongside complete authored base dialogue;optional world/NPC/quest/event generation in new-game,chapter/loading/preparation windows. Context includes committed state,NPC goals/relations and retrieved records. Keyword/vector search/summaries supply derived context. Validate/accept/persist output before use. |
-| 5 | 화면·연출 | Graphical input → game commands;approved asset assembly,HD-2D/pixel/toon rendering,lighting,camera,animation/VFX,UI/portraits/dialogue and audio playback. Unity is the prototype;final engine needs qualification. Present committed facts. |
+| 5 | 화면·연출 | Map graphical input to typed game commands. Assemble approved modular 3D field visuals, render real-time pixel art, and display 2D dialogue portraits. Use Unity Built-in as the current prototype baseline and qualify the planned URP Universal Renderer. Present committed facts through camera, lighting, motion, mixed VFX and audio. [Rendering plan](RENDERING_AND_ASSET_LOADING_PLAN.md) |
 | 6 | 저장 | Persist/restore world state,events,NPC memories,accepted content/packages;save/load/recovery/retry identity. Manage media/provenance and rebuildable search indexes separately. Large assets are not duplicated in each save. Standalone packaging hides backend/tool setup from players. |
 | 7 | 전체 연결 | Explain/verify an end-to-end playable flow across1–6. Not another simulation engine,and not the default label for every unit test. Identify the participating categories. |
 
@@ -48,6 +48,7 @@ AI cannot overwrite objective damage,rewards or past facts;replay uses saved acc
 live calls. Play requires an established world-wide baseline followed by action-driven change/expansion;
 initial coverage/detail and generation timing remain unresolved. User directs/approves production.
 Payment/access design is deferred;developer BYOK qualification is not a release policy.
+Additional runtime model, gear, motion and VFX generation is under consideration. Library selection comes first. Accepted asset packages would use 3 for bindings and 6 for stable identity and persistence. Developer-managed credits and redistribution in the official library remain HOLD. [Optional assets](RENDERING_AND_ASSET_LOADING_PLAN.md#optional-runtime-assets)
 
 ## Example Flow
 

@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "template_version": "1.0",
+    "id": null,
+    "name": "",
+    "mode": "A",
+    "scope": "",
+    "content_status": "non-canonical reference"
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "",
+      "player_experience": "",
+      "creative_direction": "",
+      "genre": "",
+      "themes": []
+    },
+    "WF-02": {
+      "fundamental_laws": [],
+      "magic_systems": [],
+      "cosmology": [],
+      "metaphysics": [],
+      "pantheons": [],
+      "celestial_systems": []
+    },
+    "WF-03": {
+      "geography": [],
+      "climates": [],
+      "resources": [],
+      "technology": [],
+      "routes": [],
+      "livelihoods": [],
+      "facilities": [],
+      "resident_occupations": [],
+      "daily_routines": []
+    },
+    "WF-04": {
+      "historical_context": [],
+      "cultures": [],
+      "institutions": [],
+      "customs": [],
+      "mythology": [],
+      "religions": [],
+      "global_threats": [],
+      "large_scale_conflicts": [],
+      "historical_mysteries": []
+    },
+    "WF-05": {
+      "facts_and_claims": [],
+      "knowledge_and_beliefs": []
+    },
+    "WF-06": {
+      "fixed_conditions": {},
+      "protected_references": [],
+      "allowed_proposals": []
+    },
+    "WF-07": {
+      "features": []
+    }
+  },
+  "validation": {
+    "material_conflicts": [],
+    "assumptions": [],
+    "dependencies": [],
+    "unresolved_questions": []
+  }
+}

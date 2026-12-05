@@ -7,18 +7,18 @@ namespace ReverieSaga
     // Sample editor assets when the preview opens. Frame rendering only reads two boxes.
     internal sealed class VillageBodyProfile
     {
-        const int Intervals = 48;
         const float SamplePadding = .02f;
-        readonly Bounds[] poses = new Bounds[Intervals + 1];
+        readonly Bounds[] poses;
 
-        internal VillageBodyProfile(Transform root, SkinnedMeshRenderer[] skins, Action<float> sample)
+        internal VillageBodyProfile(Transform root, SkinnedMeshRenderer[] skins, Action<float> sample, int intervals = 48)
         {
+            poses = new Bounds[intervals + 1];
             var mesh = new Mesh();
             try
             {
-                for (int i = 0; i <= Intervals; i++)
+                for (int i = 0; i <= intervals; i++)
                 {
-                    sample((float)i / Intervals);
+                    sample((float)i / intervals);
                     for (int j = 0; j < skins.Length; j++)
                     {
                         var box = Measure(skins[j], mesh, root.worldToLocalMatrix);
@@ -58,11 +58,18 @@ namespace ReverieSaga
 
         internal Bounds At(float normalized)
         {
-            int first = Mathf.Clamp(Mathf.FloorToInt(normalized * Intervals), 0, Intervals - 1);
+            int first = Mathf.Clamp(Mathf.FloorToInt(normalized * (poses.Length - 1)), 0, poses.Length - 2);
             var box = poses[first];
             box.Encapsulate(poses[first + 1]);
             box.Expand(SamplePadding * 2);
             return box;
+        }
+
+        internal float BottomAt(float normalized)
+        {
+            float frame = Mathf.Clamp01(normalized) * (poses.Length - 1);
+            int first = Mathf.Min((int)frame, poses.Length - 2);
+            return Mathf.Lerp(poses[first].min.y, poses[first + 1].min.y, frame - first);
         }
 
         internal static float Radius(Vector3 extents, Vector3 axis) =>

@@ -1,0 +1,225 @@
+{
+  "metadata": {
+    "template_version": "1.1",
+    "id": "world:duskglass-straits",
+    "name": "Duskglass Straits",
+    "mode": "A",
+    "scope": "Two coasts and the strait between them during the first season of a shared navigation treaty.",
+    "content_status": "non-canonical reference",
+    "tags": ["coastal-fantasy", "trade", "public-infrastructure"]
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "Stone can hold the last daylight until dawn. Two coasts agree to share their dusk beacons, even though deep fog makes a dependable charge scarce.",
+      "player_experience": "Read signaling towers, travel by routes with different maintenance costs, and discover how the new treaty changes the work of miners, lamp crews and boat pilots.",
+      "genre": "Coastal fantasy",
+      "atmosphere": "Luminous workrooms, unsettled fog and patient coastal craft.",
+      "themes": ["Who should control infrastructure that everyone depends on?"],
+      "distinguishing_refs": ["law:real-dusk", "wonder:bright-reef", "event:open-beacons"]
+    },
+    "WF-02": {
+      "fundamental_laws": [
+        {
+          "id": "law:real-dusk",
+          "name": "Last natural light",
+          "statement": "Prepared duskglass stores the final direct daylight and gives it back once before dawn.",
+          "scope": "Prepared duskglass throughout the strait.",
+          "rule_kind": "constraint",
+          "conditions": ["The stone is prepared and held in direct natural twilight."],
+          "limits": ["Reflected or artificial light cannot recharge it."],
+          "consequences": [
+            { "description": "Fog closes inland charging yards sooner, so crews keep a second yard on an exposed headland.", "affected_refs": ["climate:stalled-fog", "facility:split-beacons"] }
+          ],
+          "related_rule_refs": ["law:spent-light"]
+        },
+        {
+          "id": "law:spent-light",
+          "name": "Spent light",
+          "statement": "Discharged duskglass cools and gives off insufficient heat to cook food or forge metal.",
+          "scope": "All known duskglass signal work.",
+          "rule_kind": "constraint",
+          "related_rule_refs": ["law:real-dusk"]
+        }
+      ],
+      "magic_systems": [
+        {
+          "id": "magic:glass-tending",
+          "name": "Glass tending",
+          "origin": "Quarry workers first noticed the glow in cut fragments cooling on west-facing ledges.",
+          "energy_source": "Direct natural twilight stored in prepared duskglass.",
+          "resource_refs": ["resource:duskglass"],
+          "access_requirements": ["A cut lens and access to an open loading ledge."],
+          "learning_methods": ["Work a season with a tower crew, including fault drills on overcast evenings."],
+          "casting_methods": ["Seat a prepared lens in a shutter frame and open its vanes in the agreed sequence."],
+          "language_refs": ["language:three-flash"],
+          "capabilities": ["Release a stored dusk charge through the vanes as a short signal."],
+          "limits": ["The charge lasts until dawn and gives little heat."],
+          "costs": ["Cracked lenses require recutting, reducing their useful size."],
+          "reliability": "Predictable in clear twilight. A crew publicly downgrades a weak charge before relying on it.",
+          "failure_modes": [
+            { "conditions": ["A lens receives only thin reflected light during fog."], "consequences": ["The glass stays dark and crews switch to the daylight convoy."] }
+          ],
+          "exceptional_magic": [
+            { "id": "magic:split-flash", "name": "Split flash", "description": "Divide a single release between two short patterns by splitting the lens's aperture.", "costs": ["Both outputs are dimmer and travel less far."] }
+          ],
+          "legal_convention_refs": ["convention:open-signals"],
+          "consequences": [
+            { "description": "Ports schedule shared lens inspections and retain a daylight voyage for failed charge days.", "affected_refs": ["route:night-channel", "institution:watch-college"] }
+          ],
+          "related_rule_refs": ["law:real-dusk", "law:spent-light"]
+        }
+      ],
+      "species": [
+        {
+          "id": "species:frillfolk",
+          "name": "Frillfolk",
+          "description": "An estuarine people with low-light vision and skin frills that need daily fresh water.",
+          "sensory_traits": ["Can distinguish the shutters of a dim beacon at closer range than most dock equipment can detect them."],
+          "limitations": ["Dry inland travel takes regular fresh-water stops."],
+          "life_cycle": { "maturation": "Adolescents develop their adult frill pattern over several years." },
+          "distribution_refs": ["region:duskglass-channel"],
+          "culture_refs": ["culture:coast-watch", "culture:day-carriers"]
+        }
+      ],
+      "power_scale": {
+        "summary": "Duskglass supports infrastructure within sight of a tower. Boats and crews still do the work of moving people and cargo.",
+        "capability_bands": [
+          { "name": "Trained tower crew", "capabilities": ["Guide boats through one marked reach in clear air."], "availability": "Open apprenticeships on both coasts.", "reach": "Line of sight." }
+        ],
+        "absolute_rule_refs": ["law:real-dusk", "law:spent-light"],
+        "countermeasures": ["Switch to the daylight convoy and independent shore marks."]
+      },
+      "cosmology": [
+        { "id": "cosmos:visible-skies", "name": "Visible skies", "description": "Travelers navigate by a stable sun and by the changing position of one visible moon." }
+      ],
+      "metaphysics": [
+        { "id": "metaphysics:last-light", "name": "Last light doctrine", "description": "Whether the final daylight holds a trace of the dead remains debated.", "claim_refs": ["claim:voices-in-lenses"] }
+      ],
+      "deities": [
+        { "id": "deity:quiet-lamplighter", "name": "The Quiet Lamplighter", "description": "A figure in coastal doctrine whose independent existence is unresolved.", "divine_domains": ["Hospitality", "safe crossings"], "claim_refs": ["claim:voices-in-lenses"] }
+      ],
+      "celestial_systems": [
+        {
+          "id": "sky:straits",
+          "name": "Straits sky",
+          "description": "Short winter evenings leave crews less time to expose and seal the lenses.",
+          "calendar_system": "Harbors publish watch lists by daybreak and seasonal tide tables.",
+          "seasonal_cycles": [
+            { "id": "cycle:short-evenings", "name": "Short evenings", "description": "Low winter sun sets behind the western cliffs earlier for the eastern loading ledges." }
+          ],
+          "consequences": [{ "description": "Cliff crews transport emergency lenses to higher yards.", "affected_refs": ["facility:split-beacons"] }]
+        }
+      ]
+    },
+    "WF-03": {
+      "world_geography": "Two shores face each other across a narrow fog-prone strait with a deep night channel and slow coastal crossings.",
+      "continents": [
+        { "id": "continent:long-shelf", "name": "Long Shelf", "description": "A long western coast with raised rock headlands.", "detail_status": "outline", "approval": "draft" },
+        { "id": "continent:red-terrace", "name": "Red Terrace", "description": "An eastern coast largely sheltered from winter winds.", "detail_status": "outline", "approval": "draft" }
+      ],
+      "nations": [
+        { "id": "nation:beacon-coast", "name": "Beacon Coast", "description": "A west-coast polity with open beacon workshops and a historic Lamplighter tradition.", "detail_status": "outline", "approval": "draft", "continent_refs": ["continent:long-shelf"], "culture_refs": ["culture:coast-watch"], "religion_refs": ["religion:lamplighter"], "language_refs": ["language:three-flash"] },
+        { "id": "nation:stone-berth", "name": "Stone Berth", "description": "An east-coast polity where freight keeps daylight pilots employed.", "detail_status": "outline", "approval": "draft", "continent_refs": ["continent:red-terrace"], "culture_refs": ["culture:day-carriers"], "diplomatic_relationships": [{ "nation_ref": "nation:beacon-coast", "description": "Shares the night-channel signal chart while keeping separate harbor taxes." }] }
+      ],
+      "regions": [
+        { "id": "region:duskglass-channel", "name": "Duskglass Channel", "description": "An ecological and shipping region straddling two jurisdictions.", "detail_status": "outline", "approval": "draft", "continent_refs": ["continent:long-shelf", "continent:red-terrace"], "nation_refs": ["nation:beacon-coast", "nation:stone-berth"] }
+      ],
+      "settlements": [
+        { "id": "settlement:widemark", "name": "Widemark", "description": "A tower harbor that can send spare lenses uphill on short evenings.", "detail_status": "outline", "approval": "draft", "region_ref": "region:duskglass-channel", "nation_ref": "nation:beacon-coast" }
+      ],
+      "climates": [
+        { "id": "climate:stalled-fog", "name": "Stalled evening fog", "description": "Still evenings often cover the harbor before the higher ledges; occasional complete cover closes both yards." }
+      ],
+      "resources": [
+        { "id": "resource:duskglass", "name": "Duskglass", "description": "A light-bearing stone found in the exposed western shelf.", "distribution_refs": ["continent:long-shelf"], "magic_system_refs": ["magic:glass-tending"] }
+      ],
+      "routes": [
+        { "id": "route:night-channel", "name": "Night channel", "description": "In clear air, ships cross the deep channel by a sequence of public beacons. The daylight convoy remains available after a failed charge.", "based_on": ["facility:split-beacons", "law:real-dusk", "convention:open-signals"] }
+      ],
+      "livelihoods": [
+        { "id": "livelihood:channel-freight", "name": "Channel freight", "description": "Freight crews shift perishable cargo on lit evenings and reserve staple goods for daylight convoy days.", "based_on": ["route:night-channel"] }
+      ],
+      "facilities": [
+        { "id": "facility:split-beacons", "name": "Split beacons", "description": "Each harbor pairs a loading ledge on high rock with a lower workshop for recutting fragile lenses.", "based_on": ["climate:stalled-fog", "resource:duskglass"] }
+      ],
+      "resident_occupations": [
+        { "id": "occupation:watch-lens-setter", "name": "Watch lens setter", "description": "Tests samples on the upper ledge and lowers a tally flag before deciding which lenses to deliver.", "based_on": ["facility:split-beacons", "magic:glass-tending"] }
+      ],
+      "daily_routines": [
+        { "id": "routine:watch-board", "name": "Change the watch board", "description": "At dusk, the pilot reads the tally flag and posts the next viable departure for freight crews.", "based_on": ["occupation:watch-lens-setter", "route:night-channel", "livelihood:channel-freight"] }
+      ],
+      "wonders": [
+        { "id": "wonder:bright-reef", "name": "Bright Reef", "description": "Thin seams glimmer where the last direct light strikes the exposed reef. Dock apprentices watch to learn which yards still receive direct light.", "based_on": ["resource:duskglass", "law:real-dusk"] }
+      ]
+    },
+    "WF-04": {
+      "current_era_ref": "era:common-watch",
+      "historical_eras": [
+        { "id": "era:common-watch", "name": "Common Watch", "description": "The early years of shared signal charts and separate local customs." }
+      ],
+      "historical_events": [
+        {
+          "id": "event:open-beacons", "name": "The opening of the beacons", "description": "The two coasts adopted a common public signal chart after a season of delayed freight.",
+          "era_ref": "era:common-watch",
+          "participant_refs": ["nation:beacon-coast", "nation:stone-berth"],
+          "causes": ["Pilots could read local signals and lost time translating the neighboring chart at sea."],
+          "consequences": [
+            { "description": "Channel wayfinders can now learn one public chart on either shore.", "timing": "ongoing", "affected_refs": ["language:three-flash", "route:night-channel"] }
+          ],
+          "in_world_evidence": ["A stamped common chart hangs at the watch college."],
+          "turning_point": true
+        }
+      ],
+      "cultures": [
+        { "id": "culture:coast-watch", "name": "Coast Watch towns", "description": "A network of workshops holds evening repairs open to visitors.", "core_values": ["Public knowledge of signal meanings"], "internal_variation": ["Some artisans favor closed apprenticeships for lens cutting."], "language_refs": ["language:three-flash"], "religion_refs": ["religion:lamplighter"] },
+        { "id": "culture:day-carriers", "name": "Day carriers", "description": "Eastern freight families take pride in safe daylight runs.", "internal_variation": ["Younger pilots often learn both systems to run mixed schedules."] }
+      ],
+      "languages": [
+        { "id": "language:three-flash", "name": "Three-flash signals", "description": "A limited, learned register of shutter patterns used to coordinate safe passage.", "use_contexts": ["Maritime approach", "Beacon signaling"], "distribution_refs": ["region:duskglass-channel"] }
+      ],
+      "institutions": [
+        { "id": "institution:watch-college", "name": "Watch College", "description": "Offers tide reading, signal drills and spare-lens inspections on both shores." }
+      ],
+      "religions": [
+        { "id": "religion:lamplighter", "name": "Lamplighter tradition", "description": "An informal tradition of leaving lamps out for late arrivals.", "deity_refs": ["deity:quiet-lamplighter"], "doctrine_claim_refs": ["claim:voices-in-lenses"], "worship_practices": ["Keep a steady ordinary lamp in the window while a visitor is still expected."] }
+      ],
+      "mythology": [
+        { "id": "myth:the-waiting-light", "name": "The waiting light", "description": "A ballad says that patient visitors hear the dead in freshly charged lenses.", "topic": "afterlife", "claim_refs": ["claim:voices-in-lenses"] }
+      ],
+      "legal_conventions": [
+        { "id": "convention:open-signals", "name": "Open Signal Treaty", "description": "Two public beacon patterns are reserved for navigation. Split flashes are allowed for local signaling outside those patterns.", "kind": "treaty", "jurisdiction_refs": ["nation:beacon-coast", "nation:stone-berth"], "regulated_refs": ["magic:glass-tending", "magic:split-flash"] }
+      ],
+      "world_dynamics": [
+        { "id": "dynamic:shared-crossings", "name": "Cross-coast apprenticeship", "description": "A common chart now gives pilots more opportunities to work on either shore.", "kind": "emerging_opportunity", "based_on": ["event:open-beacons", "convention:open-signals"] }
+      ]
+    },
+    "WF-05": {
+      "facts_and_claims": [
+        { "id": "claim:voices-in-lenses", "statement": "Some duskglass lenses retain the voices of people who have died.", "classification": "unresolved", "truth": "undetermined", "approval": "draft", "canonical_scope": "Duskglass Straits reference example", "about_refs": ["resource:duskglass"] }
+      ],
+      "knowledge_and_beliefs": [
+        { "holder": "A Widemark lens apprentice", "claim_id": "claim:voices-in-lenses", "understanding": "Believes the ballad describes real voices and listens after recutting a lens.", "information_type": "belief", "source": "myth:the-waiting-light" }
+      ]
+    },
+    "WF-06": {
+      "fixed_conditions": { "shared_navigation_treaty": true, "mandatory_global_threat": false },
+      "protected_references": ["law:real-dusk", "law:spent-light"],
+      "allowed_proposals": ["Local departures, port customs and maintenance practices within shared signal rules."],
+      "expansion_targets": [
+        { "target_ref": "nation:beacon-coast", "template": "nation", "context_refs": ["convention:open-signals", "religion:lamplighter", "law:real-dusk"] },
+        { "target_ref": "settlement:widemark", "template": "settlement", "context_refs": ["facility:split-beacons", "convention:open-signals"], "generation_dependency_refs": ["nation:beacon-coast"] }
+      ]
+    },
+    "WF-07": {
+      "features": [
+        { "name": "Readable harbor watch boards", "intended_representation": ["L1", "L2"], "actual_status": "concept only" }
+      ]
+    }
+  },
+  "validation": {
+    "material_conflicts": [],
+    "assumptions": ["Both nations can crew the daylight convoy and maintain independent shore marks."],
+    "dependencies": ["Night passage requires both a usable dusk charge and clear air across the channel."],
+    "unresolved_questions": ["Whether the voices in freshly charged lenses are real.", "Which disputed harbor taxes the treaty leaves for the nation drafts to resolve."]
+  }
+}

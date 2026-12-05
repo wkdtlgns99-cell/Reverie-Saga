@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World Foundation 1.2 — director-review candidate",
+  "description": "Initial world foundations and typed references to downstream content. The companion authoring record has a separate schema entry point.",
+  "type": "object",
+  "required": ["metadata", "domains"],
+  "additionalProperties": false,
+  "properties": {"metadata": {"$ref": "#/$defs/metadata"}, "domains": {"$ref": "#/$defs/domains"}},
+  "allOf": [
+    {
+      "if": {"properties": {"metadata": {"properties": {"mode": {"const": "A"}}}}},
+      "then": {
+        "properties": {
+          "metadata": {"properties": {"id": {"$ref": "#/$defs/id"}, "content_status": {"const": "non-canonical reference"}}}
+        }
+      },
+      "else": {
+        "properties": {
+          "metadata": {"properties": {"content_status": {"const": "production draft"}}},
+          "domains": {
+            "properties": {
+              "WF-05": {
+                "properties": {
+                  "facts_and_claims": {
+                    "items": {
+                      "if": {"properties": {"classification": {"const": "confirmed"}}},
+                      "then": {"required": ["source"]}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "id": {"type": "string", "pattern": "^\\S+$"},
+    "text_list": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "metadata": {
+      "type": "object",
+      "required": ["template_version", "id", "name", "mode", "scope", "content_status"],
+      "additionalProperties": false,
+      "properties": {
+        "template_version": {"const": "1.2"},
+        "id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "name": {"$ref": "#/$defs/text"},
+        "mode": {"enum": ["A", "B"]},
+        "scope": {"$ref": "#/$defs/text"},
+        "content_status": {"enum": ["non-canonical reference", "production draft"]},
+        "tags": {"$ref": "#/$defs/text_list"}
+      }
+    },
+    "domains": {
+      "type": "object",
+      "required": ["WF-01", "WF-02", "WF-03", "WF-04", "WF-05", "WF-06"],
+      "additionalProperties": false,
+      "properties": {
+        "WF-01": {"$ref": "#/$defs/world_identity"},
+        "WF-02": {"$ref": "#/$defs/fundamental_laws"},
+        "WF-03": {"$ref": "#/$defs/civilization_and_environment"},
+        "WF-04": {"$ref": "#/$defs/history_and_society"},
+        "WF-05": {"$ref": "#/$defs/canon_and_knowledge"},
+        "WF-06": {"$ref": "#/$defs/world_references"}
+      }
+    },
+    "world_identity": {
+      "type": "object",
+      "required": ["premise", "player_experience"],
+      "additionalProperties": false,
+      "properties": {
+        "premise": {"$ref": "#/$defs/text"},
+        "player_experience": {"$ref": "#/$defs/text"},
+        "creative_direction": {"$ref": "#/$defs/text"},
+        "genre": {"$ref": "#/$defs/text"},
+        "themes": {"$ref": "#/$defs/text_list"},
+        "distinguishing_refs": {"$ref": "#/$defs/id_refs"},
+        "overall_atmosphere": {"$ref": "#/$defs/text"}
+      }
+    },
+    "fundamental_laws": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fundamental_laws": {"type": "array", "items": {"$ref": "#/$defs/law"}},
+        "cosmology": {"type": "array", "items": {"$ref": "#/$defs/cosmology"}},
+        "metaphysics": {"type": "array", "items": {"$ref": "#/$defs/metaphysics"}},
+        "celestial_systems": {"type": "array", "items": {"$ref": "#/$defs/celestial_system"}},
+        "power_scale": {"$ref": "#/$defs/power_scale"}
+      }
+    },
+    "law": {
+      "type": "object",
+      "required": ["id", "name", "statement", "scope", "rule_kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "statement": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "rule_kind": {"enum": ["constraint", "default"]},
+        "limits": {"$ref": "#/$defs/text_list"},
+        "exceptions": {"type": "array", "items": {"$ref": "#/$defs/law_exception"}},
+        "conditions": {"$ref": "#/$defs/text_list"},
+        "consequences": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+        "related_rule_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "civilization_and_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "world_geography": {"$ref": "#/$defs/text"},
+        "strategic_connections": {"type": "array", "items": {"$ref": "#/$defs/strategic_connection"}},
+        "civilization_paradigm": {"$ref": "#/$defs/text"},
+        "shared_ecology": {"$ref": "#/$defs/text"},
+        "global_climate": {"$ref": "#/$defs/text"},
+        "global_trade_summary": {"$ref": "#/$defs/text"},
+        "global_trade_refs": {"$ref": "#/$defs/id_refs"},
+        "global_reserve_currency_ref": {"$ref": "#/$defs/id"}
+      }
+    },
+    "history_and_society": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_era_ref": {"$ref": "#/$defs/id"},
+        "initial_world_dynamics": {"type": "array", "items": {"$ref": "#/$defs/world_dynamic"}}
+      }
+    },
+    "canon_and_knowledge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "facts_and_claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+        "collective_knowledge": {"type": "array", "items": {"$ref": "#/$defs/collective_knowledge"}},
+        "narrative_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "statement", "classification", "truth", "approval", "canonical_scope", "visibility"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "statement": {"$ref": "#/$defs/text"},
+        "classification": {"enum": ["confirmed", "proposed", "unresolved"]},
+        "truth": {"enum": ["true", "false", "undetermined"]},
+        "approval": {"enum": ["draft", "approved", "rejected"]},
+        "canonical_scope": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/text"},
+        "time_reference": {"$ref": "#/$defs/text"},
+        "modification_authority": {"$ref": "#/$defs/text"},
+        "about_refs": {"$ref": "#/$defs/id_refs"},
+        "place_ref": {"$ref": "#/$defs/id"},
+        "visibility": {"$ref": "#/$defs/visibility"},
+        "resolution_authority": {"const": "editorial_approval"},
+        "baseline_roster": {"$ref": "#/$defs/baseline_roster"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"classification": {"const": "confirmed"}}},
+          "then": {"properties": {"truth": {"enum": ["true", "false"]}}},
+          "else": {"properties": {"truth": {"const": "undetermined"}}}
+        },
+        {
+          "if": {"properties": {"classification": {"const": "proposed"}}},
+          "then": {"properties": {"approval": {"enum": ["draft", "rejected"]}}}
+        },
+        {
+          "if": {"required": ["resolution_authority"]},
+          "then": {"properties": {"classification": {"const": "unresolved"}}}
+        },
+        {
+          "if": {"required": ["baseline_roster"]},
+          "then": {
+            "required": ["time_reference"],
+            "properties": {"classification": {"const": "confirmed"}, "truth": {"const": "true"}}
+          }
+        }
+      ]
+    },
+    "feature": {
+      "type": "object",
+      "required": ["name", "intended_representation"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "intended_representation": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["L0", "L1", "L2", "L3", "L4"]}}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["material_conflicts", "assumptions", "dependencies", "unresolved_questions"],
+      "additionalProperties": false,
+      "properties": {
+        "material_conflicts": {"$ref": "#/$defs/text_list"},
+        "assumptions": {"$ref": "#/$defs/text_list"},
+        "dependencies": {"$ref": "#/$defs/text_list"},
+        "unresolved_questions": {"$ref": "#/$defs/text_list"}
+      }
+    },
+    "id_refs": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "effect": {
+      "type": "object",
+      "required": ["description"],
+      "additionalProperties": false,
+      "properties": {"description": {"$ref": "#/$defs/text"}, "affected_refs": {"$ref": "#/$defs/id_refs"}}
+    },
+    "capability_band": {
+      "type": "object",
+      "required": ["name", "capabilities"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "capabilities": {"$ref": "#/$defs/text_list", "minItems": 1},
+        "availability": {"$ref": "#/$defs/text"},
+        "reach": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "power_scale": {
+      "type": "object",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"$ref": "#/$defs/text"},
+        "capability_bands": {"type": "array", "items": {"$ref": "#/$defs/capability_band"}},
+        "power_distribution": {"$ref": "#/$defs/text"},
+        "destructive_scale": {"$ref": "#/$defs/text"},
+        "absolute_rule_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "metaphysics": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"},
+        "rule_refs": {"$ref": "#/$defs/id_refs"},
+        "claim_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "cosmology": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"},
+        "reality_structure": {"$ref": "#/$defs/text"},
+        "boundary_rule_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "celestial_system": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"},
+        "consequences": {"type": "array", "items": {"$ref": "#/$defs/effect"}}
+      }
+    },
+    "world_dynamic": {
+      "type": "object",
+      "required": ["id", "name", "description", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"},
+        "scope": {"$ref": "#/$defs/text"},
+        "kind": {
+          "enum": [
+            "regional_tension",
+            "emerging_opportunity",
+            "worldwide_challenge",
+            "prosperity",
+            "competing_ideology",
+            "future_uncertainty",
+            "existential_threat",
+            "large_scale_conflict"
+          ]
+        },
+        "consequences": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+        "scope_refs": {"$ref": "#/$defs/id_refs"},
+        "world_significance": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"kind": {"const": "regional_tension"}}},
+      "then": {"required": ["world_significance"]}
+    },
+    "reference_source": {
+      "type": "object",
+      "required": ["package_ref", "revision", "source", "world_ref"],
+      "additionalProperties": false,
+      "properties": {
+        "package_ref": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/text"},
+        "world_ref": {"$ref": "#/$defs/id"},
+        "provided_entities": {"type": "array", "items": {"$ref": "#/$defs/provided_entity"}}
+      }
+    },
+    "local_variation": {
+      "type": "object",
+      "required": ["rule_ref", "scope_refs", "description", "approval", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "rule_ref": {"$ref": "#/$defs/id"},
+        "scope_refs": {"$ref": "#/$defs/id_refs", "minItems": 1},
+        "description": {"$ref": "#/$defs/text"},
+        "approval": {"enum": ["draft", "approved", "rejected"]},
+        "source": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["applicable_default", "defined_exception"]},
+        "exception_ref": {"$ref": "#/$defs/id"}
+      },
+      "allOf": [
+        {"if": {"properties": {"approval": {"const": "approved"}}}, "then": {"required": ["source"]}},
+        {
+          "if": {"properties": {"basis": {"const": "defined_exception"}}},
+          "then": {"required": ["exception_ref"]},
+          "else": {"not": {"required": ["exception_ref"]}}
+        }
+      ]
+    },
+    "expansion_target": {
+      "type": "object",
+      "required": ["target_ref", "template"],
+      "additionalProperties": false,
+      "properties": {
+        "target_ref": {"$ref": "#/$defs/id"},
+        "template": {"$ref": "#/$defs/content_kind"},
+        "context_refs": {"$ref": "#/$defs/id_refs"},
+        "generation_dependency_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "law_exception": {
+      "type": "object",
+      "required": ["id", "conditions", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "conditions": {"$ref": "#/$defs/text_list", "minItems": 1},
+        "outcome": {"$ref": "#/$defs/text"}
+      }
+    },
+    "strategic_connection": {
+      "type": "object",
+      "required": ["id", "name", "description", "scale", "endpoint_refs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "description": {"$ref": "#/$defs/text"},
+        "based_on": {"$ref": "#/$defs/id_refs"},
+        "scale": {"enum": ["intercontinental", "international", "world_critical"]},
+        "endpoint_refs": {"$ref": "#/$defs/id_refs", "minItems": 2, "maxItems": 2},
+        "world_significance": {"$ref": "#/$defs/text"},
+        "route_refs": {"$ref": "#/$defs/id_refs"}
+      },
+      "if": {"properties": {"scale": {"const": "world_critical"}}},
+      "then": {"required": ["world_significance"]}
+    },
+    "content_kind": {
+      "enum": [
+        "continent",
+        "nation",
+        "civilization",
+        "culture",
+        "religion",
+        "faction",
+        "institution",
+        "region",
+        "ecosystem",
+        "resource",
+        "material",
+        "transportation",
+        "trade_network",
+        "settlement",
+        "facility",
+        "shop",
+        "role",
+        "npc",
+        "companion",
+        "monster",
+        "equipment",
+        "item",
+        "skill",
+        "crafting",
+        "rune",
+        "narrative",
+        "scenario",
+        "event",
+        "quest",
+        "dialogue",
+        "puzzle",
+        "legendary",
+        "audio_visual",
+        "magic_system",
+        "species",
+        "deity",
+        "language",
+        "historical_event",
+        "pantheon",
+        "historical_era",
+        "landmark",
+        "landform",
+        "climate_zone",
+        "exploration_area",
+        "dungeon",
+        "currency",
+        "agreement",
+        "major_relationship",
+        "mythology"
+      ]
+    },
+    "collective_knowledge": {
+      "type": "object",
+      "required": ["claim_id", "understanding", "information_type", "holder_ref"],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {"$ref": "#/$defs/id"},
+        "understanding": {"$ref": "#/$defs/text"},
+        "information_type": {"enum": ["knowledge", "belief", "rumor", "hypothesis", "doctrine", "propaganda"]},
+        "source": {"$ref": "#/$defs/text"},
+        "access": {"$ref": "#/$defs/text"},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "holder_ref": {"$ref": "#/$defs/id"},
+        "source_ref": {"$ref": "#/$defs/id"}
+      }
+    },
+    "reference_kind": {
+      "anyOf": [
+        {"$ref": "#/$defs/content_kind"},
+        {
+          "enum": [
+            "world",
+            "law",
+            "law_exception",
+            "metaphysics",
+            "cosmology",
+            "celestial_system",
+            "strategic_connection",
+            "world_dynamic",
+            "claim"
+          ]
+        }
+      ]
+    },
+    "provided_entity": {
+      "type": "object",
+      "required": ["entity_ref", "kind", "locator", "visibility"],
+      "additionalProperties": false,
+      "properties": {
+        "entity_ref": {"$ref": "#/$defs/id"},
+        "kind": {"$ref": "#/$defs/reference_kind"},
+        "locator": {"$ref": "#/$defs/text"},
+        "visibility": {"$ref": "#/$defs/visibility"}
+      }
+    },
+    "visibility": {"enum": ["public", "protected"]},
+    "baseline_roster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "scope_ref", "member_refs"],
+      "properties": {
+        "kind": {"$ref": "#/$defs/content_kind"},
+        "scope_ref": {"$ref": "#/$defs/id"},
+        "member_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "world_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"declared_entities": {"type": "array", "items": {"$ref": "#/$defs/declared_entity"}}}
+    },
+    "declared_entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "name", "world_significance", "visibility"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"$ref": "#/$defs/content_kind"},
+        "name": {"$ref": "#/$defs/text"},
+        "world_significance": {"$ref": "#/$defs/text"},
+        "visibility": {"$ref": "#/$defs/visibility"}
+      }
+    },
+    "authoring_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template_version", "world_ref", "validation"],
+      "properties": {
+        "template_version": {"const": "1.2"},
+        "world_ref": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fixed_conditions": {"type": "object"},
+            "protected_references": {"$ref": "#/$defs/id_refs"},
+            "allowed_proposals": {"$ref": "#/$defs/text_list"},
+            "reference_sources": {"type": "array", "items": {"$ref": "#/$defs/reference_source"}},
+            "local_variations": {"type": "array", "items": {"$ref": "#/$defs/local_variation"}},
+            "expansion_targets": {"type": "array", "items": {"$ref": "#/$defs/expansion_target"}}
+          }
+        },
+        "representation_intents": {"type": "array", "items": {"$ref": "#/$defs/feature"}},
+        "validation": {"$ref": "#/$defs/validation"}
+      },
+      "if": {"properties": {"world_ref": {"type": "null"}}},
+      "then": {"properties": {"validation": {"properties": {"unresolved_questions": {"minItems": 1}}}}}
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "metadata": {
+    "template_version": "1.2",
+    "id": "world:duskglass-straits",
+    "name": "Duskglass Straits",
+    "mode": "A",
+    "scope": "Foundations of the known world shared by Long Shelf and Red Terrace, and their first common navigation era.",
+    "content_status": "non-canonical reference",
+    "tags": ["coastal-fantasy", "trade", "public-infrastructure"]
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "Prepared stone can hold the last natural daylight. The two known continental coasts now share signals across the strait, and their common crossing still depends on rare clear twilight.",
+      "player_experience": "Explore a world in which access to light shapes passage, trade and political cooperation.",
+      "genre": "Coastal fantasy",
+      "themes": ["Who should control infrastructure that everyone depends on?"],
+      "distinguishing_refs": ["law:real-dusk", "connection:duskglass-straits", "event:open-beacons"],
+      "overall_atmosphere": "Luminous workrooms, unsettled fog and patient coastal craft."
+    },
+    "WF-02": {
+      "fundamental_laws": [
+        {
+          "id": "law:real-dusk",
+          "name": "Last natural light",
+          "statement": "Prepared duskglass stores the final direct daylight and gives it back once before dawn.",
+          "scope": "All duskglass throughout the known world.",
+          "rule_kind": "constraint",
+          "conditions": ["The stone is prepared and held in direct natural twilight."],
+          "limits": ["Reflected or artificial light cannot recharge it."],
+          "consequences": [
+            {
+              "description": "Direct twilight limits the reliability of night passage. The two coasts need a shared way to stay connected when duskglass is uncharged.",
+              "affected_refs": ["connection:duskglass-straits", "agreement:open-signals"]
+            }
+          ],
+          "related_rule_refs": ["law:spent-light"]
+        },
+        {
+          "id": "law:spent-light",
+          "name": "Spent light",
+          "statement": "Discharged duskglass cools and gives off insufficient heat to cook food or forge metal.",
+          "scope": "All duskglass throughout the known world.",
+          "rule_kind": "constraint",
+          "related_rule_refs": ["law:real-dusk"]
+        }
+      ],
+      "power_scale": {
+        "summary": "Duskglass changes how far a visible signal can reach. Its physical limits leave propulsion and heat to other technologies.",
+        "capability_bands": [
+          {
+            "name": "Trained glass tender",
+            "capabilities": ["Send a short signal to any receiver in visible range."],
+            "availability": "Learned in multiple communities.",
+            "reach": "Line of sight.",
+            "based_on": ["magic:glass-tending"]
+          }
+        ],
+        "absolute_rule_refs": ["law:real-dusk", "law:spent-light"]
+      },
+      "cosmology": [
+        {
+          "id": "cosmos:visible-skies",
+          "name": "Visible skies",
+          "description": "Travelers navigate by a stable sun and by the changing position of one visible moon."
+        }
+      ],
+      "metaphysics": [
+        {
+          "id": "metaphysics:last-light",
+          "name": "Last light doctrine",
+          "description": "Whether the final daylight holds a trace of the dead remains debated.",
+          "claim_refs": ["claim:voices-in-lenses"]
+        }
+      ],
+      "celestial_systems": [
+        {
+          "id": "sky:straits",
+          "name": "Straits sky",
+          "description": "A predictable sun and one visible moon govern natural light. Low winter sun shortens direct twilight on shores overshadowed by high ground.",
+          "consequences": [
+            {
+              "description": "Seasonal differences in visibility constrain night travel on both shores.",
+              "affected_refs": ["connection:duskglass-straits"]
+            }
+          ]
+        }
+      ]
+    },
+    "WF-03": {
+      "world_geography": "Long Shelf and Red Terrace face one another across the Duskglass Straits. The strait is the principal connection of the known shores.",
+      "strategic_connections": [
+        {
+          "id": "connection:duskglass-straits",
+          "name": "Crossing of the Duskglass Straits",
+          "description": "The intercontinental link is usable in daylight, with an additional night option where shared signals and visibility allow.",
+          "scale": "intercontinental",
+          "endpoint_refs": ["continent:long-shelf", "continent:red-terrace"],
+          "route_refs": ["route:night-channel"],
+          "based_on": ["law:real-dusk", "agreement:open-signals"]
+        }
+      ],
+      "global_climate": "A fog belt spans both shores. Local exposure and cover determine when direct twilight is usable.",
+      "global_trade_summary": "Eastern navigation relies on the western supply of duskglass during seasons when both coasts use night passage.",
+      "global_trade_refs": ["trade:duskglass-east"]
+    },
+    "WF-04": {
+      "initial_era_ref": "era:common-watch",
+      "initial_world_dynamics": [
+        {
+          "id": "dynamic:shared-crossings",
+          "name": "The Common Watch opens",
+          "description": "The shared vocabulary makes cross-coast work more accessible without ending the two societies' differences.",
+          "kind": "emerging_opportunity",
+          "based_on": ["event:open-beacons", "agreement:open-signals"],
+          "scope_refs": ["nation:beacon-coast", "nation:stone-berth"]
+        }
+      ]
+    },
+    "WF-05": {
+      "facts_and_claims": [
+        {
+          "id": "claim:voices-in-lenses",
+          "statement": "Some duskglass lenses retain the voices of people who have died.",
+          "classification": "unresolved",
+          "truth": "undetermined",
+          "approval": "draft",
+          "canonical_scope": "Duskglass Straits reference example",
+          "about_refs": ["resource:duskglass"],
+          "visibility": "public",
+          "resolution_authority": "editorial_approval"
+        }
+      ],
+      "collective_knowledge": [
+        {
+          "holder_ref": "religion:lamplighter",
+          "claim_id": "claim:voices-in-lenses",
+          "understanding": "The ballad carries the idea that the dead can be heard in freshly charged lenses. Adherents interpret it differently.",
+          "information_type": "belief",
+          "source_ref": "myth:the-waiting-light"
+        }
+      ]
+    },
+    "WF-06": {
+      "declared_entities": [
+        {
+          "id": "continent:long-shelf",
+          "kind": "continent",
+          "name": "Long Shelf",
+          "world_significance": "One of the two shores whose cooperation defines the known world.",
+          "visibility": "public"
+        },
+        {
+          "id": "continent:red-terrace",
+          "kind": "continent",
+          "name": "Red Terrace",
+          "world_significance": "The eastern shore of the common crossing.",
+          "visibility": "public"
+        },
+        {
+          "id": "nation:beacon-coast",
+          "kind": "nation",
+          "name": "Beacon Coast",
+          "world_significance": "Western signatory and principal source of duskglass.",
+          "visibility": "public"
+        },
+        {
+          "id": "nation:stone-berth",
+          "kind": "nation",
+          "name": "Stone Berth",
+          "world_significance": "Eastern signatory and beneficiary of shared signaling.",
+          "visibility": "public"
+        },
+        {
+          "id": "region:duskglass-channel",
+          "kind": "region",
+          "name": "Duskglass Channel",
+          "world_significance": "The shared weather and navigation context for the cross-coast treaty.",
+          "visibility": "public"
+        },
+        {
+          "id": "route:night-channel",
+          "kind": "transportation",
+          "name": "Night channel",
+          "world_significance": "Enables night passage between continents under the world's light constraints.",
+          "visibility": "public"
+        },
+        {
+          "id": "resource:duskglass",
+          "kind": "resource",
+          "name": "Duskglass",
+          "world_significance": "Shared navigation depends on its constrained storage of twilight.",
+          "visibility": "public"
+        },
+        {
+          "id": "magic:glass-tending",
+          "kind": "magic_system",
+          "name": "Glass tending",
+          "world_significance": "Makes natural light usable for intercontinental signaling.",
+          "visibility": "public"
+        },
+        {
+          "id": "era:common-watch",
+          "kind": "historical_era",
+          "name": "Common Watch",
+          "world_significance": "Identifies the initial era of shared navigation.",
+          "visibility": "public"
+        },
+        {
+          "id": "event:open-beacons",
+          "kind": "historical_event",
+          "name": "The opening of the beacons",
+          "world_significance": "The adoption of common signals created the current treaty era.",
+          "visibility": "public"
+        },
+        {
+          "id": "agreement:open-signals",
+          "kind": "agreement",
+          "name": "Open Signal Treaty",
+          "world_significance": "Establishes shared signaling across otherwise distinct jurisdictions.",
+          "visibility": "public"
+        },
+        {
+          "id": "trade:duskglass-east",
+          "kind": "trade_network",
+          "name": "Cross-coast duskglass supply",
+          "world_significance": "Links eastern night navigation to a western resource supply.",
+          "visibility": "public"
+        },
+        {
+          "id": "language:three-flash",
+          "kind": "language",
+          "name": "Three-flash signals",
+          "world_significance": "A common signaling register lets both shores coordinate passage.",
+          "visibility": "public"
+        },
+        {
+          "id": "religion:lamplighter",
+          "kind": "religion",
+          "name": "Lamplighter tradition",
+          "world_significance": "Holds the cross-coast belief about voices in duskglass.",
+          "visibility": "public"
+        },
+        {
+          "id": "myth:the-waiting-light",
+          "kind": "mythology",
+          "name": "The waiting light",
+          "world_significance": "An attributed account behind a shared interpretation of duskglass.",
+          "visibility": "public"
+        }
+      ]
+    }
+  }
+}

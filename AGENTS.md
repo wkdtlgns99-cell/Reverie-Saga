@@ -13,3 +13,13 @@
 These routes alone authorize no automatic next task,agent launch,publication or remote administration.
 Explicitly requested automatic work follows the [execution policy](docs/AUTONOMOUS_EXECUTION.md);
 reading it does not activate or resume a paused goal.
+
+## Task Rules
+
+Read every matching file from disk before starting work. Reapply this routing when the scope changes.
+
+- Gameplay and internal game design: [Game Design Rules](docs/GAME_DESIGN_RULES.md).
+- Code, tests and executable configuration: [Coding Rules](docs/CODING_RULES.md).
+- Game asset selection, sourcing and use, including models, rigging, animation, equipment binding, textures, shaders, effects and audio: [Art Rules](docs/ART_RULES.md).
+
+Tasks crossing disciplines require all applicable rules. A Unity code change to weapon animation requires both Coding Rules and Art Rules.

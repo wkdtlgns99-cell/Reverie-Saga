@@ -170,12 +170,14 @@ namespace ReverieSaga
         double nextCombatAction;
         int? hpBeforeCast;
         double animationEnd;
+        double animationDuration = StepInterval;
         Vector2 animationFrom;
         Vector2 scroll;
         Village3DPreview preview;
         Dungeon2DPreview spritePreview;
         bool pixelLabGuard;
         bool show3D = true;
+        bool showForgeArt;
         bool previewFailed;
         [SerializeField] string worldSeed;
         [SerializeField] string dungeonTrial;
@@ -292,7 +294,9 @@ namespace ReverieSaga
                 else if (snapshot != null && next.Location != snapshot.Location)
                 {
                     animationFrom = snapshot.Location;
-                    animationEnd = now + StepInterval;
+                    animationDuration = !next.InDungeon && show3D && (preview?.HasFieldRig ?? false)
+                        ? Village3DPreview.FieldStepSeconds : StepInterval;
+                    animationEnd = now + animationDuration;
                 }
                 if (next.has_interaction != (snapshot?.has_interaction ?? false))
                     scroll.y = next.has_interaction ? 10000 : 0;
@@ -482,6 +486,7 @@ namespace ReverieSaga
             bool wasPending = pending != null;
             Receive(now);
             if (now < animationEnd || (spritePreview != null && (snapshot?.InDungeon ?? false)) ||
+                (show3D && focusedWindow == this && (preview?.NeedsVillageIdleRepaint(now) ?? false)) ||
                 ((show3D || (snapshot?.InDungeon ?? false)) &&
                 (preview?.NeedsRepaint(now) ?? false)))
                 Repaint();
@@ -656,6 +661,17 @@ namespace ReverieSaga
                 return;
             }
             show3D = EditorGUILayout.ToggleLeft("3D 도트 화면", show3D);
+            if (show3D)
+            {
+                bool nextForgeArt = EditorGUILayout.ToggleLeft("대장간 아트 시안", showForgeArt);
+                if (nextForgeArt != showForgeArt)
+                {
+                    showForgeArt = nextForgeArt;
+                    preview?.Dispose();
+                    preview = null;
+                    previewFailed = false;
+                }
+            }
             if (!show3D || !Draw3D(text))
                 DrawMap(text);
             if (snapshot.Room != null && snapshot.Room.can_enter && CanInteract() &&
@@ -820,13 +836,13 @@ namespace ReverieSaga
                     preview = null;
                 }
                 preview ??= new Village3DPreview(snapshot.rows, snapshot.layout,
-                    snapshot.InDungeon ? snapshot.Room.opponent_kind ?? "orc" : null);
+                    snapshot.InDungeon ? snapshot.Room.opponent_kind ?? "orc" : null, showForgeArt);
                 foreach (var npc in snapshot.supply.residents)
                     preview.SetResident(npc.id, npc.x, npc.y, snapshot.rows[npc.y][npc.x] == 'M');
                 double now = EditorApplication.timeSinceStartup;
                 var target = snapshot.Location;
                 var direction = target - animationFrom;
-                var point = Vector2.Lerp(animationFrom, target, 1 - (float)((animationEnd - now) / StepInterval));
+                var point = Vector2.Lerp(animationFrom, target, 1 - (float)((animationEnd - now) / animationDuration));
                 if (snapshot.InDungeon)
                 {
                     var room = snapshot.Room;
@@ -1067,7 +1083,7 @@ namespace ReverieSaga
             if (!showActors)
                 return;
             var target = new Vector2(snapshot.x, snapshot.y);
-            float progress = 1 - (float)((animationEnd - EditorApplication.timeSinceStartup) / StepInterval);
+            float progress = 1 - (float)((animationEnd - EditorApplication.timeSinceStartup) / animationDuration);
             var point = Vector2.Lerp(animationFrom, target, Mathf.Clamp01(progress));
             float px = area.x + (point.x + .5f) * size;
             float py = area.y + (point.y + .5f) * size;

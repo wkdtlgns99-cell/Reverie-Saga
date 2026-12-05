@@ -4,6 +4,8 @@ Task: RS-ARCH-002-B06 | Date:2026-10-03 | Mode:DESIGN | Owner:GPT-6.1 Sol
 Authority: [v2.6 prompt](../docs/ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md), [MASTER](../docs/MASTER_GAME_ARCHITECTURE.md). Historical v1 governance is reference only.
 Contracts extend [BLOCK2](BLOCK_02.md), [BLOCK3](BLOCK_03.md), [BLOCK4](BLOCK_04.md), [BLOCK5](BLOCK_05.md). Python below is interface specification, not production implementation.
 
+2026-12-03 presentation alignment: scope visual benchmark entry to the [URP and modular rendering plan](../docs/RENDERING_AND_ASSET_LOADING_PLAN.md). Link model/motion/VFX candidate runs to the [production catalog](../docs/AI_ASSET_PRODUCTION_CATALOG.md). Qualify compatibility and intended use rights in addition to existing artifact hashes and approval/import evidence.
+
 ## Cross-block Decisions
 
 | Decision | Resolution / evidence |
@@ -16,7 +18,7 @@ Contracts extend [BLOCK2](BLOCK_02.md), [BLOCK3](BLOCK_03.md), [BLOCK4](BLOCK_04
 | Factory | Small local job ledger + typed adapters + immutable manifests; no always-on workflow server/player dependency. Implementation Phase1+ |
 | Ownership | Sol owns architecture/all coding/tests/audit/repair/integration; Astra only concrete blocker advice. Specialized generators are tool roles, not permission to launch agents |
 | Approval | Technical validation, director approval, import and build verification are distinct. Approval binds reviewed hashes; changed inputs/outputs invalidate downstream acceptance |
-| Runtime AI | Optional BYOK windows; zero provider calls during ordinary turns/replay. No mandatory paid relay; prebuilt/cached content supplies complete offline play |
+| Runtime AI | Option C permits optional free-form dialogue and bounded content windows. Use prebuilt/cached content for the complete base game and zero provider calls during ordinary turns and replay. Payment/provider HOLD |
 
 ## A13. Observability / Performance Budget
 
@@ -72,7 +74,7 @@ Phase1 PLANNED harness through ordinary pytest/replay + standard profilers; no f
 | PERF-CATCHUP-01 | Same start + passive86400-second advance, followed by re-entry; compare dense ticks vs proven-sparse path and splits at seconds60/300/43200. Fresh services5runs; compare entire A state/queues/cursors/remainders/event IDs. Full CORE equality for identical B profile. Record cumulative counters/peak staged memory/yield gaps; no normal-turn100ms claim |
 | PERF-CATALOG-01 | A10 synthetic catalog>=6MiB;120 then200 continents; same executable.5 cold +5 warm loads; access sorted IDs through32MiB decoded cache, force eviction/reload; identical typed records/pins |
 | PERF-PROXY-01 | PERF-TURN trace/expected outputs with recursive observed proxy vs an equivalent immutable snapshot/reference reader; interleave A/B runs5pairs. Same core hashes/counters, proxy wraps/reads reported; compare process CPU total, not SQLite wall-time noise. Baseline never ships as an unsafe mutable view |
-| PERF-CLIENT-01 | After client scene exists:1280x720 lowest profile;64 visible modular actors, camera one360-degree rotation per60s, scripted combat/UI/audio.30s warm-up +120s capture,5runs; bind exact scene/assets/graphics/driver hashes |
+| PERF-CLIENT-01 | Planned stress profile after a standalone client scene exists: 1280x720 lowest profile, 64 visible modular actors, scripted movement/combat/UI/audio. Use the approved camera path for the measured build. 30s warm-up, 120s capture, 5 runs. Pin exact scene, assets, graphics profile and driver. Keep the small village migration comparison separate from this stress profile |
 | PERF-FACTORY-01 | Actual DEV-A, one job at a time: SD profile, one representative3D conversion, animation import, audio import, content compile.5 measured jobs per qualified profile; other heavy tools unloaded; record RAM/VRAM/cache/time/license/import result |
 
 1000 commands run after100 warm-up, so measured ticks101..1100; snapshot template contains pending facts1..512. Nearest-rank percentile: sorted samples[index ceil(p*n)-1]; never percentile-of-percentiles. Report per-run p50/p95/p99/max and combined distribution, peaks and attempted/committed/aborted counts. Capture full fixture state/trace before timing. Real benchmark command is written in the implementation work order after the harness exists; now **command NOT_AVAILABLE / result UNVERIFIED**. Do not invent a runnable command.
@@ -382,7 +384,7 @@ class RuntimeProvider(Protocol):
 
 ProductionAdapter returns GENERATED or explicit failure-state manifest; it cannot approve/import/build its own output. No-content/model field uses explicit not-applicable value with justification; unknown provider version/terms cannot pretend to be pinned. ArtifactValidator returns required check evidence; ledger derives VALIDATED only when all required checks PASS. Importer verifies approval/bound hashes and returns IMPORTED only after atomic verified import; build verifier is separate ordinary build/test runner.
 RuntimeProvider may return CANDIDATE/failure only; ACCEPTED/FALLBACK produced by separate acceptance/cache service after persistence and policy. CandidateRecords are immutable typed but not yet authority-approved. ACCEPTED requires accepted_package and persisted bytes; FALLBACK requires a previously accepted pin plus degraded reason; rejection/defer has no usable candidate/package; NEEDS_REVIEW may retain candidate for review but cannot ingest. Accepted pins use B03 PackagePin, bind into A9 durable package state through normal Brain ingestion; no provider object or wall-time field in engines. Secrets/SDK objects/raw JSON stay adapter-only.
-Chosen: local typed Factory ledger, hash-bound validation/approval/import/build and optional bounded BYOK service. Rejected: single omnipotent agent workflow, generation-as-DONE, provider SDKs in engines, live text mutations, per-turn inference, mandatory paid relay, fixed free-play quotas, mandatory manual art production. Escape: replace provider/queue/media converter through pinned handoff/profile and existing conformance checks; retain accepted neutral artifacts/offline packages.
+Use the local typed Factory ledger and hash-bound validation, approval, import and build. Optional runtime services remain bounded by Option C and the payment/provider HOLD. Keep provider SDKs outside engines and validate generated structured data before acceptance. Replace providers, queues or converters through pinned profiles and conformance checks while retaining accepted neutral artifacts and offline packages.
 Mapped: F-02/F-04/F-05/F-06/F-07/F-08/F-09/F-10; AP-01/AP-02/AP-03/AP-04/AP-05/AP-06/AP-07/AP-08/AP-09/AP-10/AP-11; C-01/C-02/C-03/C-04/C-05.
 
 ## PLANNED Acceptance Examples

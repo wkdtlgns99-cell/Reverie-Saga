@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "template_version": "1.1",
+    "id": null,
+    "name": "",
+    "mode": "A",
+    "scope": "",
+    "content_status": "non-canonical reference",
+    "tags": []
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "",
+      "player_experience": "",
+      "creative_direction": "",
+      "genre": "",
+      "themes": [],
+      "atmosphere": "",
+      "distinguishing_refs": []
+    },
+    "WF-02": {
+      "fundamental_laws": [],
+      "magic_systems": [],
+      "cosmology": [],
+      "metaphysics": [],
+      "pantheons": [],
+      "celestial_systems": [],
+      "species": [],
+      "power_scale": {},
+      "deities": []
+    },
+    "WF-03": {
+      "world_geography": "",
+      "continents": [],
+      "nations": [],
+      "regions": [],
+      "settlements": [],
+      "civilizations": [],
+      "ecological_foundations": [],
+      "wonders": [],
+      "frontiers": [],
+      "climate_zones": [],
+      "foundational_resources": [],
+      "macro_landforms": [],
+      "strategic_connections": [],
+      "macro_trade_dependencies": []
+    },
+    "WF-04": {
+      "cultures": [],
+      "institutions": [],
+      "mythology": [],
+      "religions": [],
+      "historical_mysteries": [],
+      "current_era_ref": "",
+      "historical_eras": [],
+      "historical_events": [],
+      "languages": [],
+      "factions": [],
+      "world_dynamics": [],
+      "international_agreements": [],
+      "major_relationships": []
+    },
+    "WF-05": {"facts_and_claims": [], "collective_knowledge": []},
+    "WF-06": {
+      "fixed_conditions": {},
+      "protected_references": [],
+      "allowed_proposals": [],
+      "reference_sources": [],
+      "local_variations": [],
+      "expansion_targets": [],
+      "declared_entities": []
+    },
+    "WF-07": {"features": []}
+  },
+  "validation": {"material_conflicts": [], "assumptions": [], "dependencies": [], "unresolved_questions": []}
+}

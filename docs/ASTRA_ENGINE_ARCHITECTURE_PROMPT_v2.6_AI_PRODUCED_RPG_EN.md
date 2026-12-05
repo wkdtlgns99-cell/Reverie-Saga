@@ -11,7 +11,8 @@
 
 These explicit director instructions supersede conflicting role and development-environment assumptions elsewhere in this document for Reverie Saga.
 
-- Director product clarification2026-11-03:[MASTER §0.4](MASTER_GAME_ARCHITECTURE.md#04-director-clarification--2026-11-03) supersedes optional-NPC-dialogue/generation-windows-only assumptions throughout this prompt and earlier BLOCKs. Memory/personality-grounded live free-form NPC conversation is core;Play requires an established world-wide baseline that changes/expands with player actions. Movement/combat need no per-turn LLM;deterministic truth,validated state changes and frozen replay remain required. Scale,timing,dialogue provider/failure UX and expansion contracts remain unresolved;this review does not authorize production implementation.
+- Current gameplay and AI policy follows [MASTER §0.4](MASTER_GAME_ARCHITECTURE.md#04-director-clarification--2026-11-03) and [Option C](PRODUCT_DIRECTION_2026-11-05.md). Start from an established world-wide baseline. Ship a complete authored base game with optional personality- and memory-grounded free-form dialogue. Runtime payment/provider design remains HOLD. Ordinary movement and combat use deterministic truth, validated state changes and frozen replay.
+- Current graphics planning follows [MASTER §0.5](MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03). Use real-time 3D pixel-art field visuals and 2D dialogue portraits as the product target. Qualify planned Unity URP against the current Built-in prototype. Use the fixed right-oblique camera as the first comparison and retain final camera policy as open. Additional runtime media generation is under consideration. The [URP migration draft](work_orders/RS-PRESENT-URP_MIGRATION.md) requires a separate execution request.
 
 - GPT-6.1 Sol performs all development work: architecture, work-order authoring, simple and complex implementation, tests, defect diagnosis/repair, integration, and technical review. Use Astra only when Sol is blocked and a second opinion is needed; Astra is never a mandatory author or approval gate. The director superseded the earlier Sol/Luna split on 2026-10-02.
 - The historical `ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md` filename is retained for link compatibility; it does not assign authority to Astra. The current working project is `C:\ReverieSaga`; `C:\Quilltale` is read-only evidence.
@@ -98,7 +99,7 @@ Authoritative for **product/game requirements**, including:
 - **AI-first production model: the human acts primarily as director/planner while specialized AI systems produce implementation and assets;**
 - pre-generated asset policy for 2D images, 3D/model assets, animation assistance, music/SFX/voice;
 - player experience;
-- optional runtime BYOK / zero developer-paid API-cost business intent;
+- complete authored base gameplay and optional runtime AI under a deferred payment/provider decision;
 - standalone desktop-game goal.
 
 Technology names inside MASTER that fall within this run's application/runtime architecture scope — e.g. Gradio, Unity, WebSocket, Qdrant, Docker, packaging, persistence, retrieval, or IPC choices — are **reference designs / candidates unless §0.C marks them FIXED**.
@@ -140,12 +141,7 @@ If inputs conflict:
 ### Free-tier / marketing assumption exception
 MASTER statements about provider quota or free capacity — e.g. “1,500 free turns/day”, “unlimited free play”, or equivalent wording — are **marketing assumptions, NOT product requirements or architecture guarantees**.
 
-The preserved business requirements are:
-- BYOK for any shipped runtime LLM-generation feature;
-- zero developer-paid LLM API cost on that normal player runtime-generation path;
-- no mandatory central developer relay server for runtime LLM calls.
-
-Production-time paid AI services used by the developer to pre-generate assets are a separate cost domain and are NOT constrained by player BYOK. Runtime generation capacity is governed by C-02 using current provider/model/tier limits and actual generation-job call counts.
+Keep the authored base game independent of paid AI or provider availability. Player-key billing, developer-paid relay and optional generation credits remain under the [payment/provider HOLD](PRODUCT_DIRECTION_2026-11-05.md#paymentprovider-hold). Production-time tools use a separate cost budget. Estimate runtime generation capacity under C-02 using current provider/model/tier limits and actual generation-job call counts.
 
 ### Current v1 environment note
 - Current v1 CI baseline: **Python 3.12**.
@@ -203,13 +199,13 @@ Sol checks the actual diff, integration path, and verification evidence before m
 GPT-6.1 Sol is responsible for choosing concrete **application/runtime infrastructure and production-orchestration infrastructure** where this section explicitly grants decision freedom. This freedom does not override fixed product identity, Brain language, governance tool families, or explicit production constraints below.
 
 ### FIXED for this run
-- **Product identity:** graphical HD-2D / 2.5D turn-based RPG. It is NOT a text-TRPG runtime and does NOT require per-turn LLM prose narration.
+- **Product identity:** graphical turn-based RPG with real-time 3D pixel-art field visuals, 2D dialogue portraits and a complete authored base game. [MASTER product direction](MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03)
 - **Human role:** the human is primarily Game Director / Designer / Approver. The baseline production workflow must not depend on the human manually coding, drawing pixel art, modeling 3D assets, animating, composing music, or authoring bulk content by hand.
 - **AI-first production:** specialized AI systems generate implementation/content/assets; deterministic validators + approval gates decide what enters the project/build.
 - **Brain implementation language:** Python, minimum supported baseline `>=3.12`. Minor-version policy follows §1; Python 3.13 is preferred unless compatibility evidence justifies another supported Python minor.
 - **2D image production pipeline:** SD 1.5 + LoRA + ADetailer is the current fixed production direction for portraits/illustrations unless the user explicitly changes it.
 - **3D / model / animation / music / SFX / voice production policy:** primarily pre-generated during development using suitable paid AI/services and then curated, versioned, imported, and shipped with the game. Exact providers are replaceable unless explicitly fixed later.
-- **Runtime generation rule:** image/3D/audio generation is NOT on the normal gameplay critical path. Runtime LLM use, if retained, is limited to explicit generation windows such as new-game/world generation, chapter transitions, or loading/preparation steps and must output structured validated data rather than mandatory per-turn prose narration.
+- **Runtime generation rule:** approved shipped assets cover the base game. Optional live free-form dialogue and validated structured content at explicit generation windows follow Option C. Additional runtime media generation requires a separate approved contract. Ordinary movement and combat run independently of providers.
 - **Governance tool families:** Ruff, mypy, import-linter, coverage.py, mutation testing, and pytest are the default tool families required by §3B/§5. Sol may propose replacement only with a same-enforcement-layer equivalent that provides equal or stronger coverage and MUST state justification, migration cost, and lost/gained guarantees; governance approval rules still apply.
 - **Product target:** Windows 11 desktop standalone game.
 - **Core runtime invariants:** deterministic authoritative Brain, one SSOT, presentation cannot own competing truth, evidence rules in §0.5, and governance limits in §5.
@@ -222,9 +218,9 @@ The architecture MUST satisfy these outcomes:
 4. Core gameplay remains fully playable on MIN-SPEC without mandatory heavy local AI or online generation on every turn.
 5. Normal shipping path requires no separately installed database/server service and no Docker prerequisite for the player.
 6. Background/helper processes, if chosen, must be bundled, lifecycle-managed, crash-safe, and invisible to normal player setup.
-7. Any shipped runtime LLM generation uses BYOK or another explicitly approved zero-developer-paid normal path; production-time paid AI tooling is separate.
+7. The authored base game remains available without AI provider availability or additional AI payment. Commercial runtime access requires its own approved design.
 8. Technology choice must be maintainable by one human director + AI agents.
-9. The graphical client MUST be capable of MASTER presentation goals within the declared hardware/performance budget: HD-2D / 3D-to-pixel presentation, free/360° camera rotation where required, and modular 3D asset composition.
+9. The graphical client must meet the MASTER presentation goals within the hardware budget. Qualify real-time 3D pixel art, modular characters and environments, and 2D portraits. Qualify camera functionality against the approved exploration/combat policy.
 10. The AI Production Factory MUST support specialized generation jobs, artifact manifests, provenance/license metadata, deterministic validation where possible, human approval gates, reproducible import/build steps, and vendor/provider replacement without rewriting the whole project.
 11. Generated artifacts MUST never become silently authoritative merely because an AI produced them; they enter the project/runtime only through validated schemas/importers and explicit acceptance states.
 
@@ -383,8 +379,13 @@ Rules:
 
 ```yaml
 project_name: Reverie Saga
-product_identity: AI-produced procedural HD-2D / 2.5D turn-based RPG
+product_identity: AI-produced graphical turn-based RPG with an authored base campaign and a persistent, procedurally elaborated world
 runtime_type: graphical turn-based RPG; NOT a text-TRPG
+presentation:
+  field: modular 3D characters and environments rendered in real-time pixel art
+  dialogue_portraits: 2D illustrations
+  current_renderer: Unity 6.3 Built-in
+  planned_renderer: Unity URP Universal Renderer pending migration and qualification
 
 production_model:
   human_role: Game Director / Designer / Approver
@@ -401,6 +402,7 @@ runtime_core_loop:
   - presentation/animation/UI update
 
 runtime_ai_policy:
+  optional_live_free_form_npc_dialogue: true
   per_turn_llm_narration_required: false
   image_3d_audio_generation_on_critical_path: false
   optional_llm_generation_windows:
@@ -442,9 +444,9 @@ architecture_outcomes:
   schema_first_boundary: required when crossing process/language boundaries
 
 business_model_runtime_ai:
-  - BYOK if player-facing runtime LLM generation remains enabled
-  - zero developer-paid LLM API cost on that normal runtime-generation path
-  - no mandatory central developer relay server for runtime LLM calls
+  base_game_requires_provider_or_additional_ai_payment: false
+  payment_and_provider_selection: HOLD
+  official_reuse_of_player_generated_assets: HOLD
 
 packaging_outcomes:
   - standalone Steam-style execution
@@ -791,12 +793,12 @@ Separate two cost/execution domains:
 **A. Production-time AI Factory**
 - may use developer-selected paid AI/services for code assistance, 3D/model generation, animation assistance, music/SFX/voice, and other pre-generated artifacts;
 - outputs are curated/versioned and shipped with the game;
-- these services are NOT constrained by player BYOK quotas because they are not normal player runtime calls.
+- use a production cost and quota budget separate from optional player runtime calls.
 
 **B. Optional shipped runtime LLM generation**
-- if enabled, it is BYOK on the normal player path;
-- it runs only in explicit generation windows (e.g. new-game/world generation, chapter transition, loading/preparation), not as mandatory per-turn prose narration;
-- it emits structured schema-validated game data;
+- commercial payment and provider access remain HOLD under Option C;
+- use opt-in free-form NPC dialogue and explicit preparation windows for optional structured content generation;
+- validate structured data before accepting it and keep ordinary turn execution independent of provider calls;
 - authoritative simulation does not wait for an LLM on every turn.
 
 Provider RPM/RPD/TPM and free-tier availability vary by provider, model, account/tier, and time. Fixed claims such as “1,500 free turns/day” are not architecture guarantees.
@@ -1260,7 +1262,7 @@ If MASTER retains player-facing LLM procedural generation:
 - NEVER use live LLM text as an unvalidated authoritative state mutation;
 - NEVER require per-turn prose narration.
 
-BYOK capacity MUST be expressed from current provider/model/tier quota and average calls/tokens per generation job/window, not a fixed free-turn claim.
+Runtime capacity estimates use current provider/model/tier quotas and average calls/tokens per job or window. The approved authored base game does not depend on these estimates. See [optional runtime assets](RENDERING_AND_ASSET_LOADING_PLAN.md#optional-runtime-assets) for the separate media proposal.
 
 ### A14.6 Vendor escape route
 
@@ -1720,7 +1722,7 @@ If any item is ❌, fix it before submission.
 19. Core MIN-SPEC gameplay does not require a separately installed retrieval/database service; if retrieval is retained, its T0 path works locally without T1/vector infrastructure.
 20. Normal shipping path requires no player-installed Docker or separately managed DB/server; embedded or bundled helper designs are allowed only with explicit lifecycle/packaging justification.
 21. Core graphical gameplay input/turn simulation works without an LLM; optional runtime generation is outside the per-turn critical path.
-22. Production-time paid AI and player-runtime BYOK are separated; optional runtime LLM generation has RPM/RPD/TPM policy and capacity based on current quota + calls/tokens per generation job/window, never a hard-coded free-turn claim.
+22. Production and optional player-runtime AI costs are separate. Any approved runtime feature needs an RPM/RPD/TPM policy and capacity based on current quotas and measured calls/tokens. Payment/provider design remains HOLD.
 23. Evaluation does not silently consume player quota; AI-produced artifacts have provenance/validation/approval states before build inclusion.
 24. Windows process/client lifecycle and shutdown scenario matrix are defined for the selected topology; selected IPC/process mechanism has collision, cleanup, and failure handling; graphical-client choice is explicitly PROVISIONAL until its prototype validation gate passes.
 
