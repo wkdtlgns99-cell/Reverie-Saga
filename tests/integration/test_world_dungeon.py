@@ -19,12 +19,12 @@ from contracts.world_dungeon import DungeonAction
 from contracts.world_time import WorldWait
 from contracts.world_village import VillageStep
 from domain.world_dungeon import DungeonRecord
-from domain.world_dungeon_loadout import ORC, ORC_ENCOUNTER
+from domain.world_dungeon_loadout import ELEMENTAL_SPELLS, LIGHTNING_ONLY, ORC, ORC_ENCOUNTER
 from domain.world_travel import WORLD_ACTOR
 from domain.world_village_layout import dungeon_blueprint
 from tests.integration.test_world_knowledge import commit
 from tests.integration.test_world_village import pipe, send
-from domain.canonical import object_value
+from domain.canonical import array_value, object_value
 
 
 def test_dungeon_moves_and_uses_the_existing_turn_rules_across_reopen(tmp_path: Path) -> None:
@@ -83,6 +83,7 @@ def test_dungeon_moves_and_uses_the_existing_turn_rules_across_reopen(tmp_path: 
             dungeon_blueprint(world, place),
             place,
             loadouts=True,
+            spells=ELEMENTAL_SPELLS,
         )
         retained = owner.retained_segment()
         assert (
@@ -158,6 +159,36 @@ def test_pommel_is_saved_once_and_spends_the_orcs_separate_turn(tmp_path: Path) 
         assert object_value(won["dungeon"])["orc_hp"] == 0 and won["tick"] == 9
 
 
+@pytest.mark.parametrize("spell", ("lightning", "ice", "fire", "wind"))
+def test_spell_commits_damage_once_and_reopens_spent(tmp_path: Path, spell: str) -> None:
+    path = tmp_path / "spell.sqlite"
+    seed = "3" * 64
+    with pipe(path, seed=seed) as streams:
+        for request in range(1, 5):
+            send(streams, request, "step", "right")
+        send(streams, 5, "dungeon", "enter")
+        assert send(streams, 6, "dungeon", spell)["error"] == "INVALID_COMMAND"
+        opened = send(streams, 7, "dungeon", "engage")
+        assert object_value(opened["dungeon"])["orc_hp"] == 3
+        cast = send(streams, 8, "dungeon", spell)
+        room = object_value(cast["dungeon"])
+        spell_rows = tuple(object_value(value) for value in array_value(room["spells"]))
+        assert (room["orc_hp"], room["player_turn"], next(row["used"] for row in spell_rows if row["id"] == spell), room["last_skill"]) == (
+            1, False, True, spell,
+        )
+        assert cast["tick"] == 7
+        assert send(streams, 8, "dungeon", spell) == cast
+        assert send(streams, 9, "dungeon", spell)["error"] == "COMBAT_WRONG_TURN"
+    with pipe(path, seed=seed) as streams:
+        assert send(streams, 1, "inspect")["dungeon"] == room
+        advanced = send(streams, 2, "dungeon", "advance")
+        spent = send(streams, 3, "dungeon", spell)
+        assert spent["error"] == "DUNGEON_SKILL_SPENT"
+        assert (spent["tick"], spent["revision"], spent["dungeon"]) == (
+            advanced["tick"], advanced["revision"], advanced["dungeon"],
+        )
+
+
 def test_swap_spends_exactly_one_turn_and_cannot_refresh_a_used_skill(tmp_path: Path) -> None:
     path = tmp_path / "dungeon.sqlite"
     seed = "3" * 64
@@ -185,16 +216,20 @@ def test_swap_spends_exactly_one_turn_and_cannot_refresh_a_used_skill(tmp_path: 
         assert rejected["error"] == "DUNGEON_SKILL_SPENT" and rejected["tick"] == 12
 
 
-def test_saved_v1_dungeon_upgrades_with_its_pending_orc_turn(tmp_path: Path) -> None:
+@pytest.mark.parametrize("profile", (1, 2, 3))
+def test_old_dungeon_upgrades_with_its_pending_orc_turn(tmp_path: Path, profile: int) -> None:
     world, social, transport = seeded_world("3" * 64)
     scenario = AUTHORED_SUPPLY_SCENARIO
     place = scenario.place_id
     old = transport_world_bundle(world, social, transport, scenario, knowledge=True)
     combat = combat_world_bundle(village_world_bundle(old, place), place)
-    v1 = dungeon_world_bundle(combat, dungeon_blueprint(world, place), place)
-    io = state_io((v1,))
+    legacy = dungeon_world_bundle(
+        combat, dungeon_blueprint(world, place), place, loadouts=profile >= 2,
+        spells=LIGHTNING_ONLY if profile == 3 else (),
+    )
+    io = state_io((legacy,))
     original = world_checkpoint(world, supply=scenario, social=social, transport=transport, knowledge=True)
-    path = tmp_path / "v1.sqlite"
+    path = tmp_path / "old.sqlite"
     store = SqliteCommitStore.create(path, _upgrade(original, io, combat=True, dungeon=ORC_ENCOUNTER), io=io)
     store.close()
     args = (path, world, scenario, social, transport)

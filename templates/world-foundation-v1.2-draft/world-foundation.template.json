@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "template_version": "1.2",
+    "id": null,
+    "name": "",
+    "mode": "A",
+    "scope": "",
+    "content_status": "non-canonical reference",
+    "tags": []
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "",
+      "player_experience": "",
+      "creative_direction": "",
+      "genre": "",
+      "themes": [],
+      "distinguishing_refs": [],
+      "overall_atmosphere": ""
+    },
+    "WF-02": {"fundamental_laws": [], "cosmology": [], "metaphysics": [], "celestial_systems": [], "power_scale": {}},
+    "WF-03": {
+      "world_geography": "",
+      "strategic_connections": [],
+      "civilization_paradigm": "",
+      "shared_ecology": "",
+      "global_climate": "",
+      "global_trade_summary": "",
+      "global_trade_refs": [],
+      "global_reserve_currency_ref": ""
+    },
+    "WF-04": {"initial_era_ref": "", "initial_world_dynamics": []},
+    "WF-05": {"facts_and_claims": [], "collective_knowledge": [], "narrative_refs": []},
+    "WF-06": {"declared_entities": []}
+  }
+}

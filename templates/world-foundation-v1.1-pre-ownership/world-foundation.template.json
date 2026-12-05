@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "template_version": "1.1",
+    "id": null,
+    "name": "",
+    "mode": "A",
+    "scope": "",
+    "content_status": "non-canonical reference",
+    "tags": []
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "",
+      "player_experience": "",
+      "creative_direction": "",
+      "genre": "",
+      "themes": [],
+      "atmosphere": "",
+      "distinguishing_refs": []
+    },
+    "WF-02": {
+      "fundamental_laws": [],
+      "magic_systems": [],
+      "cosmology": [],
+      "metaphysics": [],
+      "pantheons": [],
+      "celestial_systems": [],
+      "species": [],
+      "power_scale": {},
+      "deities": []
+    },
+    "WF-03": {
+      "geography": [],
+      "climates": [],
+      "resources": [],
+      "technology": [],
+      "routes": [],
+      "livelihoods": [],
+      "facilities": [],
+      "resident_occupations": [],
+      "daily_routines": [],
+      "world_geography": "",
+      "continents": [],
+      "nations": [],
+      "regions": [],
+      "settlements": [],
+      "civilizations": [],
+      "ecological_foundations": [],
+      "trade_networks": [],
+      "currency_systems": [],
+      "wonders": [],
+      "frontiers": []
+    },
+    "WF-04": {
+      "historical_context": [],
+      "cultures": [],
+      "institutions": [],
+      "customs": [],
+      "mythology": [],
+      "religions": [],
+      "global_threats": [],
+      "large_scale_conflicts": [],
+      "historical_mysteries": [],
+      "current_era_ref": "",
+      "historical_eras": [],
+      "historical_events": [],
+      "languages": [],
+      "factions": [],
+      "legal_conventions": [],
+      "world_dynamics": []
+    },
+    "WF-05": {"facts_and_claims": [], "knowledge_and_beliefs": []},
+    "WF-06": {
+      "fixed_conditions": {},
+      "protected_references": [],
+      "allowed_proposals": [],
+      "reference_sources": [],
+      "local_variations": [],
+      "expansion_targets": []
+    },
+    "WF-07": {"features": []}
+  },
+  "validation": {"material_conflicts": [], "assumptions": [], "dependencies": [], "unresolved_questions": []}
+}

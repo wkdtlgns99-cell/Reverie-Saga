@@ -8,6 +8,8 @@ Update 2026-10-03:ARCH-003 design repairs accepted; [PREFLIGHT-001](../docs/work
 
 ## 1. Readiness / Authority
 
+2026-12-03 current presentation sequence: compare one modular 3D character in the fixed Built-in village view with smooth animation, then qualify URP parity on the existing village and dungeon. Recheck the selected pixel style before expanding effects, lighting, streaming and standalone qualification. [Visual comparison](../docs/RENDERING_AND_ASSET_LOADING_PLAN.md#controlled-visual-comparison) · [Migration draft](../docs/work_orders/RS-PRESENT-URP_MIGRATION.md)
+
 Nine design documents now exist. This does not mean the architecture is approved or runtime orders are READY. [BACKLOG](../BACKLOG.md) remains task/dependency SSOT.
 Completed document task: [RS-ARCH-003 review](ARCHITECTURE_REVIEW.md), design review/repairs accepted for preflight. The original [review order](../docs/work_orders/RS-ARCH-003_ARCHITECTURE_REVIEW.md) is retained; current director scope authorized necessary B02–06 document repairs. No independent reviewer or Astra call occurred.
 [Implementation order packet](../docs/work_orders/IMPLEMENTATION_ROADMAP_ORDERS.md) links finalized Phase0 contracts/orders and later DRAFT decomposition. Four Phase0 instructions complete; execution waits request/completed predecessors/actual source-entry checks. Preserve the [coding-order](../docs/prompts/SOL_CODING_WORK_ORDER.md) rule; later DRAFT orders are not READY.
@@ -34,7 +36,7 @@ Phase numbers follow MASTER §13. Curated first-segment integration/playtest pre
 | Phase2:CLIENT | Brain/client boundary wired; camera/modular placeholder scene; keyboard/gamepad; public-view resync; stated MIN-SPEC frame/memory targets + director visual acceptance | P1 public projection/receipts and frozen schema; graphics cannot dictate truth | Existing gates + lifecycle/prototype harness; no extra commit gate | No legacy text-client/CSS/icon adoption; NEW client/adapter orders after P1 paths exist |
 | Phase3:FACTORY | Provider-neutral manifests, validation/approval/import; one approved representative sample per content/image/3D/animation/BGM/SFX/short-voice path builds | Stable relevant schemas/import/rig/style contracts; foundations may start after P1 data contract, modality integration waits for client | CUST02 consumes standard validators/import results; native report aggregation; no workflow server | Narrative source provenance may be input; no automatic import; vendor/license/style gaps fail approval |
 | Phase4:V1-MIGRATION → BULK | Six candidates considered individually/new IDs; first-segment playtest fixes required gaps; bulk only after repeatable validated import/build and profile acceptance | P1 systems + P2 graphical controls + P3 manifest/approval/import; no mass production before compatibility | Eleven applicable gates; engine mutation at phase exit; content/style/rights review | Import only approved descriptive fields; reject unsuitable entries; discard mechanics/balance/schema/tests |
-| Phase5:RELEASE | Qualified integrated build; supported saves; launcher cleanup matrix; offline/BYOK fallback; performance/device evidence; director release decision | Playable first segment and approved asset library; polish actual observed behavior | Full11 gates + async mutation + device benchmarks/build/QA outside commit timing | No v1 save promise/code dependency; old repo remains read-only |
+| Phase5:RELEASE | Qualified integrated build, supported saves, launcher cleanup, provider-independent base play, performance/device evidence and director release decision | Playable first segment and approved asset library | Full11 gates plus async mutation and separate device benchmarks/build/QA | No v1 save promise or code dependency. Reference repo remains read-only |
 
 ### 2.1 Phase0 — Exactly Four
 
@@ -65,9 +67,9 @@ Parent IDs describe capabilities, never a single huge coding order. Detailed ord
 | Combat/survival | P1 action/status/stamina + food/fatigue slice | Injury/poise/toxicology/disease/spoilage/encumbrance/harvesting consequences where enabled; no v1 dice/balance port |
 | NPC/social | P1 one autonomous NPC, traits/attitude/persona/BDI + five memory levels/anchors | Factions/relations/rumors/trade/economy; validated off-screen wakes;12/10/20 axis contract retained with newly designed updates |
 | Space/infrastructure | P1 movement/routes/facility + neglected-quest delayed effect | Dungeons/roads/calendar/settlements/nations + persistent consequences; no requirement-per-engine mapping |
-| Graphical product | P2 scene/360°camera/modular body/equipment/input + state-owned outcomes | P3/P4 portraits/lighting/depth/pixel stability/approved animation/audio; final capability acceptance on client |
-| Human-director Factory | P3 each representative modality from brief to approved build | P4 repeatable bulk; paid production separate from optional runtime BYOK; director approval required |
-| Standalone/offline/BYOK | P1 offline authoritative loop; P2 IPC; P5 bundle/lifecycle | No player Python/Docker/DB service; runtime generation disabled by default and outside turns; quota/uncertain billing safe fallback |
+| Graphical product | P2 village/dungeon renderer parity, right-oblique comparison, modular body/equipment/input and state-owned outcomes | P3/P4 2D portraits, lighting, depth, stable pixel rendering, approved motion/VFX/audio. Final camera policy and client qualification remain open |
+| Human-director Factory | P3 each representative modality from brief to approved build | P4 repeatable bulk production. Keep production costs separate from optional runtime AI. Director approval required |
+| Standalone and provider-independent base game | P1 offline authoritative loop, P2 IPC, P5 bundle/lifecycle | No player Python/Docker/DB service. Qualify authored progression without provider access. Optional service payment design remains HOLD |
 
 Small first slices do not fulfill every MASTER row. Release coverage register must list each sub-capability with actual source/test/playtest evidence, or mark it pending; no silent deletion under “merge engines”.
 
@@ -201,7 +203,7 @@ Design controls address all F/AP/C; implementation evidence for every row remain
 | AP-10 | B03 independent invariants+B08 engine mutation≥80% TARGET; no assert-count acceptance |
 | AP-11 | B03 composition/boundary vectors+B08 meaningful non-equivalent mutation; no implementation-derived oracle |
 | C-01 | B04 T0 structured memory+B06512MiB Brain+B05 local IPC; complete without T1/server |
-| C-02 | B06 typed BYOK quota/job/window/uncertain-call ledger; paid production separate, offline replay |
+| C-02 | B06 bounded quota/job/window/uncertain-call ledger. Separate production cost, offline replay and provider/payment HOLD |
 | C-03 | B03 full-A composition+B05 tick/wake/exact-skip/Bbounds; allCORE A+B hashing, no A from B |
 | C-04 | B03 observations+B07 CUST01/native coverage; unused declaration/unconsumed field/unreachable code distinct |
 | C-05 | B04 durable recovery+B05 collision/JobObject/heartbeat/kill matrix; bundle qualification pending |
@@ -236,7 +238,7 @@ Industry patterns:ports/adapters, modular monolith, immutable messages/CQRS read
 | 19 | Local T0 complete | ✅ B04 A8 structured memory/context; no T1/vector/DB server prerequisite |
 | 20 | Player no service installs | ✅ B01/B05 bundled helper+SQLite/IPC/supervision; packaging proof deferred |
 | 21 | Graphical no per-turn LLM | ✅ B01/B04/B05 typed graphical commands; optional generation B06 outside turns |
-| 22 | Production/BYOK quota split | ✅ B06 A14 windows/calls/tokens/current RPM/RPD/TPM/fallback; no free-turn guarantee |
+| 22 | Production and optional runtime quotas | B06 A14 windows, calls, tokens, current RPM/RPD/TPM and fallback. Commercial provider design remains HOLD |
 | 23 | Opt-in evaluation/artifact gate | ✅ B06 A14 explicit evaluation opt-in/hash-bound validation/approval/import/build |
 | 24 | Provisional client/lifecycle | ✅ B01 client gate+B05 A12 isolation/collision/cleanup/kill matrix; OS deployment proof UNVERIFIED |
 | 25 | Final/contamination | ✅ B03/B08 deep immutable children/fresh services/repeated/reversed traces; Final alone insufficient |

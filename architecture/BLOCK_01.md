@@ -5,15 +5,17 @@ Format: prompt **AI Documentation Format**. English conversion preserves decisio
 
 Status: document self-reviewed; no production code/tests/CI/final assets. Independent review, compatibility, benchmarks, product approval, and final technology lock-in remain UNVERIFIED.
 
+Current client plan (2026-12-03): the Godot comparison and engine-selection examples below describe the October design baseline. The actual prototype is Unity 6.3 Built-in, with URP Universal Renderer planned for qualification under [MASTER §0.5](../docs/MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03). Use the [migration draft](../docs/work_orders/RS-PRESENT-URP_MIGRATION.md) for the first Unity rendering milestone.
+
 ## 0. Authority & Fixed Requirements
 
 Authority: latest director instruction → [v2.6 engineering prompt](../docs/ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md) → [MASTER product spec](../docs/MASTER_GAME_ARCHITECTURE.md) → [historical v1 governance](../docs/reference/AGENTS_v1.md). Primary documents were read completely in the required order.
 
-- Product: Korean HD-2D/2.5D turn RPG; modular 3D/pixel-toon visuals; required 360° camera; keyboard/gamepad/UI.
+- Product: Korean graphical turn RPG with real-time 3D pixel art, modular field characters/environments, 2D dialogue portraits and keyboard/gamepad/UI. Use the current right-oblique camera for initial qualification. Final camera policy is open.
 - Preserve procedural world, combat/survival/environment, NPC autonomy/memory/social systems, neglected quests, delayed causality. Capabilities need not be separate engines.
 - Sol owns all architecture/coding/tests/repair/integration/review. Astra: unresolved-blocker advice only. Documents do not change model selection or launch agents.
 - Python Brain owns authoritative WorldState; only COMMIT mutates it. Client/generative AI cannot decide truth.
-- No mandatory per-turn LLM. Pre-generate images/3D/audio. Optional runtime LLM: BYOK, explicit windows, validated structured data.
+- Ship approved base assets and keep ordinary turns independent of providers. Option C allows optional free-form dialogue and validated structured content windows. Payment/provider design remains HOLD.
 - v1 reuse: curated descriptive content only; no code/formulas/balance/schema/test oracles.
 - Evidence: TARGET=acceptance goal; ESTIMATE=reasoned approximation; MEASURED=executed measurement; UNVERIFIED=missing evidence.
 
@@ -39,7 +41,7 @@ UI / keyboard / gamepad
 
 Accepted content package → typed validation → read-only Brain catalog
 Factory → approved artifact → import/build → client catalog
-Optional BYOK window → acceptance queue → versioned content package
+Optional content preparation window → acceptance queue → versioned content package
 ```
 
 ### 1.1 Ownership & Dependencies
@@ -123,7 +125,7 @@ Prototype occurs post-Phase0 after Brain/client contract; does not authorize ear
 
 | Axis | PASS target | Failure response |
 |---|---|---|
-| Visuals | Representative modular character/environment; pixel/toon/lighting/depth alternatives; 360° camera; director acceptance | Adjust profile/style or prototype Unity; preserve product capabilities |
+| Visuals | Representative modular character and environment, pixel/toon/lighting/depth comparisons, approved camera route and director acceptance | Adjust profile/style according to measured results |
 | Controls/truth | Keyboard/gamepad → commit → UI/animation; cache rebuild preserves CORE hash | Repair adapter; never give client state ownership |
 | MIN-SPEC | Stated 4-core/8GB/iGPU device; 1280×720; p95 frame≤33.3ms; total game private commit≤2GiB | Optimize/retest; unspecified test device means UNVERIFIED |
 | Replaceability | Same headless trace hash/typed contract with another client | Remove SDK types from Brain |
@@ -172,7 +174,7 @@ Official feature docs are not project compatibility/benchmark evidence. Rejected
 | Packaging | Export+PyInstaller / Nuitka / player Python | Bundled onedir PROVISIONAL | Player installs; initial compiler complexity | Other verified bundle | UNVERIFIED |
 | Factory | Local CLI queue / server / cloud jobs | Small queue + provider adapters | Initial always-on service dependency | Same manifest, replace backend | UNVERIFIED |
 | Assets | Fixed2D / replaceable3D+audio | SD1.5+LoRA+ADetailer FIXED; pre-generation | Gameplay-critical live generation | Approved neutral export/manifest | UNVERIFIED |
-| Runtime LLM | None / optional BYOK / per-turn relay | Offline default + optional windows | Mandatory narration/developer relay | Accepted cache/provider adapter | UNVERIFIED |
+| Runtime LLM | Optional dialogue and bounded generation windows | Authored base and validated optional content | Per-turn inference or mandatory narration | Accepted cache/provider adapter | Payment/provider HOLD |
 | Governance | Required tool families / approved same-layer alternatives | Ruff/mypy/import-linter/pytest/coverage; async mutation | Custom AST/assert-count substitute | Justified equal-layer replacement | UNVERIFIED |
 
 Exact version pins: preflight output; not assumed installed/compatible.
@@ -248,7 +250,7 @@ Selected mutmut/cosmic-ray version/platform UNVERIFIED pending preflight; no con
 | ID | Decision/acceptance | Detail |
 |---|---|---|
 | C-01 | Local structured query; T0 if retrieval; complete play without T1/server | A8/A12/A13; quality target before T1 |
-| C-02 | Paid production separate from BYOK; bounded window calls/tokens/rate/retry/defer/cache | A14; current quota/average calls UNVERIFIED |
+| C-02 | Separate production and optional runtime budgets. Bound window calls, tokens, rate, retry, defer and cache | A14. Payment/provider HOLD and current capacity UNVERIFIED |
 | C-03 | A/B/C schema, TierA full composition, CORE hash/DERIVED isolation | A5/A6/A11; property tests NOT_RUN |
 | C-04 | Manifest differences + proxy + coverage; distinguish undeclared/unused/unconsumed/unreachable | A2/A5/B3; custom① compares declarations |
 | C-05 | Topology/isolation/heartbeat/cleanup/atomic commit/exit matrix | A9/A12; OS implementation later, UNVERIFIED |

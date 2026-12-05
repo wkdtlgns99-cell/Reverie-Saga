@@ -1,14 +1,58 @@
 # Reverie Saga — Backlog
 
 
-Updated:2026-11-08 | Current task/status/dependency SSOT.
+Updated 2026-12-05. Current task, status and dependency register.
 Entry:[handoff](SESSION_HANDOFF.md). Execution:[rules](ENGINEERING_RULES.md). Product:[MASTER](docs/MASTER_GAME_ARCHITECTURE.md).
 Scope acceptance is local/self-reviewed unless explicitly identified as independent.
 Replace current rows when status changes;put execution detail in linked receipts,not another root chronology.
 
 ## Current Delivery
 
-LATEST_PRODUCT_DIRECTION2026-11-05:director approved Option C (complete authored base game,optional free-form NPC dialogue),API payment/access HOLD. Finish transport acceptance/PR/main synchronization FIRST,then actual data ownership A–J review and ranked proposals;no Qdrant/runtime expansion yet. [Accepted compromise and sequencing](docs/PRODUCT_DIRECTION_2026-11-05.md) supersede prior mandatory-live/BYOK-only product wording. Native/device/independent/release/agent holds remain.
+### World Foundation review
+
+| Authoring work | State | Next decision or dependency |
+|---|---|---|
+| World Foundation v1.2 | DRAFT / DIRECTOR REVIEW | World and authoring payloads separated. The revised candidate preserves protected truths, deliberately open facts and scoped baseline rosters. Local structural and relationship probes passed. Joint review precedes approval. [Review](templates/world-foundation-v1.2-draft/REVIEW.md) |
+| Hierarchical content authoring | DIRECTION RECORDED | Shared rules and source pin semantics documented. Downstream schemas, authorized context generation and runtime integration need qualification. [Ownership and restoration](templates/world-foundation-v1.2-draft/OWNERSHIP_AUDIT.md) |
+| Example-generation packages | PROPOSAL REVIEWED | Prepare a self-contained package after the target draft is selected. Run and review diverse reference worlds before accepting reference-library examples. [Package gate](templates/world-foundation-v1.2-draft/NARRATIVE_ROADMAP.md#sequence-and-acceptance) |
+| Dynamic narrative, foreshadowing and adaptive story | DESIGN ROADMAP | Draft the Narrative contract with linked world/NPC owners, viewpoint access and event authority. Qualify the bounded pilot after downstream linking. Runtime plot-thread tracking, clue/reveal transitions, and spoiler projection await implementation. [Roadmap and pilot](templates/world-foundation-v1.2-draft/NARRATIVE_ROADMAP.md) |
+| Mulbeodeul production identity | OPEN DECISION | Confirm whether the mountain settlement is part of the capital or a separate place before connecting production content to that ID. Generic template review can proceed. [Scope and source record](docs/reviews/WORLD_FOUNDATION_VALIDATION.md#source-accuracy--passed-for-the-reviewed-mode-b-draft) |
+
+### Presentation milestones
+
+**2026-12-03 presentation planning adopted.** The target is real-time 3D pixel art with modular field characters and environments, 2D dialogue portraits and a planned Unity URP Universal Renderer. Current runtime remains Built-in. The base game will ship with validated assets. Optional runtime media generation is under consideration. Paid generation and shared-library ingestion remain HOLD. [MASTER direction](docs/MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03) · [Rendering plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md) · [Tool candidates](docs/AI_ASSET_PRODUCTION_CATALOG.md)
+
+| Presentation milestone | State | Acceptance or dependency |
+|---|---|---|
+| Fab source asset intake | LOCAL ARCHIVED 2026-12-04 | Verified 30 archive files across 26 listings. The new packs await Unity selection and integration. [Asset library](docs/ASSET_LIBRARY.md#local-fab-source-archives) |
+| Quaternius source asset intake | LOCAL ARCHIVED 2026-12-04 | Verified 19 free packs and recorded their sources, licenses and hashes. The new assets are candidates for Unity review. [Asset library](docs/ASSET_LIBRARY.md#local-quaternius-source-archives) |
+| Shared equipment compatibility | DESIGN RECORDED, pilot unverified | Qualify one body, a work outfit, armor and two swords. Measure the second outfit's manual integration work and runtime cost before defining broader profiles. [Design and acceptance](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#shared-equipment-compatibility) |
+| Gameplay animation state machine | HOLD, recorded at director request | Audit previous clips and integrate suitable states and weapon poses. Require visible continuous resident idle and verified in-game transitions and interruptions. [Requirements](docs/work_orders/RS-PRESENT_GAMEPLAY_ANIMATION_SYSTEM.md) |
+| Mulbeodeul source asset comparison | NEXT, prior forge visual style rejected | Keep the boundary rocks, approved attack and current render settings. Replace the first smith, forge and representative fixtures with co-designed 3D assets. Qualify the full idle–action–idle and resident idle motion before visual approval. [Living actor rule](docs/ART_RULES.md#living-actor-motion-is-mandatory) · [Earlier comparison](docs/reviews/RS-PRESENT_MULBEODEUL_FORGE_ART_2026-12-03.md) |
+| Modular 3D character and pixel style | LOCAL BUILT-IN PROTOTYPE, director visual review pending | Mulbeodeul uses a 480 × 270 cel view and seven 3D residents. Paladin uses the joint motion and timing of the original Y Bot attack reference. [Paladin attack evidence](docs/reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md#reference-strike-on-paladin) · [Motion gate](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#3d-motion-acceptance-gate) |
+| RS-PRESENT-URP | DRAFT, awaiting separate request | Retain the Built-in visual comparison, prove URP offscreen rendering, restore village and dungeon parity with representative effects and verify the existing PlayRoom build separately. [Draft](docs/work_orders/RS-PRESENT-URP_MIGRATION.md) |
+| Mixed VFX and shared lighting | PLANNED | Preserve Particle System baseline. Qualify a small optional VFX Graph comparison with fallback and test shared character/environment lighting. |
+| Region loading and standalone village | PLANNED | Real standalone walk → ambush → combat → exploration, followed by two-region preload/release measurements and target iGPU profiling. |
+
+The mountain village art pass is integrated into the existing Unity village. Local batch verification reached the authored ambush on foot and rendered both states from the fixed right-oblique view. The 3D cast uses local Mixamo imports and falls back to the existing sprite path when the resident kits or clips are unavailable. Production Unity builds, other devices and general combat transitions across arbitrary regions are unverified.
+
+The blond adventurer has a locally verified eight-direction 64×64 idle atlas and a procedural rear-diagonal sword swing in the 2D stone room presentation lab. [Art and verification](2D-Sprites/SpriteCook-Blond-Adventurer/manifest.md#unity-verification).
+
+The 2D stone room presentation lab supports repeatable weapon and spell previews with an immortal target. Editor assembly compilation passed. Interactive Unity verification is pending. [Menu and scope](clients/unity/README.md#walk-the-current-village).
+
+The director selected local asynchronous region loading and shared 2D/3D environmental lighting. Design direction recorded. Runtime implementation pending. [Plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md).
+
+The director selected direct walking through connected explorable areas as the progression model (2026-11-21). The current prototype supports walking in the village and stone room. The full progression route is pending.
+
+Village art and map remodeling are on hold at the director's request (2026-11-21). On resumption, use only the assets explicitly designated by the director.
+
+The woodland village 2D walker, visible merchant and smith, signed facilities, and revised masonry on the 2D combat stage are locally verified. The smith and academy are scenery. [Environment receipt](docs/reviews/RS-OWN-ENVIRONMENT_REMODEL_EXECUTION.md#village-sprite-and-masonry-pass).
+
+The native 2D stone room is locally verified for the basic sword attack, guard reply and next player turn. The bounded editor trial uses Torpil sprites and a Kenney background, with the supplied PixelLab still as an optional guard skin. [Verification](docs/reviews/RS-OWN-DUNGEON_2D_EXECUTION.md).
+
+Historical 2026-11-20 checkpoint: attack VFX and all four dungeon spells were locally accepted above loadout merge `2acbbb9`, with 4100 passing tests. PR #77 later captured source changes. Imported local effects and recordings remain outside Git. [Resume details](SESSION_HANDOFF.md#checkout-and-local-work)
+
+PRODUCT_POLICY2026-11-05: Option C and the API payment/access HOLD remain active. The [original product decision and sequencing](docs/PRODUCT_DIRECTION_2026-11-05.md) preceded the transport and data ownership deliveries below. See the December milestones for the presentation plan.
 
 LATEST_DIRECTOR_SCOPE2026-11-05:finish answered requirements,then ask remaining material
 backlog decisions one at a time and implement each answer. QF01included species,countries,
@@ -80,7 +124,10 @@ PR35foundation acceptance does not complete the unfinished Gworker/UI/provider f
 | RS-OWN-UNITY-SEEDED-VILLAGE | LOCAL_ACCEPTED | A seed opens its own Mulbeodeul world. Terrain and the walkable plan drive deterministic placement of village art, a reachable gate, one room and an orc. [Verification](docs/reviews/RS-OWN-UNITY_SEEDED_VILLAGE_EXECUTION.md) |
 | RS-OWN-UNITY-DUNGEON-PLAY | MERGED | Enter the generated stone room, walk its grid, initiate an adjacent strike, fight the orc and return to the village. The current save retains the location, damage and next turn. [Verification](docs/reviews/RS-OWN-UNITY_DUNGEON_PLAY_EXECUTION.md) · [PR74](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/74) |
 | RS-OWN-DUNGEON-CONTACT | MERGED | Anchor attack animation, separate the two rendered bodies and play opposing recoil. The starter sword has a slash and a saved single-use pommel strike. [Verification](docs/reviews/RS-OWN-DUNGEON_CONTACT_EXECUTION.md) · [PR75](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/75) |
-| RS-OWN-DUNGEON-LOADOUT | LOCAL_ACCEPTED | Switch three starter weapons and use the equipped skill. Combat switches spend a turn. Slime and guard trial rooms use the same rules and separate saves. [Verification](docs/reviews/RS-OWN-DUNGEON_LOADOUT_EXECUTION.md) |
+| RS-OWN-DUNGEON-LOADOUT | MERGED | Switch three starter weapons and use the equipped skill. Combat switches spend a turn. Slime and guard trial rooms use the same rules and separate saves. [Verification](docs/reviews/RS-OWN-DUNGEON_LOADOUT_EXECUTION.md) · [PR76](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/76) |
+| RS-OWN-DUNGEON-VFX | LOCAL_ACCEPTED | Three existing attacks use locally installed Unity particle prefabs. The separate dungeon trials offer a lightning presentation preview. [Verification](docs/reviews/RS-OWN-DUNGEON_VFX_EXECUTION.md) |
+| RS-OWN-DUNGEON-LIGHTNING | LOCAL_ACCEPTED | Lightning is a weapon-independent, once-per-fight attack for 2 damage. Unity plays a casting pose and bolt with the committed HP change. [Verification](docs/reviews/RS-OWN-DUNGEON_LIGHTNING_EXECUTION.md) |
+| RS-OWN-DUNGEON-ELEMENTS | LOCAL_ACCEPTED | Ice, fire and wind join the dungeon spell row. Each has its own cast gesture, local Unity effect and a verified 2-HP hit. [Verification](docs/reviews/RS-OWN-DUNGEON_ELEMENTS_EXECUTION.md) |
 | RS-OWN-NEXT | GRAPHICS / PROPOSED | Broader local graphics and interaction qualification beyond the first connected village quest. [Ownership review](docs/reviews/RS-OWN-001_DATA_OWNERSHIP_2026-11-05.md#j-missing-contracts-and-bounded-next-order) |
 | RS-PLAY-001I-PERF | MERGED_PR46 / CURRENT_HOST_TARGETS_MET | Matched hidden Tk and SQLite median 23.9704 s → 6.5920 s. Three post-merge visible runs took 11.4011–11.5649 s with maximum segment at most 0.4881 s. All 35 steps, checkpoint and SQLite bytes match. [Verification](docs/reviews/RS-PLAY-001I-PERF_EXECUTION_2026-11-07.md) |
 
@@ -1545,7 +1592,7 @@ other architecture directions remain applicable.
 
 - Keep deterministic code authoritative for state,events,replay and persistence. Use RAG for retrieval and a shared optional LLM for bounded dialogue or proposals,never factual calculation.
 - Simulate gameplay-relevant off-screen changes through exact ordered events/catch-up;freeze only proven no-op or cosmetic state.
-- Continue with Unity 3D/HD-2D plus selective sprites. Treat low-spec performance as UNVERIFIED until measured on target hardware;do not infer speed from abstraction or art style.
+- The 2026-12-03 presentation direction supersedes the earlier Unity HD-2D framing. Use real-time 3D pixel art with selective 2D art and qualify URP on the target hardware. [Current plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md)
 - Prefer one bounded end-to-end village slice across categories2–7 before broad legacy migration,bulk assets or more general governance tooling:accept quest → travel/combat → off-screen change → changed NPC return → report/reward → save/restart.
 
 ## Priority Tasks

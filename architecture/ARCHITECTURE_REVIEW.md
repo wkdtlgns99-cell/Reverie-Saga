@@ -4,6 +4,8 @@ Date:2026-10-03 (Asia/Seoul) | Owner/reviewer:gpt-6.1-sol | Scope:design review 
 Decision:ACCEPTED_FOR_PREFLIGHT | Review task:DOCUMENT_VERIFIED after the checks in §1 | Independent review:UNVERIFIED
 Production/tool installation/active governance/commit/push:NOT_STARTED.
 
+This review records the October design baseline. The current presentation target and planned URP work are in [MASTER §0.5](../docs/MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03) and [the migration draft](../docs/work_orders/RS-PRESENT-URP_MIGRATION.md). The original findings and review outcomes below retain their original scope.
+
 ## 1. Baseline / Evidence
 
 HEAD:`efd2478ff8a6ed93ee833c3f8464a0efdd8a181a`; branch main tracks origin/main; remote freshness unchecked.

@@ -1,8 +1,16 @@
 # Reverie Saga
 
-AI-produced HD-2D/2.5D graphical turn-based RPG in development.
-Current prototype:Python deterministic rules,3x3rooms,combat/NPC events,one quest,two NPC conversation
-records,SQLite save/load/recovery/replay,Tk and provisional Unity. [Current status](BACKLOG.md).
+AI-produced graphical turn-based RPG with a persistent world and real-time 3D pixel art planned for release.
+The current prototype runs deterministic Python rules with SQLite save, recovery and replay. It includes a bounded Unity village, supply quest, authored ambush and dungeon combat, alongside Tk and NPC dialogue experiments. [Current status](BACKLOG.md)
+
+## Start here for a project review
+
+1. [Game structure in seven areas](docs/GAME_STRUCTURE_GUIDE_EN.md) and the [Korean game summary](GAME_SYSTEM_SUMMARY_KO.md) explain the whole game at a glance.
+2. [Master game architecture](docs/MASTER_GAME_ARCHITECTURE.md) defines the product direction. [Engine architecture v2.6](docs/ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md) defines engineering boundaries.
+3. [Backlog](BACKLOG.md) records implementation and verification status. [Session handoff](SESSION_HANDOFF.md) provides recent changes and history.
+4. [Unity play guide](clients/unity/README.md) covers the current prototype. The [rendering and loading plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md), [AI asset production catalog](docs/AI_ASSET_PRODUCTION_CATALOG.md) and [URP migration draft](docs/work_orders/RS-PRESENT-URP_MIGRATION.md) cover the planned presentation and next implementation. [Asset sources](docs/ASSET_LIBRARY.md) identify local-only art.
+
+The current Built-in Unity prototype uses 2D pixel characters in a walkable 3D village and renders one verified same-map ambush from the fixed right-oblique camera. The target is modular 3D field characters and environments with real-time pixel rendering and 2D dialogue portraits. URP is the planned Unity renderer. The migration and generalized same-map combat across generated regions are pending.
 
 ## Runtime
 
@@ -220,6 +228,8 @@ release qualification remain open. Existing saves retain pins;no silent migratio
 [Conversation completion contract](docs/work_orders/RS-PLAY-001G_UI_COMPLETION.md).
 
 ## Verification
+
+Changes to the 3D model, motion or weapon binding require the [motion acceptance gate](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#3d-motion-acceptance-gate). The local Unity command and asset requirements are in the [Unity guide](clients/unity/README.md).
 
 Unity **저장 관리** opens a dedicated slot01–08 panel with current/previous save
 inspection and explicit previous-save loading. Overwriting a valid slot retains one

@@ -10,7 +10,16 @@ from domain.canonical import array_value, object_value, seal
 from domain.primitives import EntityId, FieldSpec, Phase
 from domain.world_combat import ACTION_SECONDS
 from domain.world_dungeon import DUNGEON_SCHEMA, ENTRY
-from domain.world_dungeon_loadout import ORC_ENCOUNTER, SWITCH_USES_TURN, WEAPONS, DungeonOpponent
+from domain.world_dungeon_loadout import (
+    LIGHTNING,
+    LIGHTNING_DAMAGE,
+    LIGHTNING_ONLY,
+    SPELLS,
+    ORC_ENCOUNTER,
+    SWITCH_USES_TURN,
+    WEAPONS,
+    DungeonOpponent,
+)
 from domain.world_travel import WORLD_ACTOR
 from domain.world_village_layout import ROOM_SIZE, DungeonBlueprint
 from engines.world_dungeon import DungeonEngine
@@ -29,7 +38,7 @@ from orchestration.world_transport import JourneyGate
 
 def dungeon_world_bundle(
     base: FeatureBundle, blueprint: DungeonBlueprint, place_id: str,
-    *, opponent: DungeonOpponent = ORC_ENCOUNTER, loadouts: bool = False,
+    *, opponent: DungeonOpponent = ORC_ENCOUNTER, loadouts: bool = False, spells: tuple[str, ...] = (),
 ) -> FeatureBundle:
     schema = dict(base.schema_document)
     schema["components"] = (
@@ -75,7 +84,16 @@ def dungeon_world_bundle(
             ),
             "opponent": (opponent.kind, opponent.speed, opponent.damage),
         }
-    adapter = DungeonAdapter(opponent.actor, loadouts=loadouts)
+    if spells:
+        rules["dungeon_spell"] = {
+            "id": LIGHTNING, "damage": LIGHTNING_DAMAGE, "charges": 1, "combat_only": True,
+            "uses_turn": True,
+        }
+    if spells and spells != LIGHTNING_ONLY:
+        rules["dungeon_elements"] = tuple(
+            (key, damage) for key, _, damage in SPELLS if key != LIGHTNING and key in spells
+        )
+    adapter = DungeonAdapter(opponent.actor, loadouts=loadouts, spells=spells)
     bindings = tuple(
         replace(
             binding,
@@ -90,12 +108,14 @@ def dungeon_world_bundle(
     )
     return replace(
         base,
-        feature_id="world-transport-knowledge-village-dungeon-v2" if loadouts else
+        feature_id="world-transport-knowledge-village-dungeon-v4" if spells and spells != LIGHTNING_ONLY else
+        "world-transport-knowledge-village-dungeon-v3" if spells else
+        "world-transport-knowledge-village-dungeon-v2" if loadouts else
         "world-transport-knowledge-village-dungeon-v1",
         bindings=(
             *bindings,
             EngineBinding(
-                DungeonEngine(blueprint, opponent),
+                DungeonEngine(blueprint, opponent, spells),
                 "engines.world_dungeon",
                 (
                     NodeActivation(
@@ -128,7 +148,9 @@ def dungeon_world_bundle(
         command_routes=(
             *(DungeonGate(route) for route in base.command_routes),
             SpeechGate(
-                JourneyGate(DungeonAdmission(blueprint, EntityId(place_id), loadouts=loadouts)),
+                JourneyGate(DungeonAdmission(
+                    blueprint, EntityId(place_id), loadouts=loadouts, spells=spells,
+                )),
                 knowledge=True,
             ),
         ),

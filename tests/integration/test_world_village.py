@@ -37,6 +37,7 @@ from domain.canonical import (
 from domain.world import elaborate_place
 from domain.world_combat import CombatRecord
 from domain.world_dungeon import DungeonRecord
+from domain.world_dungeon_loadout import ELEMENTAL_SPELLS
 from domain.world_village_layout import dungeon_blueprint
 from domain.world_village import ENTRANCE, VillagePosition, VillageRecord
 from tests.integration.test_world_knowledge import commit
@@ -210,7 +211,8 @@ def test_upgrade_preserves_legacy_world_and_slots_and_supports_replay(tmp_path: 
             scenario.place_id,
         )
         bundle = dungeon_world_bundle(
-            bundle, dungeon_blueprint(world, scenario.place_id), scenario.place_id, loadouts=True
+            bundle, dungeon_blueprint(world, scenario.place_id), scenario.place_id, loadouts=True,
+            spells=ELEMENTAL_SPELLS,
         )
         assert (
             replay_runner(
@@ -406,7 +408,8 @@ def test_walk_up_and_complete_supply_in_one_village_session(tmp_path: Path) -> N
         scenario.place_id,
     )
     bundle = dungeon_world_bundle(
-        bundle, dungeon_blueprint(world, scenario.place_id), scenario.place_id, loadouts=True
+        bundle, dungeon_blueprint(world, scenario.place_id), scenario.place_id, loadouts=True,
+        spells=ELEMENTAL_SPELLS,
     )
     with open_knowledge_world(path, world, scenario, social, transport) as owner:
         segment = owner.retained_segment()

@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "template_version": "1.0",
+    "id": "world:saltwake-shelves",
+    "name": "Saltwake Shelves",
+    "mode": "A",
+    "scope": "Two communities on tidal shelves, one ordinary season.",
+    "content_status": "non-canonical reference"
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "Rainstep sends grain down from the high fields. Hookbank sends back woven reed rope. People carry the same cargo by cart at the ebb and by skiff after the causeway floods.",
+      "player_experience": "Learn to read the tide marks, choose a crossing and see how both communities organize an ordinary workday around the water.",
+      "creative_direction": "Show local skill and cooperation through familiar work, practical magic and two ways across the same stretch of shore.",
+      "genre": "Coastal fantasy"
+    },
+    "WF-02": {
+      "magic_systems": [
+        {
+          "id": "magic:tide-knot",
+          "name": "Tide-knot",
+          "capabilities": ["A knotted wet reed cord reduces side drift within an oar's reach at a landing."],
+          "limits": ["The effect lasts one breath.", "The knot leaves tidal depth and the offshore current unchanged."],
+          "costs": ["The cord loses its strength and is discarded after one use."]
+        }
+      ]
+    },
+    "WF-03": {
+      "geography": [
+        { "id": "place:rainstep", "name": "Rainstep", "description": "Grain fields and houses sit on a high shelf above the flood line." },
+        { "id": "place:hookbank", "name": "Hookbank", "description": "Houses overlook a sheltered reed bed and a low stone crossing to Rainstep." }
+      ],
+      "climates": [
+        { "id": "climate:wet-coast", "name": "Wet coastal season", "description": "Regular showers feed the upland cisterns. Gusts sometimes close the skiff crossing." }
+      ],
+      "resources": [
+        { "id": "resource:rainwater", "name": "Collected rainwater", "description": "The upland cisterns catch fresh water for drinking and dry spells.", "based_on": ["place:rainstep", "climate:wet-coast"] },
+        { "id": "resource:brackish-reeds", "name": "Brackish reeds", "description": "Hookbank cuts and dries mature reeds for rope and single-use tide-knots.", "based_on": ["place:hookbank"] }
+      ],
+      "technology": [
+        { "id": "technology:shoal-skiff", "name": "Shoal skiff", "description": "A shallow-draft, pole-driven boat carries several dry sacks inside a raised rail." }
+      ],
+      "routes": [
+        { "id": "route:ebb-causeway", "name": "Ebb causeway", "description": "Carts cross between Rainstep and Hookbank once the marked stones are exposed.", "based_on": ["place:rainstep", "place:hookbank", "claim:flooded-causeway"] },
+        { "id": "route:shelf-skiff", "name": "Shelf skiff route", "description": "Skiffs take the sheltered channel between the raised landings while the causeway is submerged and wind allows.", "based_on": ["technology:shoal-skiff", "facility:raised-landings", "climate:wet-coast"] }
+      ],
+      "livelihoods": [
+        { "id": "livelihood:grain-and-rope", "name": "Grain and rope trade", "description": "Rainstep farmers send sacks of grain to Hookbank weavers, who trade reed rope by the coil.", "based_on": ["place:rainstep", "resource:brackish-reeds", "route:ebb-causeway", "route:shelf-skiff"] }
+      ],
+      "facilities": [
+        { "id": "facility:raised-landings", "name": "Raised landings", "description": "Each village has a landing with covered staging above the flood line, where sacks stay dry while crews wait.", "based_on": ["place:rainstep", "place:hookbank", "claim:flooded-causeway"] }
+      ],
+      "resident_occupations": [
+        { "id": "occupation:shelf-ferrier", "name": "Shelf ferrier", "description": "Ferriers shift grain and rope at high tide. In a crosswind they use a tide-knot to ease the last oar's length into the landing.", "based_on": ["route:shelf-skiff", "livelihood:grain-and-rope", "magic:tide-knot"] }
+      ],
+      "daily_routines": [
+        { "id": "routine:tide-mark", "name": "Check the tide mark", "description": "The first carrier checks the marked stone, sends the cart if it is exposed, and stacks the sacks under cover if wind has stopped the skiff.", "based_on": ["route:ebb-causeway", "route:shelf-skiff", "facility:raised-landings"] }
+      ]
+    },
+    "WF-04": {
+      "historical_context": [
+        { "id": "history:shared-sheds", "name": "The shared sheds", "description": "Crop sacks used to wait uncovered for a second tide. Farmers and weavers built a shed on each bank and share the spring repairs." }
+      ],
+      "institutions": [
+        { "id": "institution:landing-compact", "name": "Landing compact", "description": "A rotating crew from both villages watches the tide and decides when the skiff stays tied up.", "based_on": ["history:shared-sheds", "occupation:shelf-ferrier"] }
+      ],
+      "mythology": [
+        { "id": "myth:rope-lantern", "name": "The Rope Lantern", "description": "A Hookbank work song says the first ferrier tied the tide back long enough for a child to walk home." }
+      ]
+    },
+    "WF-05": {
+      "facts_and_claims": [
+        {
+          "id": "claim:flooded-causeway",
+          "statement": "The low causeways are covered at high tide.",
+          "classification": "confirmed",
+          "truth": "true",
+          "approval": "draft",
+          "canonical_scope": "Saltwake Shelves reference example",
+          "source": "authoring brief, fixed_conditions.low_causeways"
+        },
+        {
+          "id": "claim:knot-clears-causeway",
+          "statement": "A tide-knot can draw water off a flooded causeway.",
+          "classification": "confirmed",
+          "truth": "false",
+          "approval": "draft",
+          "canonical_scope": "Saltwake Shelves reference example"
+        }
+      ],
+      "knowledge_and_beliefs": [
+        {
+          "holder": "Hookbank's new ferry apprentice",
+          "claim_id": "claim:knot-clears-causeway",
+          "understanding": "Thinks the first ferrier in the song really exposed the stones with a knot.",
+          "information_type": "belief",
+          "source": "myth:rope-lantern",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "WF-06": {
+      "fixed_conditions": {
+        "low_causeways": "Covered during high tide.",
+        "upland_fields": "Farmable year-round.",
+        "worldwide_crisis": false
+      },
+      "protected_references": ["claim:flooded-causeway"],
+      "allowed_proposals": ["Local work, facilities, customs and conditional crossings."]
+    },
+    "WF-07": {
+      "features": [
+        { "name": "Visible tide marks and landing notices", "intended_representation": ["L1", "L2"], "actual_status": "concept only" }
+      ]
+    }
+  },
+  "validation": {
+    "material_conflicts": [],
+    "assumptions": ["Both villages can supply one skiff crew on ordinary trading days."],
+    "dependencies": ["The high-tide crossing depends on a usable skiff, a crew and tolerable wind."],
+    "unresolved_questions": []
+  }
+}

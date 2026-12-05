@@ -1,9 +1,10 @@
 # Reverie Saga — Session Handoff
 
 
-Updated:2026-11-08 | Resume context only;[BACKLOG](BACKLOG.md) owns task states.
-Current workspace `C:\ReverieSaga` (canonical MASTER location);reference `C:\Quilltale` is read-only.
-Observed current checkout:`C:\Reverie Saga`;run commands in the actual checkout.
+Updated 2026-12-05. Resume context. [BACKLOG](BACKLOG.md) owns task states.
+Current workspace `C:\ReverieSaga` is the canonical path convention in MASTER
+and the architecture prompt. This workstation's actual checkout is
+`C:\Reverie Saga`. `C:\Quilltale` is a read-only reference.
 
 ## Read on Entry
 
@@ -15,7 +16,95 @@ Observed current checkout:`C:\Reverie Saga`;run commands in the actual checkout.
 
 ## Checkout and Local Work
 
-LATEST_PRODUCT_DIRECTION2026-11-05:director approved Option C (complete authored base game,optional free-form NPC dialogue),API payment/access HOLD. Finish transport acceptance/PR/main synchronization FIRST,then actual data ownership A–J review and ranked proposals;no Qdrant/runtime expansion yet. [Accepted compromise and sequencing](docs/PRODUCT_DIRECTION_2026-11-05.md) supersede prior mandatory-live/BYOK-only product wording. Native/device/independent/release/agent holds remain.
+The December 5 handoff follows the [PR #77 snapshot](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/77).
+Check the live PR for merge status and run `git status --short --branch`, with
+`git log -1 --oneline`, to identify the current checkout. The source snapshot
+includes the review documents and Unity editor integration. Local-only art,
+captures and save data use the separate recovery paths below.
+
+### Resume World Foundation review
+
+**Next step is joint review of the [v1.2 candidate](templates/world-foundation-v1.2-draft/REVIEW.md).**
+The director's two December 5 briefs superseded the v1.1 field-by-field starting
+point. The revised World Foundation owns the premise, laws, macro conditions,
+initial era and world-scale truths, with lightweight reservations for downstream
+owners. The companion owns job inputs, source pins, scheduling and editorial
+review. The [v1.1 comparison candidate](templates/world-foundation-v1.1-draft/REVIEW.md)
+and earlier examples remain available.
+
+- Review the revised payload and companion, then discuss whether the protected
+  truth, intentionally open claims, and optional scoped baseline roster cover
+  future discovery. Deliberately open claims currently require editorial
+  resolution. Record the director's decisions before promoting the candidate.
+  [Field audit](templates/world-foundation-v1.2-draft/OWNERSHIP_AUDIT.md)
+- The converted Duskglass reference retains the two exact world laws. Local
+  detail is parked with its destination owners. Local checks passed 49 schema
+  probes and 22 relationship probes covering 24 example IDs and six expansion
+  jobs. [Evidence](templates/world-foundation-v1.2-draft/REVIEW.md#local-verification)
+  · [Preservation](templates/world-foundation-v1.2-draft/DUSKGLASS_MIGRATION.md)
+- Follow candidate review and approval with selected example packages,
+  downstream templates and separate cross-family qualification. Dynamic
+  narrative remains a design roadmap, including protection, NPC knowledge,
+  planning, event admission and replay. [Roadmap](templates/world-foundation-v1.2-draft/NARRATIVE_ROADMAP.md)
+- Mulbeodeul production identity still needs a director decision. The game
+  bridge currently uses the fixed development catalog or its deterministic seed
+  path. SQLite owns mutable state. Accepted dynamic content requires a future
+  validated import path and replay pins.
+  [Mulbeodeul review](docs/reviews/WORLD_FOUNDATION_VALIDATION.md#source-accuracy--passed-for-the-reviewed-mode-b-draft)
+  · [World catalog](src/app/world_catalog.py) · [SQLite](src/adapters/sqlite_store.py)
+
+### Uncommitted and local-only recovery paths
+
+| Path | Status and use |
+|---|---|
+| `templates/`, `docs/GAME_DESIGN_RULES.md`, `docs/prompts/WORLD_FOUNDATION_GENERATION_PROMPT.md`, `docs/proposals/WORLD_FOUNDATION_TEMPLATE.md`, `docs/reference/WORLD_FOUNDATION_EXAMPLES.json`, `docs/reviews/WORLD_FOUNDATION_VALIDATION.md` | Untracked authoring outputs and guidance. The active v1.1 candidate and archive locations are linked above. |
+| `clients/unity/Assets/Reverie/Editor/` | Existing dirty presentation source includes tracked `Village3DPreview.cs`, `VillageBodyProfile.cs` and `WorldVillageWindow.cs`, plus untracked Paladin, Mixamo, forge, shader and motion-check files with their metadata. Root guidance and architecture files are also modified locally. |
+| `local-archives/Fab/index.csv`, `local-archives/Quaternius/index.csv`, `local-archives/Mixamo/inventory.csv` | Local ignored source archives and exact provenance indexes. [Asset library](docs/ASSET_LIBRARY.md) |
+| `clients/unity/Assets/Reverie/LocalVillageArt/` | Local Unity imports include `Mixamo/`, `MountainVillage/`, `NoobooResidents/`, `PixelComparison/` and `DungeonVfx/`. Verify per device and check the source and license before distribution. [Local imports](docs/ASSET_LIBRARY.md#local-mixamo-characters-and-animation) · [VFX](docs/ASSET_LIBRARY.md#unity-vfx) |
+| `tmp/ybot-pixel-comparison/`, `tmp/paladin-reference-strike/`, `tmp/paladin-complete-action/`, `tmp/forge-art-study/` | Local videos and stills. Use the linked presentation reviews for which motion and art were reviewed. |
+| `tmp/world-foundation-ownership/verify-structure.ps1`, `tmp/world-foundation-ownership/verify-relationships.py`, `tmp/world-foundation-json-v1/` | Temporary local verification scripts and the v1.0 raw generation receipt. The linked review documents summarize the evidence. |
+
+The December 4 Fab intake verified 26 listings under `local-archives/Fab/`. For future asset-dependent work, report required, available and missing assets before building and disclose actual asset sources at delivery. [Fab inventory](docs/ASSET_LIBRARY.md#local-fab-source-archives) · [Art Rules](docs/ART_RULES.md#asset-preflight-and-source-reporting)
+
+The December 4 Quaternius intake verified and archived 19 free packs in `local-archives/Quaternius/`. See [the asset library](docs/ASSET_LIBRARY.md#local-quaternius-source-archives) for the archive index, existing village sources and riverside prop candidates.
+
+### Built-in Mulbeodeul art pass on 2026-12-03
+
+The director approved shared equipment compatibility profiles as the long-term direction. The design and small pilot criteria are recorded in the [rendering plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#shared-equipment-compatibility).
+
+The director requested a gameplay animation state machine and an audit of all supplied clips. Save-only HOLD applies until the director requests implementation. [Requirements](docs/work_orders/RS-PRESENT_GAMEPLAY_ANIMATION_SYSTEM.md)
+
+The director adopted the [release art direction](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#release-art-direction). The reversible forge art candidate is available under **대장간 아트 시안** in the village 3D view. [Visual comparison](docs/reviews/RS-PRESENT_MULBEODEUL_FORGE_ART_2026-12-03.md)
+
+The director retained the boundary rocks and the approved Paladin strike. The next visual comparison replaces the source assets with the current renderer, resolution and shader held constant. The forge candidate is previous evidence. The [living actor rule](docs/ART_RULES.md#living-actor-motion-is-mandatory) now requires visibly animated idle and full recovery for each displayed living actor.
+
+The ordinary **Reverie → 마을 걷기** 3D view uses Paladin J Nordstrom. The player attack takes its joint poses and transition timing from the director's selected Y Bot recording. [Paladin attack recheck](docs/reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md#reference-strike-on-paladin) · [MASTER direction](docs/MASTER_GAME_ARCHITECTURE.md#05-director-presentation-direction--2026-12-03)
+
+The earlier Paladin videos are historical evidence from the rejected binding and the subsequent interim repair. Changes to a 3D model, motion or weapon binding require the rulebook's [3D motion gate](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#3d-motion-acceptance-gate). [Paladin history](docs/reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md)
+
+Asset intake and reacquisition: [Reverie Saga asset library](docs/ASSET_LIBRARY.md).
+
+MOUNTAIN_VILLAGE2026-11-30: The existing Unity village uses prefab-based shop and smithy visuals, a fixed right-oblique camera, and a gray rock-and-iron dungeon entrance. Unity locally rendered walking and the authored same-map ambush through the actual village bridge. The local eight-direction resident sheets are license-restricted. The public checkout falls back to distributable sprites. See the [asset library](docs/ASSET_LIBRARY.md) for sources and local-only art.
+
+ADVENTURER_SWORD2026-11-21: Enable **금발 모험가 · 검 휘두르기** in the 2D stone room presentation lab and select **검 · 베기**. The eight-sprite atlas and slash render passed a Unity graphics batch. [Art and verification](2D-Sprites/SpriteCook-Blond-Adventurer/manifest.md#unity-verification).
+
+COMBAT_PRESENTATION_LAB2026-11-21: Use **Reverie → 2D 석굴 전투 연출 테스트** to repeat attacks, spells and guard retaliation with the existing sprite art and local effects. Editor assembly compilation passed. Interactive Unity verification is pending.
+
+PRESENTATION_PLAN2026-11-21: Local async loading and common lighting are retained as follow-up milestones in the [current presentation plan](docs/RENDERING_AND_ASSET_LOADING_PLAN.md).
+
+PROGRESSION2026-11-21: The director selected direct walking through connected areas for Reverie Saga. See [backlog](BACKLOG.md#current-delivery).
+
+VILLAGE_ART_HOLD2026-11-21: The director paused village art and map remodeling because the mixed pixel densities break visual cohesion. Use only director-designated assets when that work resumes. See [backlog](BACKLOG.md#current-delivery).
+
+ENVIRONMENT2026-11-21: This pass introduced animated 2D player sprites within the 3D village, signed buildings, a market merchant and a smith by the forge. The 3D cast superseded that village presentation locally on December 3. **Reverie → 2D 석굴 전투** uses the Torpil sheets and slash on a stepped stone chamber. The legacy 3D dungeon retains its Y Bot rig. [Environment receipt](docs/reviews/RS-OWN-ENVIRONMENT_REMODEL_EXECUTION.md#village-sprite-and-masonry-pass).
+
+LOCAL_2D_SLICE2026-11-21: **Reverie → 2D 석굴 전투** opens a native sprite trial using the existing guard rules and Basic Slash Blue particle effect. The visible editor confirmed attack, hit, guard retaliation and player turn return. The supplied PixelLab still is an optional guard skin. [Assets and verification](docs/reviews/RS-OWN-DUNGEON_2D_EXECUTION.md).
+
+HISTORICAL_DIRECTION2026-11-20: The director considered a 2D sprite and node-based direction. Direct walking was subsequently selected, and the 2026-12-03 presentation plan supersedes the sprite-only direction. The [3D prototype preservation memo](docs/FOLLOW_UP_3D_GAME_HANDOFF.md) retains original evidence and asset recovery notes.
+
+HISTORICAL_CHECKPOINT2026-11-20: Attack VFX and four combat spells were locally accepted above PR76 at `2acbbb9`. The local regression passed 4100 tests in 2288.51 s. Native captures verified distinct ice/fire/wind casts and committed HP 3 → 1. The later [PR #77 snapshot](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/77) records the source at `2213e70`. Imported assets and temporary captures remain local, including `clients/unity/Assets/Reverie/LocalVillageArt/DungeonVfx` and archives under `%APPDATA%/Unity/Asset Store-5.x`. [Element receipt](docs/reviews/RS-OWN-DUNGEON_ELEMENTS_EXECUTION.md)
+
+PRODUCT_POLICY2026-11-05: Option C requires a complete authored base game with optional free-form NPC dialogue. API payment/access remains HOLD. The original transport-first sequence is recorded in the [product decision](docs/PRODUCT_DIRECTION_2026-11-05.md). Later entries capture the transport and ownership results. Use the December entry for current presentation planning.
 
 LATEST_DIRECTOR_SCOPE2026-11-05:finish answered requirements,then ask remaining material
 backlog decisions one at a time and implement each answer. QF01included species,countries,
@@ -80,13 +169,17 @@ On 2026-11-09 the director confirmed that each completed action in a nearby figh
 
 The director selected an ambush for the first authored encounter. In **Reverie → 마을 걷기**, walking east along the southern lane triggers the attack on the current save. The bandit, player and nearby courier get separate turns. The world advances by one second per committed action. Reopening restores the saved turn, and a pending ambush is recovered without duplicating movement. Local checks and the pinned Unity editor batch passed. [Verification](docs/reviews/RS-OWN-COMBAT_WORLD_FIRST_EXECUTION.md)
 
-The village's **3D 도트 화면** uses 320 × 180 point filtering, local Mixamo Y Bot, Kenney pieces and a sword trail sampled from the actual hand motion. The existing village and combat pipe remains authoritative. The native graphics batch verified a fresh save, movement, the ambush, a committed sword hit and reconnect. New machines need the local Mixamo FBX files. [Verification](docs/reviews/RS-OWN-UNITY_VILLAGE_3D_EXECUTION.md)
+The original Y Bot village preview used 320 × 180 point filtering, local Mixamo assets, Kenney pieces and a hand-sampled sword trail. That batch verified a fresh save, movement, the ambush, a committed sword hit and reconnect. The current local mountain village defaults to 480 × 270 with its 3D cast. [Original 3D verification](docs/reviews/RS-OWN-UNITY_VILLAGE_3D_EXECUTION.md) · [Current baseline](docs/RENDERING_AND_ASSET_LOADING_PLAN.md#current-baseline)
 
 **Reverie → 시드로 새 마을 열기** opens a separate generated world for the selected seed. From the tile north of the southern gate, **던전 들어가기** enters the saved stone room. Walk with WASD or the arrow keys. A player-initiated strike from an adjacent tile resolves before the orc turn order starts. The existing combat cadence applies, and reopening resumes the room and encounter. [Verification](docs/reviews/RS-OWN-UNITY_DUNGEON_PLAY_EXECUTION.md)
 
 In the stone room, **짧은 검** is equipped. **베기** deals 2 HP. **칼자루 치기** deals 1 HP once per fight and costs the surviving orc its next action. Unity uses anchored poses and pre-sampled body bounds, while Python commits the damage, skill use and turn. Both bodies recoil in the preview after a hit. [Verification](docs/reviews/RS-OWN-DUNGEON_CONTACT_EXECUTION.md)
 
 Use the stone room's equipment row to switch between **짧은 검**, **연습용 창** and **전투 망치**. A combat switch spends the player's turn. Each weapon supplies its own one-use skill. Old stone room saves retain their position, health, next turn and spent pommel. The **Reverie → 석굴 전투 실험** submenu creates isolated slime and guard encounters. [Loadout verification](docs/reviews/RS-OWN-DUNGEON_LOADOUT_EXECUTION.md)
+
+With the local dungeon VFX installed, the sword slash, pommel strike and hammer crush replay their particle prefabs at the existing contact time. On the player's turn in dungeon combat, **낙뢰 · 피해 2** spends the turn and its one charge. The pose raises and extends the left hand, followed by the blue bolt and HP change. [VFX verification](docs/reviews/RS-OWN-DUNGEON_VFX_EXECUTION.md) and [lightning verification](docs/reviews/RS-OWN-DUNGEON_LIGHTNING_EXECUTION.md).
+
+The dungeon combat row also offers **얼음 결정**, **화염 폭발** and **돌풍**. Each spends one turn and its own charge for two damage. Unity shows a two-handed push, an overhand throw and a torso-led sweep with the corresponding local prefabs. [Element verification](docs/reviews/RS-OWN-DUNGEON_ELEMENTS_EXECUTION.md)
 
 Latest director scope is unattended work on settled tasks, beginning with transport performance. [PR46](https://github.com/wkdtlgns99-cell/Reverie-Saga/pull/46) merged at `c6484d8`. Both final CI runs passed 4052 full and 32 boundary tests each. The hidden-window median was 23.9704 s → 6.5920 s, and three visible runs after merge met the current-host 30 s journey and 2 s segment targets with exact trace and save parity. Defer unanswered product decisions and retain current-world command bridge, other-device and release boundaries. [Performance verification](docs/reviews/RS-PLAY-001I-PERF_EXECUTION_2026-11-07.md)
 

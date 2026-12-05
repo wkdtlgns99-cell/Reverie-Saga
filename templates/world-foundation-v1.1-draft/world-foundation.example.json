@@ -1,0 +1,435 @@
+{
+  "metadata": {
+    "template_version": "1.1",
+    "id": "world:duskglass-straits",
+    "name": "Duskglass Straits",
+    "mode": "A",
+    "scope": "Foundations of the known world shared by Long Shelf and Red Terrace, and their first common navigation era.",
+    "content_status": "non-canonical reference",
+    "tags": ["coastal-fantasy", "trade", "public-infrastructure"]
+  },
+  "domains": {
+    "WF-01": {
+      "premise": "Prepared stone can hold the last natural daylight. The two known continental coasts now share signals across the strait, and their common crossing still depends on rare clear twilight.",
+      "player_experience": "Explore a world in which access to light shapes passage, trade and political cooperation.",
+      "genre": "Coastal fantasy",
+      "atmosphere": "Luminous workrooms, unsettled fog and patient coastal craft.",
+      "themes": ["Who should control infrastructure that everyone depends on?"],
+      "distinguishing_refs": ["law:real-dusk", "connection:duskglass-straits", "event:open-beacons", "wonder:bright-reef"]
+    },
+    "WF-02": {
+      "fundamental_laws": [
+        {
+          "id": "law:real-dusk",
+          "name": "Last natural light",
+          "statement": "Prepared duskglass stores the final direct daylight and gives it back once before dawn.",
+          "scope": "All duskglass throughout the known world.",
+          "rule_kind": "constraint",
+          "conditions": ["The stone is prepared and held in direct natural twilight."],
+          "limits": ["Reflected or artificial light cannot recharge it."],
+          "consequences": [
+            {
+              "description": "Direct twilight limits the reliability of night passage. The two coasts need a shared way to stay connected when duskglass is uncharged.",
+              "affected_refs": ["connection:duskglass-straits", "agreement:open-signals"]
+            }
+          ],
+          "related_rule_refs": ["law:spent-light"]
+        },
+        {
+          "id": "law:spent-light",
+          "name": "Spent light",
+          "statement": "Discharged duskglass cools and gives off insufficient heat to cook food or forge metal.",
+          "scope": "All duskglass throughout the known world.",
+          "rule_kind": "constraint",
+          "related_rule_refs": ["law:real-dusk"]
+        }
+      ],
+      "magic_systems": [
+        {
+          "id": "magic:glass-tending",
+          "name": "Glass tending",
+          "resource_refs": ["resource:duskglass"],
+          "consequences": [
+            {
+              "description": "Each coast can participate in shared night navigation without requiring a common language of ordinary speech.",
+              "affected_refs": ["language:three-flash", "connection:duskglass-straits"]
+            }
+          ],
+          "related_rule_refs": ["law:real-dusk", "law:spent-light"],
+          "summary": "A practiced tradition of preparing duskglass for use as a finite signal source.",
+          "detail_status": "outline",
+          "approval": "draft",
+          "capability_summary": "Duskglass gives crews short, visible signals within line of sight.",
+          "limit_summary": "Storage and release follow the governing natural-light laws. The light does not supply useful heat."
+        }
+      ],
+      "species": [
+        {
+          "id": "species:frillfolk",
+          "name": "Frillfolk",
+          "summary": "An estuarine people whose senses and dependence on fresh water shape travel.",
+          "detail_status": "outline",
+          "approval": "draft",
+          "foundational_constraints": ["Fresh water is regularly needed to keep skin frills healthy."]
+        }
+      ],
+      "power_scale": {
+        "summary": "Duskglass changes how far a visible signal can reach. Its physical limits leave propulsion and heat to other technologies.",
+        "capability_bands": [
+          {
+            "name": "Trained glass tender",
+            "capabilities": ["Send a short signal to any receiver in visible range."],
+            "availability": "Learned in multiple communities.",
+            "reach": "Line of sight.",
+            "based_on": ["magic:glass-tending"]
+          }
+        ],
+        "absolute_rule_refs": ["law:real-dusk", "law:spent-light"]
+      },
+      "cosmology": [
+        {
+          "id": "cosmos:visible-skies",
+          "name": "Visible skies",
+          "description": "Travelers navigate by a stable sun and by the changing position of one visible moon."
+        }
+      ],
+      "metaphysics": [
+        {
+          "id": "metaphysics:last-light",
+          "name": "Last light doctrine",
+          "description": "Whether the final daylight holds a trace of the dead remains debated.",
+          "claim_refs": ["claim:voices-in-lenses"]
+        }
+      ],
+      "deities": [
+        {
+          "id": "deity:quiet-lamplighter",
+          "name": "The Quiet Lamplighter",
+          "divine_domains": ["Hospitality", "safe crossings"],
+          "claim_refs": ["claim:voices-in-lenses"],
+          "summary": "An attributed figure of hospitality and safe crossings. Independent existence remains unresolved.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ],
+      "celestial_systems": [
+        {
+          "id": "sky:straits",
+          "name": "Straits sky",
+          "description": "A predictable sun and one moon set the natural light cycles of the known world.",
+          "seasonal_cycles": [
+            {
+              "id": "cycle:short-evenings",
+              "name": "Short evenings",
+              "summary": "Low winter sun shortens direct twilight on coastlines overshadowed by high ground."
+            }
+          ],
+          "consequences": [
+            {
+              "description": "Seasonal differences in visibility constrain night travel on both shores.",
+              "affected_refs": ["connection:duskglass-straits"]
+            }
+          ]
+        }
+      ]
+    },
+    "WF-03": {
+      "world_geography": "Long Shelf and Red Terrace face one another across the Duskglass Straits. The strait is the principal connection of the known shores.",
+      "continents": [
+        {
+          "id": "continent:long-shelf",
+          "name": "Long Shelf",
+          "detail_status": "outline",
+          "approval": "draft",
+          "summary": "A long western coast with raised rock headlands."
+        },
+        {
+          "id": "continent:red-terrace",
+          "name": "Red Terrace",
+          "detail_status": "outline",
+          "approval": "draft",
+          "summary": "An eastern coast largely sheltered from winter winds."
+        }
+      ],
+      "nations": [
+        {
+          "id": "nation:beacon-coast",
+          "name": "Beacon Coast",
+          "detail_status": "outline",
+          "approval": "draft",
+          "continent_refs": ["continent:long-shelf"],
+          "culture_refs": ["culture:coast-watch"],
+          "religion_refs": ["religion:lamplighter"],
+          "language_refs": ["language:three-flash"],
+          "summary": "A western polity associated with duskglass craft and Lamplighter heritage."
+        },
+        {
+          "id": "nation:stone-berth",
+          "name": "Stone Berth",
+          "detail_status": "outline",
+          "approval": "draft",
+          "continent_refs": ["continent:red-terrace"],
+          "culture_refs": ["culture:day-carriers"],
+          "summary": "An eastern polity whose established shipping knowledge complements western access to duskglass."
+        }
+      ],
+      "regions": [
+        {
+          "id": "region:duskglass-channel",
+          "name": "Duskglass Channel",
+          "detail_status": "outline",
+          "approval": "draft",
+          "continent_refs": ["continent:long-shelf", "continent:red-terrace"],
+          "nation_refs": ["nation:beacon-coast", "nation:stone-berth"],
+          "summary": "A cross-coast macro-region where weather, navigation and the shared treaty interact."
+        }
+      ],
+      "wonders": [
+        {
+          "id": "wonder:bright-reef",
+          "name": "Bright Reef",
+          "description": "The exposed reef reveals seams in direct sunset, a visible marker of the mineral that shaped both coasts.",
+          "based_on": ["resource:duskglass"],
+          "world_significance": "The reef gives the inhabitants a common image of the natural resource on which their night passage depends."
+        }
+      ],
+      "macro_landforms": [
+        {
+          "id": "landform:duskglass-straits",
+          "name": "Duskglass Straits",
+          "description": "A narrow sea with facing shelves and a shared channel between the two known continents."
+        }
+      ],
+      "climate_zones": [
+        {
+          "id": "climate:stalled-fog",
+          "name": "Fog belt",
+          "description": "A maritime fog belt affects both shores. The exposure of high and low ground changes usable direct light.",
+          "based_on": ["landform:duskglass-straits"]
+        }
+      ],
+      "foundational_resources": [
+        {
+          "id": "resource:duskglass",
+          "name": "Duskglass",
+          "description": "A stone whose cut surfaces can hold the last direct daylight under a governing physical rule.",
+          "based_on": ["law:real-dusk"]
+        }
+      ],
+      "strategic_connections": [
+        {
+          "id": "connection:duskglass-straits",
+          "name": "Crossing of the Duskglass Straits",
+          "description": "The intercontinental link is usable in daylight, with an additional night option where shared signals and visibility allow.",
+          "scale": "intercontinental",
+          "endpoint_refs": ["continent:long-shelf", "continent:red-terrace"],
+          "route_refs": ["route:night-channel"],
+          "based_on": ["law:real-dusk", "agreement:open-signals"]
+        }
+      ],
+      "macro_trade_dependencies": [
+        {
+          "id": "trade:duskglass-east",
+          "name": "Cross-coast duskglass supply",
+          "description": "Eastern navigation relies on the western supply of duskglass during seasons when both coasts use night passage.",
+          "supplier_ref": "nation:beacon-coast",
+          "consumer_ref": "nation:stone-berth",
+          "resource_refs": ["resource:duskglass"],
+          "strategic_connection_refs": ["connection:duskglass-straits"]
+        }
+      ]
+    },
+    "WF-04": {
+      "current_era_ref": "era:common-watch",
+      "historical_eras": [
+        {
+          "id": "era:common-watch",
+          "name": "Common Watch",
+          "description": "The early years of shared signal charts and separate local customs."
+        }
+      ],
+      "historical_events": [
+        {
+          "id": "event:open-beacons",
+          "name": "The opening of the beacons",
+          "era_ref": "era:common-watch",
+          "participant_refs": ["nation:beacon-coast", "nation:stone-berth"],
+          "causes": [
+            "Different regional signals impeded cooperation on the principal intercontinental connection."
+          ],
+          "consequences": [
+            {
+              "description": "Both nations can share recognizable signals without standardizing unrelated local policies.",
+              "timing": "ongoing",
+              "affected_refs": ["language:three-flash", "agreement:open-signals"]
+            }
+          ],
+          "summary": "The coasts agreed on a shared signaling vocabulary so both could plan crossings under the same constraints.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ],
+      "cultures": [
+        {
+          "id": "culture:coast-watch",
+          "name": "Coast Watch towns",
+          "language_refs": ["language:three-flash"],
+          "religion_refs": ["religion:lamplighter"],
+          "species_refs": ["species:frillfolk"],
+          "summary": "A maritime culture organized around keeping essential signaling knowledge publicly legible.",
+          "detail_status": "outline",
+          "approval": "draft"
+        },
+        {
+          "id": "culture:day-carriers",
+          "name": "Day carriers",
+          "species_refs": ["species:frillfolk"],
+          "summary": "A maritime culture that values travel practices independent of charged duskglass.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ],
+      "languages": [
+        {
+          "id": "language:three-flash",
+          "name": "Three-flash signals",
+          "use_contexts": ["Maritime approach", "Beacon signaling"],
+          "summary": "A limited, learned register of shutter patterns used to coordinate safe passage.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ],
+      "religions": [
+        {
+          "id": "religion:lamplighter",
+          "name": "Lamplighter tradition",
+          "deity_refs": ["deity:quiet-lamplighter"],
+          "doctrine_claim_refs": ["claim:voices-in-lenses"],
+          "summary": "A cross-coast tradition in which lights signify hospitality and remembrance.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ],
+      "mythology": [
+        {
+          "id": "myth:the-waiting-light",
+          "name": "The waiting light",
+          "description": "A ballad says that patient visitors hear the dead in freshly charged lenses.",
+          "topic": "afterlife",
+          "claim_refs": ["claim:voices-in-lenses"]
+        }
+      ],
+      "world_dynamics": [
+        {
+          "id": "dynamic:shared-crossings",
+          "name": "The Common Watch opens",
+          "description": "The shared vocabulary makes cross-coast work more accessible without ending the two societies' differences.",
+          "kind": "emerging_opportunity",
+          "based_on": ["event:open-beacons", "agreement:open-signals"],
+          "scope_refs": ["nation:beacon-coast", "nation:stone-berth"]
+        }
+      ],
+      "international_agreements": [
+        {
+          "id": "agreement:open-signals",
+          "name": "Open Signal Treaty",
+          "description": "The two polities recognize one intercontinental signaling vocabulary and leave local harbor law with each jurisdiction.",
+          "participant_refs": ["nation:beacon-coast", "nation:stone-berth"],
+          "subject_refs": ["language:three-flash", "connection:duskglass-straits"],
+          "based_on": ["event:open-beacons"]
+        }
+      ]
+    },
+    "WF-05": {
+      "facts_and_claims": [
+        {
+          "id": "claim:voices-in-lenses",
+          "statement": "Some duskglass lenses retain the voices of people who have died.",
+          "classification": "unresolved",
+          "truth": "undetermined",
+          "approval": "draft",
+          "canonical_scope": "Duskglass Straits reference example",
+          "about_refs": ["resource:duskglass"]
+        }
+      ],
+      "collective_knowledge": [
+        {
+          "holder_ref": "religion:lamplighter",
+          "claim_id": "claim:voices-in-lenses",
+          "understanding": "The ballad carries the idea that the dead can be heard in freshly charged lenses. Adherents interpret it differently.",
+          "information_type": "belief",
+          "source": "myth:the-waiting-light"
+        }
+      ]
+    },
+    "WF-06": {
+      "fixed_conditions": {"shared_navigation_treaty": true, "mandatory_global_threat": false},
+      "protected_references": ["law:real-dusk", "law:spent-light"],
+      "allowed_proposals": ["How nations and regions apply the treaty while keeping the hard limits on duskglass."],
+      "expansion_targets": [
+        {
+          "target_ref": "continent:long-shelf",
+          "template": "continent",
+          "context_refs": ["landform:duskglass-straits", "resource:duskglass", "law:real-dusk"]
+        },
+        {
+          "target_ref": "continent:red-terrace",
+          "template": "continent",
+          "context_refs": ["landform:duskglass-straits", "climate:stalled-fog"]
+        },
+        {
+          "target_ref": "nation:beacon-coast",
+          "template": "nation",
+          "context_refs": ["agreement:open-signals", "religion:lamplighter", "trade:duskglass-east"],
+          "generation_dependency_refs": ["continent:long-shelf"]
+        },
+        {
+          "target_ref": "region:duskglass-channel",
+          "template": "region",
+          "context_refs": ["connection:duskglass-straits", "climate:stalled-fog", "law:real-dusk"],
+          "generation_dependency_refs": ["continent:long-shelf", "continent:red-terrace"]
+        },
+        {
+          "target_ref": "route:night-channel",
+          "template": "transportation",
+          "context_refs": ["connection:duskglass-straits", "agreement:open-signals", "law:real-dusk"],
+          "generation_dependency_refs": ["region:duskglass-channel"]
+        },
+        {
+          "target_ref": "magic:glass-tending",
+          "template": "magic_system",
+          "context_refs": ["law:real-dusk", "law:spent-light", "resource:duskglass"]
+        }
+      ],
+      "declared_entities": [
+        {
+          "id": "route:night-channel",
+          "name": "Night channel",
+          "summary": "The night route to detail under the strategic intercontinental crossing.",
+          "kind": "transportation",
+          "world_significance": "It is the planned detailed route that enables night passage between the two known continents.",
+          "detail_status": "outline",
+          "approval": "draft"
+        }
+      ]
+    },
+    "WF-07": {
+      "features": [
+        {
+          "name": "World-map record of the cross-strait passage and its limiting condition",
+          "intended_representation": ["L1", "L2"],
+          "actual_status": "concept only"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "material_conflicts": [],
+    "assumptions": ["Daylight travel remains possible when no lens can be charged."],
+    "dependencies": ["Night passage requires direct twilight for charging and line of sight for signaling."],
+    "unresolved_questions": [
+      "Whether the voices in freshly charged lenses are real.",
+      "Which local restrictions and harbor fees apply under each nation's own law."
+    ]
+  }
+}

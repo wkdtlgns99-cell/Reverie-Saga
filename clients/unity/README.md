@@ -1,5 +1,7 @@
 # Unity Prototype
 
+The current checkout uses Unity 6.3 Built-in rendering. The release plan targets a URP Universal Renderer baseline for modular 3D characters in a real-time pixel-art world, with 2D dialogue portraits. Use the current editor menus below to capture the comparison baseline. [Rendering plan](../../docs/RENDERING_AND_ASSET_LOADING_PLAN.md) · [URP migration draft](../../docs/work_orders/RS-PRESENT-URP_MIGRATION.md)
+
 ## Walk the current village
 
 Close the Python game and open **Reverie → 마을 걷기** in the Unity editor. Walk around
@@ -32,13 +34,24 @@ their own turns automatically while the window is focused. Closing the window pr
 fight and reopening resumes at the saved turn. Each action advances the shared game clock.
 [Encounter rules](../../docs/work_orders/RS-OWN-COMBAT_WORLD_FIRST.md)
 
-The **3D 도트 화면** toggle shows the same saved village in a 320 × 180 point-filtered
-viewport. The editor draws controls and text at display resolution. Place the following
-locally obtained FBX files in `Assets/Reverie/LocalVillageArt/`: `Y Bot.fbx`,
-`Y Bot@Sword And Shield Idle.fbx`, and `Y Bot@Sword And Shield Attack.fbx`. Unity imports
-the files when the folder is refreshed. Git excludes this local folder. The 2D view remains
-available when a local model or animation is missing. The map pieces, sword and spark are
-included as [CC0 assets](VILLAGE_ART_SOURCES.md).
+The **3D 도트 화면** toggle shows the same saved village with Paladin J Nordstrom and
+seven 3D residents when the local Humanoid FBXs are present. The 480 × 270 point-filtered
+view uses three-band cel shading on people and scenery. The 640 × 360 sprite-based view
+is available automatically when the local models or clips are missing. Korean signs mark
+the market, blacksmith and academy. [Village art sources](../../docs/ASSET_LIBRARY.md) ·
+[Visual evidence](../../docs/reviews/RS-PRESENT_PALADIN_PIXEL_COMPARISON_2026-12-03.md#reference-strike-on-paladin)
+
+For changes to the local cast, motion or weapon pose, run **Reverie → 검증 → 물버들 3D 모션**
+or run the Unity editor with `-batchmode -quit -projectPath <Unity project path>` and
+`-executeMethod ReverieSaga.VillageMotionCheck.Run`. Use graphics and the local Humanoid kit.
+The check uses an isolated save under `tmp/village-motion-check` and throws on failure.
+Review the action at normal speed from the game camera and a close view before approval.
+[3D motion acceptance gate](../../docs/RENDERING_AND_ASSET_LOADING_PLAN.md#3d-motion-acceptance-gate)
+
+The original 3D stone room uses the local `Y Bot.fbx`, `Y Bot@Sword And Shield Idle.fbx`,
+and `Y Bot@Sword And Shield Attack.fbx` in `Assets/Reverie/LocalVillageArt/`. Unity imports
+the files on refresh. Git excludes this folder. **Reverie → 2D 석굴 전투** opens the
+separate Torpil sprite trial on a 3D stone stage.
 
 Choose **Reverie → 시드로 새 마을 열기** to start a small generated world with a new
 64-digit hexadecimal seed, or paste a previous seed to reopen that world. The editor stores
@@ -54,6 +67,14 @@ After the fight, walk back to the entry tile and choose **마을로 나오기**.
 the dungeon tile, health, combat turn, equipped weapon and spent skills in the same working save.
 The **Reverie → 석굴 전투 실험** submenu opens a fresh, separate slime or guard encounter.
 Experiment saves stay under `tmp/dungeon-trials/v1/`.
+
+Open **Reverie → 2D 석굴 전투 연출 테스트** to replay the three basic weapon attacks,
+three weapon skills, four elemental spells and the guard's counterattack on the 2D stone stage.
+The presentation window has no combat save, health changes or skill charges. It uses the
+current shared sprite motion and existing particle prefabs while dedicated clips are pending.
+Enable **금발 모험가 · 검 휘두르기** and press **검 · 베기** to preview the aligned
+rear-diagonal adventurer with a separate Kenney sword. Disable the toggle to return to the
+other presentation presets.
 
 ## Play the current world's supply quest
 

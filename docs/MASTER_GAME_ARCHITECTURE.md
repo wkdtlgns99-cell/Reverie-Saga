@@ -2,11 +2,12 @@
 
 Purpose: canonical product requirements. Engineering constraints: [v2.6 prompt](ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md).
 Format: structured English for all AI-facing material;only essential human-facing notices/decisions/actions in concise Korean. No parallel Korean technical translation;preserve Korean player/source data. The director-authorized [Korean game progress companion](../GAME_SYSTEM_SUMMARY_KO.md) is a human-facing exception and follows the prompt's **Korean Game Progress Companion** rule. Follow the prompt's **AI Documentation Format** rule.
-Updated: 2026-11-05 (director decisions in §0.4 and implementation authorization below). Requirements are not runtime-completion evidence.
+Updated 2026-12-03. Requirements and plans are distinct from runtime-completion evidence.
 
 ## Current Project Overrides
 
-- Director2026-11-05:[accepted Option C and execution order](PRODUCT_DIRECTION_2026-11-05.md) supersede conflicting mandatory-provider/live-dialogue and BYOK-only statements. Complete authored base game without additional AI payment;optional state-grounded free-form conversations. API payment/access design is HOLD. Finish transport publication,then data ownership review before graphical integration/expansion;existing qualification holds remain.
+- Director 2026-12-03 approved the [presentation plan](#05-director-presentation-direction--2026-12-03). Use it for current graphics planning and keep the previous 2D presentation as the verified prototype baseline.
+- Director 2026-11-05 approved [Option C](PRODUCT_DIRECTION_2026-11-05.md). Ship a complete authored base game without additional AI payment, plus optional state-grounded free-form conversations. API payment/access remains HOLD. The original transport and data ownership sequence is recorded in that decision. Consult [BACKLOG](../BACKLOG.md) for current delivery and qualification status.
 
 - Director implementation authorization2026-11-04 supersedes this session's earlier planning-only and branch-only restrictions:implement confirmed D01-D07 through actual playable behavior,verification and integration,then ordinary protected-main publication. Ask only blocking material product decisions one at a time;continue coding without repeated permission once answered. Historical review-only/no-coding statements below describe the earlier decision-recording stage,not a current prohibition. Individual new schemas/contracts must still be specified and verified before implementation. No gameplay completion is claimed by this authorization.
 - Workspace: `C:\ReverieSaga`. Reference: `C:\Quilltale`, read-only.
@@ -23,16 +24,15 @@ Updated: 2026-11-05 (director decisions in §0.4 and implementation authorizatio
 
 | Aspect | Requirement |
 |---|---|
-| Genre | Procedural HD-2D / 2.5D graphical turn-based RPG |
+| Genre | Graphical turn-based RPG with an authored base campaign and a persistent, procedurally elaborated world |
 | Release | Windows 11 standalone desktop; Steam-style distribution |
-| Visuals | Low-poly/modular 3D assets with pixel/toon rendering |
-| Camera | Free rotation/360° coverage where gameplay/presentation requires |
+| Visuals | Real-time 3D pixel-art rendering, modular 3D field characters and environments, 2D illustrated dialogue portraits |
+| Camera | Fixed right-oblique village view for initial qualification. Final exploration/combat camera policies remain open |
 | Controls | Keyboard/gamepad/UI mapped to typed commands |
 | World | Procedural generation, persistent change, autonomous NPCs, delayed causality |
 | Truth | Deterministic simulation; LLM never decides authoritative outcomes |
 
-Art references: Octopath Traveler (lighting/depth + pixel character); Threads of Time (dimensional pixels/camera); Dead Cells (3D assets/animation rendered as pixels); Baldur's Gate/Disco Elysium (field visuals separated from dialogue portraits).
-These are aesthetic references, not claims about reproducing their implementations.
+Primary field art references are Threads of Time for pixel art, depth and fluid motion, and the original Moonlighter (2018) for intentional pixel clusters and readable shapes. Octopath Traveler remains a lighting reference, Dead Cells a production comparison, and Baldur's Gate/Disco Elysium field and portrait references. [Comparison plan](RENDERING_AND_ASSET_LOADING_PLAN.md#target-rendering)
 
 ### 0.2 AI Game Factory
 
@@ -85,6 +85,17 @@ Except for the superseding2026-11-05 Option C/payment decision,this clarificatio
 - Remaining local density,generation timing/loading budget,NPC dialogue latency/characterization,and detailed expansion/social rules remain unresolved beyond bounded implementation orders. Speech rates/limits in the Gorder are executor prototype tuning,not additional director answers. Current implementation and remaining work:[BACKLOG](../BACKLOG.md#current-delivery).
 - The original2026-11-03alignment review is historical. Latest2026-11-04director instruction resumes PR verification/ordinary merge/main synchronization and remaining settled backlog implementation. PR35foundation is merged;Gcompletion remains separately qualified. Existing bounded acceptances and independent/native/device/release holds retain their scopes.
 
+### 0.5 Director Presentation Direction — 2026-12-03
+
+- The director adopts the visual direction correction as the release art target. Field scenes should read as deliberate pixel art at the gameplay camera, with distinct silhouettes, controlled colors and shared art direction across characters, scenery and effects. [Release art direction](RENDERING_AND_ASSET_LOADING_PLAN.md#release-art-direction)
+- Plan real-time 3D pixel-art field presentation for direct exploration and same-location tactical combat. Reuse modular 3D environments. Design field bodies, appearance, equipment, rig families and reusable motions as compatible parts. Dialogue portraits remain 2D illustrations. Preserve the existing 2D sprites and tests for comparison, fallbacks and suitable effects.
+- Preserve smooth character motion and transitions at every internal world resolution. Use the fixed orthographic village view to qualify art-directed shapes, lighting, palettes and temporal stability before migrating the renderer or scaling production. A cleaned-up directional sprite bake from modular 3D sources remains a fallback candidate. [Controlled comparison](RENDERING_AND_ASSET_LOADING_PLAN.md#controlled-visual-comparison)
+- Plan Unity URP Universal Renderer as the rendering baseline, subject to bounded migration and hardware qualification. The current Unity prototype still uses Built-in. The director will request execution separately. The final camera policy and visual settings are open. The existing right-oblique village view and current art are the comparison baseline.
+- Use mixed 2D/3D effects. Preserve ordinary Particle System effects as the first baseline. VFX Graph and stylized shader options require representative visual and performance evidence.
+- Keep Python authoritative and SQLite persistence under existing contracts. The authored base game ships approved assets. Generate or import optional runtime model, motion or VFX files only if a separate feature is approved and qualified. Payment, provider access and reuse of player-generated content in the official library remain HOLD. Option C and the gameplay decisions in §0.4 still apply.
+
+[Rendering, modular assets and loading](RENDERING_AND_ASSET_LOADING_PLAN.md) · [AI and production tool candidates](AI_ASSET_PRODUCTION_CATALOG.md) · [URP migration draft](work_orders/RS-PRESENT-URP_MIGRATION.md)
+
 ## 1. Game Vision
 
 ### 1.1 Procedural World
@@ -125,7 +136,7 @@ Pre-COMMIT presentation is non-authoritative.
 ### 2.2 Graphical Client
 
 Sol compares clients (e.g. Unity/Godot/Unreal) and makes a provisional choice.
-Required: HD-2D/3D-to-pixel, modular 3D, combat presentation, animation/VFX/UI, camera, keyboard/gamepad, dialogue portraits, BGM/SFX/gibberish, MIN-SPEC budgets.
+Required outcomes include real-time 3D pixel-art rendering, modular characters and environments, combat presentation, camera, keyboard/gamepad, 2D dialogue portraits, animation/VFX/UI, BGM/SFX/short voice, and MIN-SPEC qualification. See [§0.5](#05-director-presentation-direction--2026-12-03).
 Brain domain types MUST NOT depend on client SDK types.
 
 ### 2.3 Input
@@ -225,11 +236,10 @@ Pre-generate and ship; no normal-play live image requirement.
 
 ### 4.5 3D Models
 
-Pre-generate body bases/hair/armor/clothing/weapons/furniture/buildings/props/landmarks/rocks/trees with suitable paid AI/services.
+Build an approved pre-generated library of body bases, hair, armor, clothing, weapons, furniture, buildings, props, landmarks, rocks and trees using suitable licensed libraries and production tools.
 Use replaceable provider adapters/standard import contracts.
 Brief → generation/download → technical checks → retopo/optimization if needed → material/texture/rig checks → approval → engine import.
-Check polygons, scale, pivots, normals, material count, texture size, skeleton, collision, format, license/provenance.
-Free/CC0 libraries may supplement; AI pre-generation + review + import remains primary.
+Check geometry, scale, pivots, normals, texture/material budgets, skeleton, weights, clipping, collision, import format and provenance/license. Validate compatibility against the body and rig families before accepting modular pieces. [Tool candidates and evaluation](AI_ASSET_PRODUCTION_CATALOG.md)
 
 ### 4.6 Animation
 
@@ -251,23 +261,21 @@ Ship an approved audio library; do not generate every spoken line at runtime.
 ### 4.8 Artifact Manifest
 
 Track `artifact_id / artifact_type / source_brief_id / source_spec_hash / provider/tool / model/version / input_dependencies / output_hash / license/provenance / validation_status / approval_status / import_target / importer_version / build_version`.
-Every generated repository artifact needs traceable origin.
+For modular assets record supported body/rig contracts and required sockets or dependencies. Capture the rights required for the intended distribution and record build evidence. Every generated repository artifact needs traceable origin.
 
-## 5. HD-2D / 3D-to-Pixel Rendering
+## 5. Real-time 3D Pixel-art Rendering
 
 ### 5.1 Approach
 
-Pre-generated 3D pool → modular assembly → runtime lighting → low-resolution target → point sampling → toon quantization → pixel outline.
-Supports camera rotation, equipment/outfit swaps, changing light, procedural environments, and AI 3D assets.
-Do not depend on hand-drawing all directional sprites.
+Approved 3D pool → modular assembly → runtime lighting and stylized shading → low-resolution world target → point upscale. Composite UI and portraits at display resolution. Use the current right-oblique camera for the first comparison and qualify any later camera change against gameplay readability.
 
 ### 5.2 Requirements
 
 - Optimize sub-mesh/draw-call growth through selected-engine mesh combining, atlasing, batching, instancing; exact APIs are candidates.
 - Upscale low-resolution targets with point/nearest sampling.
 - Stabilize pixel grid to control movement crawl/jitter.
-- Quantize shading (e.g. light/mid/shadow).
-- Use suitable depth/normal/screen-space pixel outlines where appropriate.
+- Evaluate quantized shading, palette control and optional depth/normal/screen-space pixel outlines with actual models at gameplay distance.
+- Preserve readable silhouettes and the timing of committed movement, attacks and reactions. Validate mixed sprite, mesh and particle effects in shared lighting. [Rendering and effects plan](RENDERING_AND_ASSET_LOADING_PLAN.md)
 
 ### 5.3 Lighting / Depth
 
@@ -278,15 +286,14 @@ Pixel readability takes priority; validate effects against hardware budgets.
 
 ### 6.1 Field Characters
 
-Modular body/race proportions/hair/face details/upper-lower clothes/armor/cloak/weapon/accessories.
-Map world/NPC visual tags to asset selection. Preserve equivalent `traits: list[str]` semantics for UI summaries, content rules, generation, and visuals; exact v2 classes are redesigned.
+Assemble body, race proportions, hair, face details, clothes, armor, cloak, weapon and accessories through approved part IDs. Share motion within compatible rig/body families and validate sockets, weights, fit and clipping. Map world/NPC visual tags to approved selections. Preserve equivalent `traits: list[str]` semantics for UI summaries, content rules, generation, and visuals. Define the concrete asset bindings before implementation.
 
 ### 6.2 Dialogue Portraits
 
 NPC visual profile → approved portrait ID → pre-generated SD1.5+LoRA+ADetailer image → dialogue UI.
 Maintain each NPC's identity consistency; field models need not render all portrait detail.
 
-## 7. Runtime Content & BYOK
+## 7. Runtime Content and Provider Access
 
 ### 7.1 Complete Base Game / Optional Conversation and Content
 
@@ -296,11 +303,13 @@ Approved2026-11-05 Option C:complete authored base campaign and state-aware scri
 
 HOLD2026-11-05:commercial API payment/service access is deferred. Prior mandatory player-key/BYOK rule is superseded;neither direct provider billing nor a developer-funded relay is selected. Existing developer-key use is qualification only. Complete base gameplay must not require additional AI payment. Resolve Steam/provider requirements before shipping a payment design.
 Provider/model/tier quotas are mutable, not fixed capacity promises. “1,500 turns/day” and “unlimited free play” are not guarantees.
+The December proposal for paid generation credits and official reuse of player-generated assets remains HOLD. [Optional runtime assets and rights](RENDERING_AND_ASSET_LOADING_PLAN.md#optional-runtime-assets)
 
 ### 7.3 Window UX
 
 New game / chapter transition → generate or load → validate → save/cache → play.
 For optional content windows:bounded retry,defer,accepted cached fallback,or explicit error/status;never fake success. Optional live-conversation provider/latency/failure UX requires its own design contract;the complete base game uses authored,state-aware dialogue. Optional AI failure must not falsely appear to be generated speech.
+For additional visual assets under consideration, resolve approved IDs before requesting file generation. Any future accepted package needs bounded validation, stable identity and hashes, and reuse on load/replay. [Optional runtime asset proposal](RENDERING_AND_ASSET_LOADING_PLAN.md#optional-runtime-assets)
 
 ## 8. Memory & Retrieval
 
@@ -370,7 +379,7 @@ AI-facing documentation follows the prompt's **AI Documentation Format** rule.
 |---|---|
 | 0 Architecture / skeleton | Deterministic turn, typed command, ownership, replay, client boundary, staged build/test governance; Phase0 scope is exactly the prompt's four items |
 | 1 Core gameplay | Combat, movement/interactions, state/events, save/load, representative NPC/world systems |
-| 2 Client prototype | Provisional engine, pixel look, camera, modular character/environment, performance; then final client selection |
+| 2 Client prototype | Built-in modular character and style comparison → separate URP village/dungeon parity → selected presentation settings → standalone client and performance qualification |
 | 3 Factory integration | Artifact manifest; content/image/3D/animation/audio import; validation/reporting |
 | 4 Bulk production | Large approved asset/portrait/audio/voice/content libraries |
 | 5 Polish/release | Optimization, balance, QA, packaging, Steam preparation |
@@ -381,7 +390,7 @@ Do not bulk-produce final assets before stable contracts/import gates.
 
 MASTER defines product outcomes; v2.6 prompt defines engineering invariants/decision freedom; Sol designs.
 Client, IPC, persistence, retrieval, and packaging infrastructure may be replaced with justified alternatives.
-Fixed: graphical HD-2D/2.5D turn RPG; deterministic truth; human-director/AI-production workflow; pre-generated 3D/audio/voice; SD1.5+LoRA+ADetailer; Windows standalone;no mandatory LLM per movement/combat turn;complete authored base game,optional memory/personality-grounded live NPC conversation and initial world baseline (§0.4 and approved2026-11-05 direction).
+Fixed product requirements include the graphical turn RPG, the [presentation direction](#05-director-presentation-direction--2026-12-03), deterministic truth, human-directed AI production, approved pre-generated base assets, 2D dialogue portraits, Windows standalone, complete authored base gameplay and optional memory/personality-grounded live NPC dialogue. The current portrait production baseline is SD1.5+LoRA+ADetailer. The approved world baseline and no-required-AI gameplay policy are in §0.4.
 
 ## 15. Clarifications
 
@@ -389,7 +398,8 @@ Fixed: graphical HD-2D/2.5D turn RPG; deterministic truth; human-director/AI-pro
 - Combat outcomes use animation/VFX/UI/dialogue presentation.
 - Runtime loads/selects/combines approved assets; audio libraries are consistent with AI pre-generation.
 - Human directs, prioritizes, specifies acceptance, reviews, playtests, approves.
+- Open design areas include the campaign/sandbox balance, story-critical consequences and ending, simulation cadence and intercity depth, production initiative and action resources, and progression/party/defeat rules. Use the approved world, time and combat-onset decisions in §0.4 as the baseline. [Presentation decisions still open](RENDERING_AND_ASSET_LOADING_PLAN.md#open-design-decisions)
 
 ## 16. Definition
 
-A procedural HD-2D/2.5D graphical turn RPG directed by a human and produced through AI-generated, validated, approved, integrated code/content/2D/3D/animation/audio.
+A graphical turn-based RPG with a persistent world, an authored base campaign, real-time 3D pixel-art presentation and 2D dialogue portraits. A human directs production and approves validated code, content, visuals, animation and audio.

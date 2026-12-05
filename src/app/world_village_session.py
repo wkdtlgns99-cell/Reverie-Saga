@@ -22,7 +22,7 @@ from domain.canonical import pack
 from domain.world import WorldCatalog
 from domain.world_combat import CombatRecord, CombatState
 from domain.world_dungeon import ENTRY, DungeonRecord, DungeonState
-from domain.world_dungeon_loadout import ORC_ENCOUNTER, DungeonOpponent
+from domain.world_dungeon_loadout import ELEMENTAL_SPELLS, LIGHTNING_ONLY, ORC_ENCOUNTER, DungeonOpponent
 from domain.world_social import SocialCatalog
 from domain.world_supply import SupplyScenario
 from domain.world_transport import TransportRules
@@ -243,22 +243,35 @@ def open_dungeon_world(
     combat = combat_world_bundle(village, scenario.place_id)
     trial = opponent != ORC_ENCOUNTER
     blueprint = dungeon_blueprint(world, scenario.place_id, trial=trial)
-    bundle = dungeon_world_bundle(combat, blueprint, scenario.place_id, opponent=opponent, loadouts=True)
+    bundle = dungeon_world_bundle(
+        combat, blueprint, scenario.place_id, opponent=opponent, loadouts=True, spells=ELEMENTAL_SPELLS
+    )
+    loadout_bundle = dungeon_world_bundle(
+        combat, blueprint, scenario.place_id, opponent=opponent, loadouts=True
+    )
+    lightning_bundle = dungeon_world_bundle(
+        combat, blueprint, scenario.place_id, opponent=opponent, loadouts=True, spells=LIGHTNING_ONLY
+    )
     io = state_io((bundle,))
 
     def upgrade(previous: DurableCheckpoint) -> DurableCheckpoint:
         return _upgrade(previous, io, combat=True, dungeon=opponent)
 
-    legacy = None
+    older = None
+    former = dungeon_world_bundle(combat, blueprint, scenario.place_id)
     if not trial:
-        former = dungeon_world_bundle(combat, blueprint, scenario.place_id)
-        legacy = LegacySlotProfile(
+        older = LegacySlotProfile(
             state_io((former,)), upgrade, LegacySlotProfile(
                 state_io((combat,)), upgrade, LegacySlotProfile(
                     state_io((village,)), upgrade, LegacySlotProfile(state_io((old,)), upgrade)
                 ),
             ),
         )
+    prior_bundles = (lightning_bundle, loadout_bundle)
+    legacy = LegacySlotProfile(
+        state_io((lightning_bundle,)), upgrade,
+        LegacySlotProfile(state_io((loadout_bundle,)), upgrade, older),
+    )
     if migrate and not source.exists():
         initial = world_checkpoint(
             world, supply=scenario, social=social, transport=transport, knowledge=True
@@ -269,12 +282,19 @@ def open_dungeon_world(
     try:
         store = SqliteCommitStore.open(source, io=io)
     except SaveError as error:
-        if error.code != "UNSUPPORTED_RULESET" or legacy is None:
+        if error.code != "UNSUPPORTED_RULESET":
             raise
         if not migrate:
-            former = dungeon_world_bundle(combat, blueprint, scenario.place_id)
-            store = SqliteCommitStore.open(source, io=legacy.io)
-            return _current_owner(base, store, former, legacy.io)
+            for prior in prior_bundles if trial else (*prior_bundles, former):
+                prior_io = state_io((prior,))
+                try:
+                    store = SqliteCommitStore.open(source, io=prior_io)
+                except SaveError as legacy_error:
+                    if legacy_error.code != "UNSUPPORTED_RULESET":
+                        raise
+                else:
+                    return _current_owner(base, store, prior, prior_io)
+            raise
         return _upgrade_working(base, source, bundle, io, legacy)
     return _current_owner(base, store, bundle, io, legacy)
 
@@ -300,5 +320,11 @@ def validate_knowledge_world(
             lambda: state_io(
                 (dungeon_world_bundle(combat(), dungeon_blueprint(world, place_id), place_id, loadouts=True),)
             ),
+            lambda: state_io((dungeon_world_bundle(
+                combat(), dungeon_blueprint(world, place_id), place_id, loadouts=True, spells=LIGHTNING_ONLY,
+            ),)),
+            lambda: state_io((dungeon_world_bundle(
+                combat(), dungeon_blueprint(world, place_id), place_id, loadouts=True, spells=ELEMENTAL_SPELLS,
+            ),)),
         ),
     )

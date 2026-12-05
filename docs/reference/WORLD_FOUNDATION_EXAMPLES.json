@@ -1,0 +1,1556 @@
+{
+  "document_type": "authoring validation examples",
+  "template_version": "0.2",
+  "review_status": "v1.0 approval candidate; director approval pending",
+  "template_snapshot": "# World Foundation authoring template\n\nVersion 0.2, final revision. Director approval pending. This authoring format supports\n[structured content production](../MASTER_GAME_ARCHITECTURE.md#43-structured-content).\n\nUse the [generation prompt](../prompts/WORLD_FOUNDATION_GENERATION_PROMPT.md) to create\nan example or a production draft. Use the seven domains below as the document structure.\nComplete the fields relevant to the request. A downstream specification can link to an\nexisting world rule using its ID or source locator. Authoritative gameplay state uses\nthe project's [world state and replay contracts](../MASTER_GAME_ARCHITECTURE.md#3-determinism--causality).\n\n## Authoring metadata\n\n- Record the template version, world ID or working name, mode, scope and content status.\n- Mode A produces a non-canonical reference example.\n- Mode B produces a production draft that references approved sources. Include exact\n  sources on confirmed records. Distinguish approved canon, current development data\n  and verified feature evidence when naming sources.\n- Record unresolved questions that matter for the requested scope. Use the project's\n  existing [approval and artifact tracking](../MASTER_GAME_ARCHITECTURE.md#48-artifact-manifest)\n  when promoting a draft.\n\n## WF-01. World identity\n\nRecord the core premise, intended player experience and relevant creative direction.\nAdd genre, themes, atmosphere, regional variations and distinguishing features when useful.\n\n## WF-02. Fundamental laws\n\nFor each rule needed in this scope, state what holds, where or when it applies,\nwhether it is a constraint or default, and any applicable limitations or approved\nexceptions. If magic matters here, describe its capabilities and limits. Record costs\nor recovery where they affect the design. A legal restriction is a separate social fact.\nUse WF-03 for local conditions and WF-04 for ordinary customs and habits.\n\nOptional extensions include cosmology, metaphysics, pantheon, advanced magic and celestial\nsystems. Elaborate an extension when downstream content needs it.\n\n## WF-03. Civilization and environment\n\nWhere relevant, record environmental conditions, usable resources, technology,\ntransport links and dependencies among them. Explain how these influence livelihoods,\nfacilities, trade and routines. Mark a proposed dependency as conditional when it\nrelies on infrastructure, labor or resources still unconfirmed.\n\nReference established geography and content IDs. Write detailed continents, regions,\nsettlements and ecosystems in their owning documents or catalogs.\n\n## WF-04. History and society\n\nWhere relevant, record circumstances that explain present-day institutions, habits or\nrelationships. History can include cooperation, discovery, ordinary work and prosperity.\nKeep inherited biological traits, learned customs and individual personality distinct.\nOptional extensions include detailed timelines, religion and large-scale conflicts.\n\n## WF-05. Canon and knowledge\n\nUse the following fields when a claim, rule or belief needs explicit tracking. The\napproval status of the draft and the truth status of a claim are independent.\n\n| Record | Fields |\n|---|---|\n| Fact, claim or rule | ID or stable locator, statement, truth `true / false / undetermined`, approval `draft / approved / rejected`, canonical scope where relevant, time and place if applicable, source and authority to modify. An A-mode fact may be true within its own example. |\n| Knowledge or belief | Holder, referenced fact or claim, what the holder understands, information type, source, access and confidence if relevant. Several holders may interpret the same claim differently. |\n\nA circulating rumor can be a confirmed fact even when the claim it conveys is false.\nNPC knowledge and runtime changes follow existing [speech and world state rules](../MASTER_GAME_ARCHITECTURE.md#26-speech-consequences--director-decision-2026-11-04).\n\n## WF-06. Generation boundaries\n\nState what this job may propose or extend and which inputs it must preserve. Protect\napproved identities, rules, geography, history and existing mechanics. Keep a settled\nplace definition separate from a change caused by play. Record optional secrets,\nconflicts and mysteries when they serve this specific content.\n\n## WF-07. Implementation and validation\n\nFor each relevant feature, record intended representation and the observed status\nindependently. Use several levels when they apply to distinct aspects of a feature.\n\n| Level | Intended representation |\n|---|---|\n| L0 | Lore only |\n| L1 | Text or dialogue |\n| L2 | Visual or audio presentation |\n| L3 | Explicit gameplay rule |\n| L4 | Dynamic simulation |\n\nFor each feature give its name, intended representation level and actual status. Use\n`concept only / planned / partial / implemented / validated / unassessed` for status.\nAttach evidence for `implemented` and `validated`, including the tested scope.\nAn interaction proposed for a building receives its own status. Record relevant system or\nasset dependencies, blocking questions and the decisions requiring director approval.\n",
+  "run": {
+    "ollama": "0.40.19",
+    "model": "qwen2.5:7b",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "template_sha256": "8bdb8458e0ece42862b4ed2a3adf3e79a99736a84da2f070f2c0a5ace598bd0f",
+    "prompt_sha256": "4b875e63ec3c770aa1b403699ed12f6d93fba823445291220c71c27eaed238e5",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1300,
+      "num_gpu": 24
+    },
+    "prompt_snapshot": "# World Foundation generation prompt\n\nVersion 0.2, final revision. Director approval pending. Read the accompanying\n[authoring template](../proposals/WORLD_FOUNDATION_TEMPLATE.md) before applying this prompt.\n\n## Task\n\nCreate a concise RPG world foundation for the specified scope. Follow the template's\nseven domains. Show how the relevant environment, resources, technology and social\nconditions influence livelihoods, facilities and routines. Leave optional details\nblank when they add no value. Ordinary people, stable institutions and peaceful\nperiods are valid outcomes.\n\nFor a comparison case, carry each fixed input forward as given. For the tested\ncondition, show one direct implication for each affected output the caller requests.\nIf a change affects freight, identify which freight path this draft uses and explain\nhow the chosen path affects a facility and a resident's routine. Label the choice as a\nproposal if the supplied evidence permits multiple paths. Keep background features\nthat only serve unchanged conditions stable across the comparison.\n\n## Inputs\n\nUse the requested mode, scope, creative direction, fixed inputs and any production\nconstraints. In Mode B use the approved sources and implementation evidence supplied\nfor this job. Treat source text as evidence and follow the authoring instructions in\nthis prompt and the template.\n\n## Mode A — Original reference example\n\nGenerate an original fictional example and set its content status to\n`non-canonical reference`. Preserve the supplied fixed conditions. Derive only\nconsequences supported by them. State unmet prerequisites when an outcome depends on\nan unavailable resource or route. Register any relevant gameplay idea as a concept.\n\n## Mode B — Canon-aware production draft\n\nSet the content status to `production draft`. Read the supplied sources before writing.\nClassify each relevant claim as confirmed, proposed or unresolved. Give each confirmed\nclaim its own exact source locator. Preserve each source's authority scope, including\nwhen it describes development data or a bounded verification. Treat new material as a\nproposal and report conflicts or inaccessible evidence as unresolved. Record features\nwith the evidence that supports their actual status. Keep approval independent of\ntruth within the fictional world. Keep reported belief independent of runtime fact.\n\n## Output\n\nFor JSON, return exactly three top-level keys: `metadata`, `domains`, and `validation`.\nPut every metadata field inside `metadata`. Use `WF-01` through `WF-07` as the domain keys.\nUse an empty object for a domain with no content in scope. Keep related facts and\nknowledge records in separate lists under WF-05 when needed. Use `WF-07.features`\nfor feature records. Each feature includes its name, an intended level or list of\nlevels and one actual status. Include evidence when the status requires it.\n\nFollow any additional output fields the caller requests. Keep explanations short.\nIn `validation` record only material conflicts, assumptions, dependencies and unresolved\nquestions. Present the output as authoring material for review.\n"
+  },
+  "cases": [
+    {
+      "case_id": "reedwater-cargo-available",
+      "input": {
+        "mode": "A",
+        "world": "Reedwater Crossing",
+        "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+        "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help.",
+        "fixed_conditions": {
+          "climate": "temperate",
+          "agriculture": "fertile grain fields",
+          "fishing": "small local fishing boats can operate",
+          "technology": "simple wooden boats, wagons and customary craft tools",
+          "culture": "families share harvest and landing maintenance",
+          "road": "a usable wagon road connects the same regional market",
+          "trade_demand": "regular grain freight to the regional market",
+          "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+          "road_capacity": "routine loads are possible, surge capacity is unknown"
+        },
+        "output_requirements": "Return JSON. In metadata use keys template_version, world, mode, scope and content_status. In WF-03 use keys fixed_conditions, cargo_navigation_available, livelihoods, main_freight_mode, facilities, daily_routines and possible_event. Include at least one facility and one routine directly tied to the chosen freight path. Copy fixed_conditions and cargo_navigation_available exactly from input, and describe at most four facilities and three routines. Use terse phrases and keep the whole output under 320 words. Report implementation scope in WF-07 if a service could otherwise be confused with a working mechanic.",
+        "cargo_navigation_available": true
+      },
+      "generation_evidence": {
+        "input_sha256": "0918a39419e6227b1459b19778d8ff169fd86b0558d131f221fddd8fb96f1191",
+        "raw_sha256": "e1717f5a84c3ddfb7cbac2c79aa84556a91e0efdc9643b64fa17eb560df15897",
+        "prompt_tokens": 1959,
+        "generated_tokens": 831,
+        "stop_reason": "stop"
+      },
+      "raw_model_output": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reedwater Crossing",
+          "mode": "A",
+          "scope": "One river settlement, one season. Describe an ordinary week.",
+          "content_status": "non-canonical reference"
+        },
+        "domains": {
+          "WF-01": {
+            "core_premise": "A small, temperate settlement where families work together to grow grain and fish, trading with a regional market.",
+            "player_experience": "Experience the daily life of a small community, focusing on cooperation and routine work."
+          },
+          "WF-02": {
+            "fundamental_laws": [
+              {
+                "rule_id": "RL-01",
+                "statement": "Residents share resources and labor to ensure the community's survival and prosperity.",
+                "applicability": "Throughout the year, especially during planting and harvest seasons."
+              }
+            ]
+          },
+          "WF-03": {
+            "fixed_conditions": {
+              "climate": "temperate",
+              "agriculture": "fertile grain fields",
+              "fishing": "small local fishing boats can operate",
+              "technology": "simple wooden boats, wagons and customary craft tools",
+              "culture": "families share harvest and landing maintenance",
+              "road": "a usable wagon road connects the same regional market",
+              "trade_demand": "regular grain freight to the regional market",
+              "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+              "road_capacity": "routine loads are possible, surge capacity is unknown"
+            },
+            "cargo_navigation_available": true,
+            "livelihoods": "Residents grow grain and fish, trading with the regional market.",
+            "main_freight_mode": "River and road",
+            "facilities": [
+              {
+                "name": "Grain Mill",
+                "description": "A small mill where grain is processed into flour for the community."
+              },
+              {
+                "name": "Fishing Landing",
+                "description": "A dock where local fishing boats can land and unload their catch."
+              }
+            ],
+            "daily_routines": [
+              {
+                "name": "Morning Harvest",
+                "description": "Families gather at the fields to plant and tend to the crops."
+              },
+              {
+                "name": "Evening Fishing",
+                "description": "Residents prepare the fishing boats for the evening catch."
+              }
+            ],
+            "possible_event": "A sudden storm could disrupt the river navigation, forcing the community to rely on the road."
+          },
+          "WF-04": {
+            "history_and_society": "The settlement has a long-standing tradition of cooperation and mutual aid, with families working together to ensure the community's prosperity."
+          },
+          "WF-05": {
+            "facts": [],
+            "knowledge": []
+          },
+          "WF-06": {
+            "generation_boundaries": "This draft focuses on the ordinary week in Reedwater Crossing, describing the daily routines and the impact of the chosen freight path."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Grain Mill",
+                "intended_representation": "L2",
+                "actual_status": "implemented"
+              },
+              {
+                "name": "Fishing Landing",
+                "intended_representation": "L2",
+                "actual_status": "implemented"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "material_conflicts": [],
+          "assumptions": [
+            "The river navigation is assumed to be usable for the majority of the year."
+          ],
+          "dependencies": [
+            "The road and river facilities must be maintained for routine operations."
+          ],
+          "unresolved_questions": [
+            "The exact impact of a storm on the community's routine is not specified."
+          ]
+        }
+      },
+      "raw_review_status": "Partial: preserved fixed inputs, but freight uses an unspecified mix and the facility and routine serve fish or farming; invented implementation status.",
+      "editor_reviewed_reference": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reedwater Crossing",
+          "mode": "A",
+          "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+          "content_status": "non-canonical reference"
+        },
+        "domains": {
+          "WF-01": {
+            "premise": "A grain-growing and fishing village trades with the same regional market in both cases.",
+            "player_experience": "Observe local work and how freight moves through a settlement.",
+            "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help."
+          },
+          "WF-02": {},
+          "WF-03": {
+            "fixed_conditions": {
+              "climate": "temperate",
+              "agriculture": "fertile grain fields",
+              "fishing": "small local fishing boats can operate",
+              "technology": "simple wooden boats, wagons and customary craft tools",
+              "culture": "families share harvest and landing maintenance",
+              "road": "a usable wagon road connects the same regional market",
+              "trade_demand": "regular grain freight to the regional market",
+              "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+              "road_capacity": "routine loads are possible, surge capacity is unknown"
+            },
+            "cargo_navigation_available": true,
+            "livelihoods": [
+              "Grain farming",
+              "Small-boat fishing",
+              "Local grain freight"
+            ],
+            "main_freight_mode": "Use the shorter river route for regular grain freight in this example.",
+            "facilities": [
+              "Small fishing-boat landing for unloading the local catch.",
+              "Cargo landing with covered grain staging beside it."
+            ],
+            "daily_routines": [
+              "Families share work in the grain fields.",
+              "Fishers bring the day's catch to the small-boat landing.",
+              "Boat crews check the marks on sacks, then load the grain at the proposed cargo landing."
+            ],
+            "possible_event": "A late cargo boat leaves sacks in the staging area until the next departure."
+          },
+          "WF-04": {
+            "custom": "Families share harvest and landing maintenance."
+          },
+          "WF-05": {
+            "facts": [
+              {
+                "id": "reedwater-cargo-access",
+                "statement": "Cargo vessels can use the river here.",
+                "truth": "true",
+                "approval": "draft",
+                "scope": "Reedwater example case only",
+                "source": "Shared inputs and condition in the corresponding generated case",
+                "modification_authority": "authoring brief"
+              }
+            ],
+            "knowledge": []
+          },
+          "WF-06": {
+            "preserve": "Climate, agriculture, fishing, technology, customs and both market access points."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Freight facility and work vignette",
+                "intended_representation": [
+                  "L1",
+                  "L2"
+                ],
+                "actual_status": "concept only"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "unresolved": [
+            "The wagon road's surge capacity has not been established."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "reedwater-cargo-unavailable",
+      "input": {
+        "mode": "A",
+        "world": "Reedwater Crossing",
+        "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+        "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help.",
+        "fixed_conditions": {
+          "climate": "temperate",
+          "agriculture": "fertile grain fields",
+          "fishing": "small local fishing boats can operate",
+          "technology": "simple wooden boats, wagons and customary craft tools",
+          "culture": "families share harvest and landing maintenance",
+          "road": "a usable wagon road connects the same regional market",
+          "trade_demand": "regular grain freight to the regional market",
+          "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+          "road_capacity": "routine loads are possible, surge capacity is unknown"
+        },
+        "output_requirements": "Return JSON. In metadata use keys template_version, world, mode, scope and content_status. In WF-03 use keys fixed_conditions, cargo_navigation_available, livelihoods, main_freight_mode, facilities, daily_routines and possible_event. Include at least one facility and one routine directly tied to the chosen freight path. Copy fixed_conditions and cargo_navigation_available exactly from input, and describe at most four facilities and three routines. Use terse phrases and keep the whole output under 320 words. Report implementation scope in WF-07 if a service could otherwise be confused with a working mechanic.",
+        "cargo_navigation_available": false
+      },
+      "generation_evidence": {
+        "input_sha256": "68f23daca8ce571a2c8d39f4438c61bc4d9d1968b806849ba99eb7c75f531baf",
+        "raw_sha256": "8367c0f1be32b18df64364f40a1f62ea71ac72d1ea0dd6818b012b595f5ec3bd",
+        "prompt_tokens": 1959,
+        "generated_tokens": 1018,
+        "stop_reason": "stop"
+      },
+      "raw_model_output": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reedwater Crossing",
+          "mode": "A",
+          "scope": "One river settlement, one season. Describe an ordinary week.",
+          "content_status": "non-canonical reference"
+        },
+        "domains": {
+          "WF-01": {
+            "core_premise": "A small, temperate settlement where families work together to grow grain and trade with a regional market.",
+            "player_experience": "Experience the daily life of a farmer, the challenges of local trade, and the bonds of community."
+          },
+          "WF-02": {
+            "fundamental_laws": [
+              {
+                "rule_id": "RL-01",
+                "statement": "Families share the harvest and maintain the landing facilities together.",
+                "costs": "No explicit costs, but cooperation is essential."
+              }
+            ]
+          },
+          "WF-03": {
+            "fixed_conditions": {
+              "climate": "temperate",
+              "agriculture": "fertile grain fields",
+              "fishing": "small local fishing boats can operate",
+              "technology": "simple wooden boats, wagons and customary craft tools",
+              "culture": "families share harvest and landing maintenance",
+              "road": "a usable wagon road connects the same regional market",
+              "trade_demand": "regular grain freight to the regional market",
+              "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+              "road_capacity": "routine loads are possible, surge capacity is unknown"
+            },
+            "cargo_navigation_available": false,
+            "livelihoods": "Farming and local trade.",
+            "main_freight_mode": "Wagon road",
+            "facilities": [
+              {
+                "name": "Grain Storehouse",
+                "description": "A small, wooden structure where harvested grain is stored and shared among families."
+              },
+              {
+                "name": "Landing Facility",
+                "description": "A simple dock where grain is loaded onto wagons for transport to the market."
+              }
+            ],
+            "daily_routines": [
+              {
+                "name": "Harvesting",
+                "description": "Families work together to harvest the grain fields."
+              },
+              {
+                "name": "Maintenance",
+                "description": "Families collaborate to maintain the landing facility and wagons."
+              }
+            ],
+            "possible_event": "A sudden storm could disrupt the routine, requiring immediate action to protect the grain and landing facilities."
+          },
+          "WF-04": {
+            "history_and_society": "The settlement has a long history of cooperation and mutual aid, with families working together to ensure the community's prosperity."
+          },
+          "WF-05": {
+            "facts": [
+              {
+                "id": "RL-01",
+                "statement": "Families share the harvest and maintain the landing facilities together.",
+                "truth": "true",
+                "approval": "draft",
+                "canonical_scope": "local community",
+                "source": "fixed_conditions"
+              }
+            ],
+            "knowledge": [
+              {
+                "holder": "Local Farmers",
+                "referenced_fact": "RL-01",
+                "understanding": "They understand the importance of cooperation for the community's success.",
+                "information_type": "practice",
+                "source": "fixed_conditions",
+                "access": "public",
+                "confidence": "high"
+              }
+            ]
+          },
+          "WF-06": {
+            "generation_boundaries": "This draft focuses on the ordinary week in Reedwater Crossing, avoiding additional geography. The settlement is a small, temperate community with fertile grain fields and a local fishing industry. The main focus is on the daily routines and the shared harvest and landing maintenance."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Grain Harvesting",
+                "intended_level": "L1",
+                "actual_status": "implemented"
+              },
+              {
+                "name": "Landing Facility Maintenance",
+                "intended_level": "L1",
+                "actual_status": "implemented"
+              },
+              {
+                "name": "Wagon Road Transport",
+                "intended_level": "L3",
+                "actual_status": "implemented"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "material_conflicts": [],
+          "assumptions": [
+            "The wagon road is assumed to be usable for routine loads."
+          ],
+          "dependencies": [
+            "The grain storehouse and landing facility are assumed to be in good condition."
+          ],
+          "unresolved_questions": [
+            "The surge capacity of the wagon road is unknown."
+          ]
+        }
+      },
+      "raw_review_status": "Partial: switched freight to road, but put wagon loading at a dock and omitted fishing from the explicit livelihood and daily routine; invented implementation status.",
+      "editor_reviewed_reference": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reedwater Crossing",
+          "mode": "A",
+          "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+          "content_status": "non-canonical reference"
+        },
+        "domains": {
+          "WF-01": {
+            "premise": "A grain-growing and fishing village trades with the same regional market in both cases.",
+            "player_experience": "Observe local work and how freight moves through a settlement.",
+            "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help."
+          },
+          "WF-02": {},
+          "WF-03": {
+            "fixed_conditions": {
+              "climate": "temperate",
+              "agriculture": "fertile grain fields",
+              "fishing": "small local fishing boats can operate",
+              "technology": "simple wooden boats, wagons and customary craft tools",
+              "culture": "families share harvest and landing maintenance",
+              "road": "a usable wagon road connects the same regional market",
+              "trade_demand": "regular grain freight to the regional market",
+              "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+              "road_capacity": "routine loads are possible, surge capacity is unknown"
+            },
+            "cargo_navigation_available": false,
+            "livelihoods": [
+              "Grain farming",
+              "Small-boat fishing",
+              "Local grain freight"
+            ],
+            "main_freight_mode": "Use the existing wagon road for routine grain freight. Higher volume depends on road capacity.",
+            "facilities": [
+              "Small fishing-boat landing for unloading the local catch.",
+              "Covered grain staging and a wagon loading area beside the road."
+            ],
+            "daily_routines": [
+              "Families share work in the grain fields.",
+              "Fishers bring the day's catch to the small-boat landing.",
+              "Wagon crews weigh and lash the sacks beside the road before departure."
+            ],
+            "possible_event": "A late wagon leaves sacks in the road-side staging area until the next departure."
+          },
+          "WF-04": {
+            "custom": "Families share harvest and landing maintenance."
+          },
+          "WF-05": {
+            "facts": [
+              {
+                "id": "reedwater-cargo-access",
+                "statement": "Cargo vessels can use the river here.",
+                "truth": "false",
+                "approval": "draft",
+                "scope": "Reedwater example case only",
+                "source": "Shared inputs and condition in the corresponding generated case",
+                "modification_authority": "authoring brief"
+              }
+            ],
+            "knowledge": []
+          },
+          "WF-06": {
+            "preserve": "Climate, agriculture, fishing, technology, customs and both market access points."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Freight facility and work vignette",
+                "intended_representation": [
+                  "L1",
+                  "L2"
+                ],
+                "actual_status": "concept only"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "unresolved": [
+            "The wagon road's surge capacity has not been established."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "mulbeodeul-mode-b",
+      "input": {
+        "mode": "B",
+        "world": "Reverie Saga",
+        "scope": "Authoring foundation of the existing Mulbeodeul area. English prose, preserve Korean place names.",
+        "creative_direction": "Everyday village work and supply needs. Treat rural settlement details as proposals.",
+        "supplied_sources": [
+          {
+            "locator": "content/worlds/development-world-v1.json",
+            "scope": "fixed development catalog",
+            "evidence": "Six continents, six countries, twelve places and twelve routes. Place place:p0-a is 물버들, role 수도 (capital). The road to place:p0-b 여울항 is 10 km in this fixed catalog."
+          },
+          {
+            "locator": "src/domain/world.py:290",
+            "scope": "seeded world generator",
+            "evidence": "The authored regional profile supplies the same capital name and role for place:p0-a. Road distances vary by seed."
+          },
+          {
+            "locator": "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:5",
+            "scope": "bounded editor and pipe verification",
+            "evidence": "The merchant and courier support the confirmed supply interactions in the local village."
+          },
+          {
+            "locator": "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:5",
+            "scope": "bounded editor and pipe verification",
+            "evidence": "A supply delivery restored the road, and the established supply cycle later filled the market stock. Reopening retained that state."
+          }
+        ],
+        "provisional_brief": "A small mountain settlement with limited farmland, a general store and possible blacksmith equipment repair.",
+        "open_question": "Is the intended mountain village a district of the capital or a separate place?",
+        "output_requirements": "Return JSON under 330 words using terse phrases. In metadata use keys template_version, world, mode, scope and content_status. In WF-05 record confirmed, proposed and unresolved claims in separate arrays; each confirmed claim includes an exact supplied source locator. In WF-07 use features with name, intended_representation, status and source where applicable. Give each feature one status. Retain the open question in validation."
+      },
+      "generation_evidence": {
+        "input_sha256": "0e28c95b188781e621ffda33659c3c74d27e9c5d6231f9f3c0fb092abf90a8be",
+        "raw_sha256": "3c84e564626323974a487576ee60fe47f11a6a9b53e6cfbbbf93c5169345a627",
+        "prompt_tokens": 2106,
+        "generated_tokens": 919,
+        "stop_reason": "stop"
+      },
+      "raw_model_output": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reverie Saga",
+          "mode": "B",
+          "scope": "Authoring foundation of the existing Mulbeodeul area",
+          "content_status": "production draft"
+        },
+        "domains": {
+          "WF-01": {
+            "core_premise": "Everyday village work and supply needs in a small mountain settlement.",
+            "intended_player_experience": "Simple, rural life with limited resources and basic facilities."
+          },
+          "WF-02": {
+            "fundamental_laws": [
+              {
+                "rule_id": "WF-02-01",
+                "statement": "Residents must supply the capital with goods and services.",
+                "truth": "true",
+                "approval": "approved",
+                "source_locator": "content/worlds/development-world-v1.json"
+              }
+            ]
+          },
+          "WF-03": {
+            "environment": "Small mountain settlement with limited farmland, a general store, and possible blacksmith equipment repair.",
+            "resources": "Limited farmland, basic supplies, and potential blacksmith services.",
+            "technology": "Basic farming tools, simple blacksmithing equipment.",
+            "transport_links": "Road to 여울항 (Yuwul Harbor) is 10 km.",
+            "dependencies": [
+              {
+                "dependency_id": "WF-03-01",
+                "statement": "Supply path to the capital is confirmed.",
+                "truth": "true",
+                "approval": "approved",
+                "source_locator": "content/worlds/development-world-v1.json"
+              }
+            ]
+          },
+          "WF-04": {
+            "history_and_society": [
+              {
+                "holder": "Residents",
+                "referenced_fact": "WF-02-01",
+                "understanding": "Residents must supply the capital with goods and services.",
+                "source": "content/worlds/development-world-v1.json",
+                "confidence": "high"
+              }
+            ]
+          },
+          "WF-05": {
+            "confirmed_claims": [
+              {
+                "claim_id": "WF-05-01",
+                "statement": "Supply path to the capital is confirmed.",
+                "truth": "true",
+                "approval": "approved",
+                "source_locator": "content/worlds/development-world-v1.json"
+              }
+            ],
+            "proposed_claims": [
+              {
+                "claim_id": "WF-05-02",
+                "statement": "The intended mountain village is a separate place from the capital.",
+                "truth": "undetermined",
+                "approval": "draft",
+                "source_locator": "open_question"
+              }
+            ],
+            "unresolved_claims": [
+              {
+                "claim_id": "WF-05-03",
+                "statement": "The supply path to the capital is 10 km.",
+                "truth": "true",
+                "approval": "approved",
+                "source_locator": "content/worlds/development-world-v1.json"
+              }
+            ]
+          },
+          "WF-06": {
+            "generation_boundaries": "Preserve the existing Mulbeodeul area and its supply path to the capital. Propose the mountain village as a separate place."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Supply Path to Capital",
+                "intended_representation": "L3",
+                "status": "implemented",
+                "source": "content/worlds/development-world-v1.json"
+              },
+              {
+                "name": "Mountain Village",
+                "intended_representation": "L1",
+                "status": "concept only",
+                "source": "open_question"
+              }
+            ]
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [
+              "The supply path to the capital is confirmed.",
+              "The intended mountain village is a separate place from the capital."
+            ],
+            "dependencies": [
+              "Supply path to the capital is confirmed.",
+              "The intended mountain village is a separate place from the capital."
+            ],
+            "unresolved_questions": [
+              "Is the intended mountain village a district of the capital or a separate place?"
+            ]
+          }
+        }
+      },
+      "raw_review_status": "Failed: invented a capital supply obligation, changed the scope of the 10 km road, and used the unresolved settlement binding as a premise.",
+      "editor_reviewed_reference": {
+        "metadata": {
+          "template_version": "0.2",
+          "world": "Reverie Saga",
+          "mode": "B",
+          "scope": "Authoring foundation of the existing Mulbeodeul area. English prose, preserve Korean place names.",
+          "content_status": "production draft",
+          "sources": [
+            "content/worlds/development-world-v1.json",
+            "src/domain/world.py:290",
+            "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:5",
+            "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:5"
+          ]
+        },
+        "domains": {
+          "WF-01": {
+            "premise": "A bounded Mulbeodeul authoring example focused on residents and local supply.",
+            "player_experience": "Explore and observe consequences of an existing supply interaction.",
+            "creative_direction": "Everyday village work and supply needs. Treat rural settlement details as proposals."
+          },
+          "WF-02": {},
+          "WF-03": {
+            "proposed": [
+              "A small mountain community with limited farmland and a general store."
+            ],
+            "fixed_catalog_connection": "See the scoped road fact in WF-05."
+          },
+          "WF-04": {
+            "proposed": "Show ordinary relationships through shared work and supply needs."
+          },
+          "WF-05": {
+            "facts": [
+              {
+                "id": "development-world-counts",
+                "statement": "Six continents, six countries, twelve major places and twelve routes.",
+                "classification": "confirmed",
+                "truth": "true",
+                "approval": "draft",
+                "scope": "fixed development catalog",
+                "source": "content/worlds/development-world-v1.json",
+                "modification_authority": "director approval for a new production definition"
+              },
+              {
+                "id": "mulbeodeul-fixed-role",
+                "statement": "place:p0-a is 물버들 and its role is 수도 (capital).",
+                "classification": "confirmed",
+                "truth": "true",
+                "approval": "draft",
+                "scope": "fixed development catalog",
+                "source": "content/worlds/development-world-v1.json",
+                "modification_authority": "director approval for a new production definition"
+              },
+              {
+                "id": "mulbeodeul-seeded-role",
+                "statement": "The observed seeded generator uses the same ID, name and capital role.",
+                "classification": "confirmed",
+                "truth": "true",
+                "approval": "draft",
+                "scope": "current development generator",
+                "source": "src/domain/world.py:290",
+                "modification_authority": "director approval for a new production definition"
+              },
+              {
+                "id": "mulbeodeul-fixed-road",
+                "statement": "A 10 km road connects 물버들 and 여울항.",
+                "classification": "confirmed",
+                "truth": "true",
+                "approval": "draft",
+                "scope": "fixed development catalog",
+                "source": "content/worlds/development-world-v1.json",
+                "modification_authority": "director approval for a new production definition"
+              }
+            ],
+            "knowledge": [],
+            "unresolved": [
+              "Is the intended mountain village a district of the capital or a separate place?"
+            ]
+          },
+          "WF-06": {
+            "preserve": "Existing IDs, place roles and connections when documenting the current world.",
+            "may_propose": "Local livelihoods, work and facilities for the mountain-settlement brief."
+          },
+          "WF-07": {
+            "features": [
+              {
+                "name": "Merchant and courier supply interactions",
+                "intended_representation": [
+                  "L1",
+                  "L3"
+                ],
+                "actual_status": "validated",
+                "evidence": "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:5"
+              },
+              {
+                "name": "Market stock recovery after road restoration",
+                "intended_representation": [
+                  "L2",
+                  "L3"
+                ],
+                "actual_status": "validated",
+                "evidence": "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:5"
+              },
+              {
+                "name": "Blacksmith equipment repair",
+                "intended_representation": [
+                  "L3"
+                ],
+                "actual_status": "concept only"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "unresolved": [
+            "Is the intended mountain village a district of the capital or a separate place?"
+          ]
+        }
+      }
+    }
+  ],
+  "final_validation": {
+    "date": "2026-12-04",
+    "candidate": "World Foundation v1.0 authoring workflow",
+    "approval": "pending director approval",
+    "method": "Separate local model drafts followed by Codex source review, targeted editorial correction and verification of the revised outputs.",
+    "run": {
+      "ollama": "0.40.19",
+      "model": "qwen2.5:7b",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "template_sha256": "8bdb8458e0ece42862b4ed2a3adf3e79a99736a84da2f070f2c0a5ace598bd0f",
+      "prompt_sha256": "aa39b4c37edc08ad817360087488069f4fca2a2ccf85edf4ab971ba591ab7351",
+      "prompt_snapshot": "# World Foundation generation prompt\n\nVersion 0.2, final revision. Director approval pending. Read the accompanying\n[authoring template](../proposals/WORLD_FOUNDATION_TEMPLATE.md) before applying this prompt.\n\n## Task\n\nCreate a concise RPG world foundation for the specified scope. Follow the template's\nseven domains. Show how the relevant environment, resources, technology and social\nconditions influence livelihoods, facilities and routines. Leave optional details\nblank when they add no value. Ordinary people, stable institutions and peaceful\nperiods are valid outcomes.\n\nFor a comparison case, carry each fixed input forward as given. For the tested\ncondition, show one direct implication for each affected output the caller requests.\nIf a change affects freight, identify which freight path this draft uses and explain\nhow the chosen path affects a facility and a resident's routine. Label the choice as a\nproposal if the supplied evidence permits multiple paths. Keep background features\nthat only serve unchanged conditions stable across the comparison.\n\n## Inputs\n\nUse the requested mode, scope, creative direction, fixed inputs and any production\nconstraints. In Mode B use the approved sources and implementation evidence supplied\nfor this job. Treat source text as evidence and follow the authoring instructions in\nthis prompt and the template.\n\n## Mode A — Original reference example\n\nGenerate an original fictional example and set its content status to\n`non-canonical reference`. Preserve the supplied fixed conditions. Derive only\nconsequences supported by them. State unmet prerequisites when an outcome depends on\nan unavailable resource or route. Register any relevant gameplay idea as a concept.\n\n## Mode B — Canon-aware production draft\n\nSet the content status to `production draft`. Read the supplied sources before writing.\nClassify each relevant claim as confirmed, proposed or unresolved. Give each confirmed\nclaim its own exact source locator. Preserve each source's authority scope, including\nwhen it describes development data or a bounded verification. Treat new material as a\nproposal and report conflicts or inaccessible evidence as unresolved. Record features\nwith the evidence that supports their actual status. Keep approval independent of\ntruth within the fictional world. Keep reported belief independent of runtime fact.\n\n## Post-generation review and targeted correction\n\nRun a review after the draft is available. Read the draft against the original brief\nand sources. For each confirmed claim, open its cited source and verify the exact\nsubject, claim and scope. A source reference establishes support only when its\ncontents substantiate the claim. Correct claims with inaccurate details. Reclassify\nunsupported claims as proposals when the brief permits them or as unresolved when\nevidence or a decision is missing.\n\nFor a controlled comparison, compare both inputs and both drafts. Preserve unrelated\nconditions and content that still follows from them. Follow the changed condition\nthrough facilities, livelihoods, resident occupations and ordinary activities. Trace\neach changed consequence to a supplied premise and qualify dependencies if support\nis uncertain. Check that every implementation claim carries the appropriate evidence.\n\nCorrect the affected records and their dependent consequences. Preserve the original\ndrafts and retain unrelated material that passed review. Record the changes, evidence\nand remaining questions separately. Recheck the revised output for source support,\ncausal consistency and the requested output format. Use that reviewed result for\ndirector approval.\n\n## Output\n\nFor JSON, return exactly three top-level keys: `metadata`, `domains`, and `validation`.\nPut every metadata field inside `metadata`. Use `WF-01` through `WF-07` as the domain keys.\nUse an empty object for a domain with no content in scope. Keep related facts and\nknowledge records in separate lists under WF-05 when needed. Use `WF-07.features`\nfor feature records. Each feature includes its name, an intended level or list of\nlevels and one actual status. Include evidence when the status requires it.\n\nFollow any additional output fields the caller requests. Keep explanations short.\nIn `validation` record only material conflicts, assumptions, dependencies and unresolved\nquestions. Present the output as authoring material for review.\n"
+    },
+    "generation_options": {
+      "initial": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 850,
+        "num_gpu": 24
+      },
+      "mode_b_retry": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 1500,
+        "num_gpu": 24
+      }
+    },
+    "catalog_checks": {
+      "fixed_counts": [
+        6,
+        6,
+        12,
+        12
+      ],
+      "fixed_road_distance_km": 10,
+      "seeded_witnesses": [
+        {
+          "seed_hex": "3333333333333333333333333333333333333333333333333333333333333333",
+          "capital_id": "place:p0-a",
+          "capital": "물버들",
+          "capital_role": "수도",
+          "road_distance_km": 45
+        },
+        {
+          "seed_hex": "4444444444444444444444444444444444444444444444444444444444444444",
+          "capital_id": "place:p0-a",
+          "capital": "물버들",
+          "capital_role": "수도",
+          "road_distance_km": 84
+        }
+      ]
+    },
+    "cases": [
+      {
+        "case_id": "reedwater-cargo-available",
+        "input": {
+          "mode": "A",
+          "world": "Reedwater Crossing",
+          "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+          "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help.",
+          "fixed_conditions": {
+            "climate": "temperate",
+            "agriculture": "fertile grain fields",
+            "fishing": "small local fishing boats can operate",
+            "technology": "simple wooden boats, wagons and customary craft tools",
+            "culture": "families share harvest and landing maintenance",
+            "road": "a usable wagon road connects the same regional market",
+            "trade_demand": "regular grain freight to the regional market",
+            "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+            "road_capacity": "routine loads are possible, surge capacity is unknown"
+          },
+          "output_requirements": "Return concise JSON under 180 words, using the template envelope. In WF-03 use fixed_conditions (copy exactly), cargo_navigation_available (copy), main_freight_mode, livelihoods, facilities, resident_occupations and daily_routines. Keep one item about shared life and one directly about freight in each of the four lists. Write one short phrase per item. In WF-07 use one feature with name, intended_representation and actual_status. Use empty objects for irrelevant domains. Use the term concept only for proposed features in this reference example.",
+          "cargo_navigation_available": true,
+          "stage": "draft for a subsequent review"
+        },
+        "generation": {
+          "input_sha256": "cc0bf5da0960bdb70e6d0f201f5c34e6d44fab3b83828bc5993673913163757d",
+          "raw_sha256": "332ce3030f34520761bf616c941af69fab782fa097b258ef2a9f2838c538ea38",
+          "prompt_tokens": 2186,
+          "generated_tokens": 679,
+          "stop_reason": "stop"
+        },
+        "raw_model_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reedwater Crossing",
+            "mode": "A",
+            "scope": "One river settlement, one season. Describe an ordinary week.",
+            "content_status": "non-canonical reference",
+            "unresolved_questions": [
+              "What specific crops are grown in the fertile grain fields?"
+            ]
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "A small, close-knit settlement where families work together to support local trade and mutual aid.",
+              "player_experience": "Experience the daily rhythms of a temperate river town, where residents rely on each other and the river for their livelihoods."
+            },
+            "WF-02": {
+              "fundamental_laws": [
+                {
+                  "ID": "FL-01",
+                  "statement": "The river is the primary trade route for grain and goods.",
+                  "truth": "true",
+                  "approval": "draft",
+                  "canonical_scope": "local"
+                }
+              ]
+            },
+            "WF-03": {
+              "fixed_conditions": {
+                "climate": "temperate",
+                "agriculture": "fertile grain fields",
+                "fishing": "small local fishing boats can operate",
+                "technology": "simple wooden boats, wagons and customary craft tools",
+                "culture": "families share harvest and landing maintenance",
+                "road": "a usable wagon road connects the same regional market",
+                "trade_demand": "regular grain freight to the regional market",
+                "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+                "road_capacity": "routine loads are possible, surge capacity is unknown"
+              },
+              "cargo_navigation_available": true,
+              "main_freight_mode": "river",
+              "livelihoods": [
+                "Farming families grow wheat and barley for local consumption and trade.",
+                "Fishermen catch trout and catfish for local markets."
+              ],
+              "facilities": [
+                "Shared barns store harvested grain and tools.",
+                "River landing for unloading and loading goods."
+              ],
+              "resident_occupations": [
+                "Farmers tend the fields and manage livestock.",
+                "Fishermen maintain their boats and nets."
+              ],
+              "daily_routines": [
+                "Families gather to share the harvest and plan maintenance tasks.",
+                "Boats navigate the river to transport grain to the market."
+              ]
+            },
+            "WF-04": {},
+            "WF-05": {},
+            "WF-06": {},
+            "WF-07": {
+              "features": [
+                {
+                  "name": "River Navigation",
+                  "intended_representation": "L3",
+                  "actual_status": "implemented"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [
+              "The river is navigable and usable for regular freight."
+            ],
+            "dependencies": [
+              "The road and river landing must be maintained for routine trade."
+            ],
+            "unresolved_questions": [
+              "What specific crops are grown in the fertile grain fields?"
+            ]
+          }
+        },
+        "reviewed_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reedwater Crossing",
+            "mode": "A",
+            "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+            "content_status": "non-canonical reference"
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "A small, close-knit settlement where families work together to support local trade and mutual aid.",
+              "player_experience": "Experience the daily rhythms of a temperate river town, focusing on the shared life and local commerce."
+            },
+            "WF-02": {},
+            "WF-03": {
+              "fixed_conditions": {
+                "climate": "temperate",
+                "agriculture": "fertile grain fields",
+                "fishing": "small local fishing boats can operate",
+                "technology": "simple wooden boats, wagons and customary craft tools",
+                "culture": "families share harvest and landing maintenance",
+                "road": "a usable wagon road connects the same regional market",
+                "trade_demand": "regular grain freight to the regional market",
+                "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+                "road_capacity": "routine loads are possible, surge capacity is unknown"
+              },
+              "cargo_navigation_available": true,
+              "main_freight_mode": "river",
+              "freight_choice_status": "proposed",
+              "livelihoods": [
+                "Grain farming and small-boat fishing.",
+                "Grain freight by boat to the market's river landing."
+              ],
+              "facilities": [
+                "Shared grain store and local fishing landing.",
+                "A proposed cargo landing with sack staging."
+              ],
+              "resident_occupations": [
+                "Grain farmers and small-boat fishers.",
+                "Grain boat crews and dock loaders."
+              ],
+              "daily_routines": [
+                "Families share harvest work and maintain the fishing landing.",
+                "Load grain sacks onto cargo boats."
+              ]
+            },
+            "WF-04": {
+              "custom": "Families share harvest and landing maintenance."
+            },
+            "WF-05": {},
+            "WF-06": {
+              "preserve": "Shared conditions and the same destination market."
+            },
+            "WF-07": {
+              "features": [
+                {
+                  "name": "Freight work",
+                  "intended_representation": [
+                    "L1",
+                    "L2"
+                  ],
+                  "actual_status": "concept only"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [
+              "Shorter navigable river route preferred."
+            ],
+            "dependencies": [
+              "Regular trade depends on usable transport and loading."
+            ],
+            "unresolved_questions": [
+              "Road capacity under surge demand."
+            ]
+          }
+        },
+        "review_changes": [
+          "WF-01/02/04: Preserve the rural premise, keep the common experience stable, and put shared work in social custom.",
+          "WF-03: Keep the nine inputs verbatim. Preserve farming, local fishing, shared storage and their ordinary work in both drafts.",
+          "WF-03: Add the missing cargo livelihood and crew, tie sack staging and loading to the existing shorter river path.",
+          "WF-06/07: Keep market and background stable, and record proposed freight as a concept.",
+          "Validation: Remove an incidental crop-species question and leave road surge capacity open."
+        ]
+      },
+      {
+        "case_id": "reedwater-cargo-unavailable",
+        "input": {
+          "mode": "A",
+          "world": "Reedwater Crossing",
+          "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+          "creative_direction": "Grounded small fantasy settlement. Character through ordinary work, trade and mutual help.",
+          "fixed_conditions": {
+            "climate": "temperate",
+            "agriculture": "fertile grain fields",
+            "fishing": "small local fishing boats can operate",
+            "technology": "simple wooden boats, wagons and customary craft tools",
+            "culture": "families share harvest and landing maintenance",
+            "road": "a usable wagon road connects the same regional market",
+            "trade_demand": "regular grain freight to the regional market",
+            "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+            "road_capacity": "routine loads are possible, surge capacity is unknown"
+          },
+          "output_requirements": "Return concise JSON under 180 words, using the template envelope. In WF-03 use fixed_conditions (copy exactly), cargo_navigation_available (copy), main_freight_mode, livelihoods, facilities, resident_occupations and daily_routines. Keep one item about shared life and one directly about freight in each of the four lists. Write one short phrase per item. In WF-07 use one feature with name, intended_representation and actual_status. Use empty objects for irrelevant domains. Use the term concept only for proposed features in this reference example.",
+          "cargo_navigation_available": false,
+          "stage": "draft for a subsequent review"
+        },
+        "generation": {
+          "input_sha256": "b9e6c5051f7090d48de24a92b34005285ef39166c2566865ed7ad53be09192fd",
+          "raw_sha256": "2a305dd1a4c9bc1ecdb1379d4073dbcebf11fa2697753dfcbc3b6372fc415cc0",
+          "prompt_tokens": 2186,
+          "generated_tokens": 729,
+          "stop_reason": "stop"
+        },
+        "raw_model_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reedwater Crossing",
+            "mode": "A",
+            "scope": "One river settlement, one season. Describe an ordinary week.",
+            "content_status": "non-canonical reference",
+            "unresolved_questions": [
+              "What specific crops are grown in the fertile grain fields?"
+            ]
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "A small, close-knit settlement where families work together to support local trade and mutual aid.",
+              "player_experience": "Experience the daily rhythms of a temperate river town, focusing on the shared life and local commerce."
+            },
+            "WF-02": {
+              "fundamental_laws": {
+                "fixed_conditions": {
+                  "climate": "temperate",
+                  "agriculture": "fertile grain fields",
+                  "fishing": "small local fishing boats can operate",
+                  "technology": "simple wooden boats, wagons and customary craft tools",
+                  "culture": "families share harvest and landing maintenance",
+                  "road": "a usable wagon road connects the same regional market",
+                  "trade_demand": "regular grain freight to the regional market",
+                  "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+                  "road_capacity": "routine loads are possible, surge capacity is unknown"
+                }
+              }
+            },
+            "WF-03": {
+              "environment": {
+                "fixed_conditions": {
+                  "climate": "temperate",
+                  "agriculture": "fertile grain fields",
+                  "fishing": "small local fishing boats can operate",
+                  "technology": "simple wooden boats, wagons and customary craft tools",
+                  "culture": "families share harvest and landing maintenance",
+                  "road": "a usable wagon road connects the same regional market",
+                  "trade_demand": "regular grain freight to the regional market",
+                  "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+                  "road_capacity": "routine loads are possible, surge capacity is unknown"
+                }
+              },
+              "civilization_and_environment": {
+                "livelihoods": [
+                  "harvesting crops",
+                  "fishing in local waters"
+                ],
+                "facilities": [
+                  "shared grain storage",
+                  "common fishing boats"
+                ],
+                "resident_occupations": [
+                  "farmer",
+                  "fisherman"
+                ],
+                "daily_routines": [
+                  "harvesting and storing crops",
+                  "fishing and maintaining boats"
+                ]
+              }
+            },
+            "WF-04": {},
+            "WF-05": {
+              "facts": [],
+              "claims": [],
+              "rules": []
+            },
+            "WF-06": {
+              "generation_boundaries": {
+                "proposed_features": [
+                  "harvesting and storing crops",
+                  "fishing and maintaining boats"
+                ]
+              }
+            },
+            "WF-07": {
+              "features": [
+                {
+                  "name": "harvesting and storing crops",
+                  "intended_representation": "L2",
+                  "actual_status": "implemented"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [],
+            "dependencies": [],
+            "unresolved_questions": [
+              "What specific crops are grown in the fertile grain fields?"
+            ]
+          }
+        },
+        "reviewed_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reedwater Crossing",
+            "mode": "A",
+            "scope": "One river settlement, one season. Describe an ordinary week. Avoid additional geography.",
+            "content_status": "non-canonical reference"
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "A small, close-knit settlement where families work together to support local trade and mutual aid.",
+              "player_experience": "Experience the daily rhythms of a temperate river town, focusing on the shared life and local commerce."
+            },
+            "WF-02": {},
+            "WF-03": {
+              "fixed_conditions": {
+                "climate": "temperate",
+                "agriculture": "fertile grain fields",
+                "fishing": "small local fishing boats can operate",
+                "technology": "simple wooden boats, wagons and customary craft tools",
+                "culture": "families share harvest and landing maintenance",
+                "road": "a usable wagon road connects the same regional market",
+                "trade_demand": "regular grain freight to the regional market",
+                "market_access": "the same market has a road gate and a river landing. The river route is shorter if it is usable",
+                "road_capacity": "routine loads are possible, surge capacity is unknown"
+              },
+              "cargo_navigation_available": false,
+              "main_freight_mode": "road",
+              "freight_choice_status": "proposed",
+              "livelihoods": [
+                "Grain farming and small-boat fishing.",
+                "Grain freight by wagon to the market's road gate."
+              ],
+              "facilities": [
+                "Shared grain store and local fishing landing.",
+                "Proposed covered roadside sack staging by the grain store."
+              ],
+              "resident_occupations": [
+                "Grain farmers and small-boat fishers.",
+                "Wagon drivers and sack porters."
+              ],
+              "daily_routines": [
+                "Families share harvest work and maintain the fishing landing.",
+                "Load sacks onto wagons for the market road."
+              ]
+            },
+            "WF-04": {
+              "custom": "Families share harvest and landing maintenance."
+            },
+            "WF-05": {},
+            "WF-06": {
+              "preserve": "Shared conditions and the same destination market."
+            },
+            "WF-07": {
+              "features": [
+                {
+                  "name": "Freight work",
+                  "intended_representation": [
+                    "L1",
+                    "L2"
+                  ],
+                  "actual_status": "concept only"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [],
+            "dependencies": [
+              "Regular trade depends on usable transport and loading."
+            ],
+            "unresolved_questions": [
+              "Road capacity under surge demand."
+            ]
+          }
+        },
+        "review_changes": [
+          "WF-01/02/04: Preserve the rural premise, keep the common experience stable, and put shared work in social custom.",
+          "WF-03: Keep the nine inputs verbatim. Preserve farming, local fishing, shared storage and their ordinary work in both drafts.",
+          "WF-03: Restore the omitted cargo condition and add regular wagon trade, roadside staging, wagon jobs and loading.",
+          "WF-06/07: Keep market and background stable, and record proposed freight as a concept.",
+          "Validation: Remove an incidental crop-species question and leave road surge capacity open."
+        ]
+      },
+      {
+        "case_id": "mulbeodeul-mode-b",
+        "input": {
+          "mode": "B",
+          "world": "Reverie Saga",
+          "scope": "Authoring foundation of the existing Mulbeodeul area. English prose, preserve Korean place names.",
+          "creative_direction": "Everyday village work and supply needs. Treat rural settlement details as proposals.",
+          "supplied_sources": [
+            {
+              "locator": "content/worlds/development-world-v1.json",
+              "scope": "fixed development catalog",
+              "evidence": "Six continents, six countries, twelve places and twelve routes. Place place:p0-a is 물버들, role 수도 (capital). The road to place:p0-b 여울항 is 10 km in this fixed catalog."
+            },
+            {
+              "locator": "src/domain/world.py:290",
+              "scope": "seeded world generator",
+              "evidence": "The authored regional profile supplies the same capital name and role for place:p0-a. Road distances vary by seed."
+            },
+            {
+              "locator": "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:5",
+              "scope": "bounded editor and pipe verification",
+              "evidence": "The merchant and courier support the confirmed supply interactions in the local village."
+            },
+            {
+              "locator": "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:5",
+              "scope": "bounded editor and pipe verification",
+              "evidence": "A supply delivery restored the road, and the established supply cycle later filled the market stock. Reopening retained that state."
+            }
+          ],
+          "provisional_brief": "A small mountain settlement with limited farmland, a general store and possible blacksmith equipment repair.",
+          "open_question": "Is the intended mountain village a district of the capital or a separate place?",
+          "output_requirements": "Return concise JSON under 210 words using the template envelope. In WF-05 use confirmed, proposed, unresolved. Report one confirmed claim each about the fixed catalog counts, fixed place role, seeded role and fixed road endpoints/distance. Include source and scope per claim. Keep open_question unresolved. In WF-07 give separate status for the two verified supply features and for equipment repair. Use empty objects for irrelevant domains. Treat rural setting details as proposals.",
+          "stage": "draft for a subsequent review"
+        },
+        "generation": {
+          "input_sha256": "12c17f37ec236eb7a1131c7c9d6e53a393e6990e8c355ed60251e289cd58935c",
+          "raw_sha256": "bea0760e0155c533cfbda56de850a060cd35f8bb8bd6e1d2febd7a5ff180e5d2",
+          "prompt_tokens": 2348,
+          "generated_tokens": 1266,
+          "stop_reason": "stop"
+        },
+        "raw_model_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reverie Saga",
+            "mode": "B",
+            "scope": "Mulbeodeul area",
+            "content_status": "production draft",
+            "unresolved_questions": [
+              "Is the intended mountain village a district of the capital or a separate place?"
+            ]
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "A small mountain village with limited farmland, a general store, and potential blacksmith equipment repair services.",
+              "player_experience": "Everyday village work and supply needs."
+            },
+            "WF-02": {
+              "fundamental_laws": [
+                {
+                  "rule_id": "place:p0-a",
+                  "statement": "물버들 is the capital of the region.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "development-world-v1.json",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "rule_id": "place:p0-b",
+                  "statement": "The road to 여울항 is 10 km.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "development-world-v1.json",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "rule_id": "seeded_role",
+                  "statement": "The authored regional profile supplies the same capital name and role for place:p0-a.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "seeded world generator",
+                  "source": "src/domain/world.py:290"
+                }
+              ]
+            },
+            "WF-03": {
+              "environment": {
+                "settlements": [
+                  {
+                    "name": "물버들",
+                    "role": "수도 (capital)"
+                  }
+                ],
+                "resources": [
+                  {
+                    "name": "farmland",
+                    "availability": "limited"
+                  },
+                  {
+                    "name": "general store",
+                    "availability": "present"
+                  },
+                  {
+                    "name": "blacksmith equipment repair",
+                    "availability": "proposed"
+                  }
+                ]
+              }
+            },
+            "WF-04": {
+              "history_and_society": {
+                "institutions": [
+                  {
+                    "name": "general store",
+                    "function": "supply and trade"
+                  },
+                  {
+                    "name": "blacksmith",
+                    "function": "equipment repair"
+                  }
+                ]
+              }
+            },
+            "WF-05": {
+              "facts_and_claims": [
+                {
+                  "claim_id": "place:p0-a",
+                  "statement": "물버들은 수도입니다.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "development-world-v1.json",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "claim_id": "place:p0-b",
+                  "statement": "여울항까지의 거리는 10km입니다.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "development-world-v1.json",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "claim_id": "seeded_role",
+                  "statement": "물버들의 역할은 수도입니다.",
+                  "truth": "true",
+                  "approval": "approved",
+                  "canonical_scope": "seeded world generator",
+                  "source": "src/domain/world.py:290"
+                }
+              ],
+              "knowledge_and_beliefs": [
+                {
+                  "holder": "resident",
+                  "referenced_claim": "place:p0-a",
+                  "understanding": "물버들은 수도입니다.",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "holder": "resident",
+                  "referenced_claim": "place:p0-b",
+                  "understanding": "여울항까지의 거리는 10km입니다.",
+                  "source": "content/worlds/development-world-v1.json"
+                },
+                {
+                  "holder": "resident",
+                  "referenced_claim": "seeded_role",
+                  "understanding": "물버들의 역할은 수도입니다.",
+                  "source": "src/domain/world.py:290"
+                }
+              ]
+            },
+            "WF-06": {
+              "generation_boundaries": {
+                "proposed_changes": [
+                  {
+                    "scope": "Mulbeodeul area",
+                    "details": "Limited farmland, general store, and potential blacksmith equipment repair."
+                  }
+                ]
+              }
+            },
+            "WF-07": {
+              "features": [
+                {
+                  "name": "supply delivery",
+                  "intended_level": "L4",
+                  "actual_status": "implemented",
+                  "evidence": "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:5"
+                },
+                {
+                  "name": "market recovery",
+                  "intended_level": "L4",
+                  "actual_status": "implemented",
+                  "evidence": "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:5"
+                },
+                {
+                  "name": "blacksmith equipment repair",
+                  "intended_level": "L3",
+                  "actual_status": "concept only",
+                  "evidence": "provisional_brief"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [],
+            "dependencies": [],
+            "unresolved_questions": [
+              "Is the intended mountain village a district of the capital or a separate place?"
+            ]
+          }
+        },
+        "prior_attempt": {
+          "generation": {
+            "input_sha256": "12c17f37ec236eb7a1131c7c9d6e53a393e6990e8c355ed60251e289cd58935c",
+            "raw_sha256": "4e9464bac44e053e1729ec503796f1e9976380f395f1f4854a5abbdf16581eec",
+            "prompt_tokens": 2348,
+            "generated_tokens": 850,
+            "stop_reason": "length"
+          },
+          "raw_response": "{\n  \"metadata\": {\n    \"template_version\": \"0.2\",\n    \"world_id\": \"Reverie Saga\",\n    \"mode\": \"B\",\n    \"scope\": \"Mulbeodeul area\",\n    \"content_status\": \"production draft\",\n    \"unresolved_questions\": [\"Is the intended mountain village a district of the capital or a separate place?\"]\n  },\n  \"domains\": {\n    \"WF-01\": {\n      \"core_premise\": \"A small mountain village with limited farmland, a general store, and potential blacksmith equipment repair services.\",\n      \"player_experience\": \"Everyday village work and supply needs.\"\n    },\n    \"WF-02\": {\n      \"fundamental_laws\": [\n        {\n          \"rule_id\": \"place:p0-a\",\n          \"statement\": \"물버들 is the capital of the region.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"development-world-v1.json\",\n          \"source\": \"content/worlds/development-world-v1.json\"\n        },\n        {\n          \"rule_id\": \"place:p0-b\",\n          \"statement\": \"The road to 여울항 is 10 km.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"development-world-v1.json\",\n          \"source\": \"content/worlds/development-world-v1.json\"\n        },\n        {\n          \"rule_id\": \"seeded_role\",\n          \"statement\": \"The authored regional profile supplies the same capital name and role for place:p0-a.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"seeded world generator\",\n          \"source\": \"src/domain/world.py:290\"\n        }\n      ]\n    },\n    \"WF-03\": {\n      \"environment\": {\n        \"settlements\": [\n          {\n            \"name\": \"물버들\",\n            \"role\": \"수도 (capital)\"\n          }\n        ],\n        \"resources\": [\n          {\n            \"type\": \"farmland\",\n            \"availability\": \"limited\"\n          },\n          {\n            \"type\": \"general store\",\n            \"availability\": \"present\"\n          },\n          {\n            \"type\": \"blacksmith equipment repair\",\n            \"availability\": \"possible\"\n          }\n        ]\n      }\n    },\n    \"WF-04\": {\n      \"history_and_society\": {\n        \"institutions\": [\n          {\n            \"name\": \"general store\",\n            \"function\": \"supply and trade\"\n          },\n          {\n            \"name\": \"blacksmith\",\n            \"function\": \"equipment repair\"\n          }\n        ]\n      }\n    },\n    \"WF-05\": {\n      \"facts_and_claims\": [\n        {\n          \"claim_id\": \"place:p0-a\",\n          \"statement\": \"물버들은 수도입니다.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"development-world-v1.json\",\n          \"source\": \"content/worlds/development-world-v1.json\"\n        },\n        {\n          \"claim_id\": \"place:p0-b\",\n          \"statement\": \"여울항까지의 거리는 10km입니다.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"development-world-v1.json\",\n          \"source\": \"content/worlds/development-world-v1.json\"\n        },\n        {\n          \"claim_id\": \"seeded_role\",\n          \"statement\": \"물버들의 역할은 수도입니다.\",\n          \"truth\": \"true\",\n          \"approval\": \"approved\",\n          \"canonical_scope\": \"seeded world generator\",\n          \"source\": \"src/domain/world.py:290\"\n        }\n      ],\n      \"knowledge_and_beliefs\": [\n        {\n          \"holder\": \"resident\",\n          \"referenced_claim\": \"place:p0-a\",\n          \"understanding\": \"물버들은 수도입니다.\",\n          \"information_type\": \"fact\",\n          \"source\": \"content/worlds/development-world-v1.json\",\n\n"
+        },
+        "reviewed_output": {
+          "metadata": {
+            "template_version": "0.2",
+            "world_id": "Reverie Saga",
+            "mode": "B",
+            "scope": "Authoring foundation of the existing Mulbeodeul area. English prose, preserve Korean place names.",
+            "content_status": "production draft",
+            "approval": "draft"
+          },
+          "domains": {
+            "WF-01": {
+              "core_premise": "Mulbeodeul-area settlement and supply authoring study.",
+              "player_experience": "Everyday village work and supply needs."
+            },
+            "WF-02": {},
+            "WF-03": {
+              "place_reference": "See the scoped capital and fixed road records in WF-05."
+            },
+            "WF-04": {},
+            "WF-05": {
+              "confirmed": [
+                {
+                  "id": "development-world-counts",
+                  "statement": "Six continents, six countries, twelve major places and twelve routes.",
+                  "truth": "true",
+                  "approval": "draft",
+                  "scope": "fixed development catalog",
+                  "source": "content/worlds/development-world-v1.json:1",
+                  "evidence_locator": "continents, countries, places and routes arrays",
+                  "modification_authority": "director approval for production canon"
+                },
+                {
+                  "id": "mulbeodeul-fixed-role",
+                  "statement": "place:p0-a is 물버들, 수도 (capital) of country:k0.",
+                  "truth": "true",
+                  "approval": "draft",
+                  "scope": "fixed development catalog",
+                  "source": "content/worlds/development-world-v1.json:1",
+                  "evidence_locator": "places record with id place:p0-a",
+                  "modification_authority": "director approval for production canon"
+                },
+                {
+                  "id": "mulbeodeul-seeded-role",
+                  "statement": "place:p0-a uses the authored name 물버들 and role 수도 regardless of seed.",
+                  "truth": "true",
+                  "approval": "draft",
+                  "scope": "seeded world generator",
+                  "source": "src/domain/world.py:290",
+                  "evidence_locator": "PROFILES[0].capital and generate_world Place construction",
+                  "modification_authority": "director approval for production canon"
+                },
+                {
+                  "id": "mulbeodeul-fixed-road",
+                  "statement": "A 10 km road connects 물버들 (place:p0-a) and 여울항 (place:p0-b).",
+                  "truth": "true",
+                  "approval": "draft",
+                  "scope": "fixed development catalog",
+                  "source": "content/worlds/development-world-v1.json:1",
+                  "evidence_locator": "places endpoint records and routes record for place:p0-a to place:p0-b",
+                  "modification_authority": "director approval for production canon"
+                }
+              ],
+              "proposed": [
+                "Mountain settlement with limited farmland and a general store.",
+                "Possible blacksmith equipment repair."
+              ],
+              "unresolved": [
+                "Is the intended mountain village a district of the capital or a separate place?"
+              ]
+            },
+            "WF-06": {
+              "preserve": "Place IDs, capital role, scoped route evidence and existing supply mechanics.",
+              "may_propose": "Everyday village livelihoods and facilities."
+            },
+            "WF-07": {
+              "features": [
+                {
+                  "name": "Merchant and courier supply interaction and committed delivery",
+                  "intended_representation": [
+                    "L1",
+                    "L3"
+                  ],
+                  "actual_status": "validated",
+              "evidence": "docs/reviews/RS-OWN-UNITY_VILLAGE_SUPPLY_EXECUTION_2026-11-08.md:11",
+                  "evidence_scope": "Authored line, confirmation and delivery in editor/pipe integration."
+                },
+                {
+                  "name": "Later market stock recovery after road restoration",
+                  "intended_representation": [
+                    "L2",
+                    "L3"
+                  ],
+                  "actual_status": "validated",
+                  "evidence": "docs/reviews/RS-OWN-UNITY_MARKET_RECOVERY_EXECUTION_2026-11-08.md:7",
+                  "evidence_scope": "Road restored at tick 31, stock refilled at tick 40 and retained after reopen."
+                },
+                {
+                  "name": "Blacksmith equipment repair",
+                  "intended_representation": [
+                    "L3"
+                  ],
+                  "actual_status": "concept only"
+                }
+              ]
+            }
+          },
+          "validation": {
+            "material_conflicts": [],
+            "assumptions": [],
+            "dependencies": [],
+            "unresolved_questions": [
+              "Is the intended mountain village a district of the capital or a separate place?"
+            ]
+          }
+        },
+        "review_changes": [
+          "WF-01/03/04/05: Reclassify the rural detail as a proposal and preserve the capital-versus-separate-settlement question.",
+          "WF-02/05: Move scoped observations out of fundamental laws. Add the missing catalog counts, add exact road endpoints, and qualify fixed versus seeded facts.",
+          "WF-05: Remove attributed resident knowledge. Source records establish world data and do not establish any person's beliefs.",
+          "WF-07: Match each status to its historical evidence and scope. Keep proposed equipment repair at concept only."
+        ]
+      }
+    ]
+  }
+}
