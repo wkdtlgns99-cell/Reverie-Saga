@@ -9,10 +9,23 @@ and [shared rulebook](../rulebook.md).
 
 Establish the initial world-wide structure, the laws that constrain growth, and
 the causes that make this setting distinctive. Use the brief's language, scope,
-creative direction, accepted inputs and exact source pins. Magic exists in a
-Reverie Saga world. Let its visibility, availability and methods follow the
-setting. A magic system or a universal magic resource need only be named when
-the premise calls for it.
+creative direction, accepted inputs and exact source pins.
+
+Apply the [starting-world requirements](../../docs/MASTER_GAME_ARCHITECTURE.md#06-starting-world-requirements--2026-12-05).
+Keep the overall genre in `WF-01` as classic medieval sword-and-sorcery fantasy.
+Dark fantasy and science fantasy are excluded as the overall starting genre.
+Bound extreme flooded or lava-dominated terrain to identified continents,
+regions or landforms in the geography. Record objective starting existence of
+magic, gods, souls and mana in `WF-05.initial_world_facts`. Let the setting
+determine their visibility, availability and particulars. Independent magic
+systems may use resources other than mana if applicable laws allow.
+
+Author setting-specific `WF-02.fundamental_laws` where useful. Keep their
+statements and exceptions fixed during play. A world law's exception must be
+defined before play and apply to the case. Initial existence stays true as a
+historical fact even when a lawful later event kills a god, removes mana or
+ends magic. Report a contradictory initial fact or incompatible genre in the
+companion and leave the candidate in review.
 
 - **Mode A** creates an independent `non-canonical reference` with a stable
   world ID. Fictional truth within the example can be confirmed while approval
@@ -31,11 +44,11 @@ compatible room for peaceful work, discovery, diplomacy and other stories.
 
 | Domain | Include |
 |---|---|
-| `WF-01` Identity | Premise, player experience and optional creative direction, genre, themes, overall atmosphere and key references. |
+| `WF-01` Identity | Required common starting genre, premise and player experience. Optionally add creative direction, themes, overall atmosphere and key references. |
 | `WF-02` Laws | Foundational constraints and defaults, scoped conditions, limits, consequences and explicit exceptions. Include world-scale cosmology, metaphysics, natural cycles and qualitative power where useful. System-specific magic, species biology, deity identity details and calendars go to their respective owners. |
 | `WF-03` Geography and civilization | Broad arrangement, exceptional connections, technological paradigms or shared ecology/climate. Summarize world-scale trade dependencies and cite their owners. Cite a primary reserve currency only when established. Leave routes, local significance classifications and economics to their owners. |
 | `WF-04` Initial era and dynamics | Optional era ID and world-scale conditions at the baseline. Refer to the appropriate owners for detailed history, social definitions, diplomacy, exact dates and later events. |
-| `WF-05` Canon and knowledge | Distinguish objective truth, editorial approval, visibility and attributed collective perspectives. Keep a world-level unresolved proposition undetermined. Mark deliberately open questions with editorial resolution authority. Reference independently owned narrative content only when foundational. |
+| `WF-05` Canon and knowledge | Provide all four required initial existence facts. Distinguish objective truth, editorial approval, visibility and attributed collective perspectives. Keep deliberately open questions undetermined and assign editorial resolution authority. |
 | `WF-06` Foundational references | Reserve exact typed IDs with name, foundational reason and visibility only where the baseline needs the identity before detail exists. Cite already resolved IDs through the correct relationship and pin their sources in the companion. |
 
 Only declare a closed initial roster when an authorized confirmed fact explicitly
@@ -63,7 +76,7 @@ their owner and preserve the original IDs.
 
 Draft the world and its companion as distinct JSON documents. Use
 `template_version: "1.2"`. Include all world domain keys `WF-01` through
-`WF-06`, with `{}` in unused domains. Use required fields and omit unused
+`WF-06`, with `{}` for unused domains that have no required fields. Use required fields and omit unused
 optional fields. The companion requires `world_ref` and `validation`; use
 empty arrays for the review fields with no entries.
 

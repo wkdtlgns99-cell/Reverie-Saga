@@ -2,9 +2,11 @@
 
 Purpose: canonical product requirements. Engineering constraints: [v2.6 prompt](ASTRA_ENGINE_ARCHITECTURE_PROMPT_v2.6_AI_PRODUCED_RPG_EN.md).
 Format: structured English for all AI-facing material;only essential human-facing notices/decisions/actions in concise Korean. No parallel Korean technical translation;preserve Korean player/source data. The director-authorized [Korean game progress companion](../GAME_SYSTEM_SUMMARY_KO.md) is a human-facing exception and follows the prompt's **Korean Game Progress Companion** rule. Follow the prompt's **AI Documentation Format** rule.
-Updated 2026-12-03. Requirements and plans are distinct from runtime-completion evidence.
+Updated 2026-12-05. Requirements and plans are distinct from runtime-completion evidence.
 
 ## Current Project Overrides
+
+- Director 2026-12-05 confirmed the [starting-world requirements](#06-starting-world-requirements--2026-12-05).
 
 - Director 2026-12-03 approved the [presentation plan](#05-director-presentation-direction--2026-12-03). Use it for current graphics planning and keep the previous 2D presentation as the verified prototype baseline.
 - Director 2026-11-05 approved [Option C](PRODUCT_DIRECTION_2026-11-05.md). Ship a complete authored base game without additional AI payment, plus optional state-grounded free-form conversations. API payment/access remains HOLD. The original transport and data ownership sequence is recorded in that decision. Consult [BACKLOG](../BACKLOG.md) for current delivery and qualification status.
@@ -95,6 +97,20 @@ Except for the superseding2026-11-05 Option C/payment decision,this clarificatio
 - Keep Python authoritative and SQLite persistence under existing contracts. The authored base game ships approved assets. Generate or import optional runtime model, motion or VFX files only if a separate feature is approved and qualified. Payment, provider access and reuse of player-generated content in the official library remain HOLD. Option C and the gameplay decisions in §0.4 still apply.
 
 [Rendering, modular assets and loading](RENDERING_AND_ASSET_LOADING_PLAN.md) · [AI and production tool candidates](AI_ASSET_PRODUCTION_CATALOG.md) · [URP migration draft](work_orders/RS-PRESENT-URP_MIGRATION.md)
+
+### 0.6 Starting World Requirements — 2026-12-05
+
+- Every starting world is classic medieval sword-and-sorcery fantasy, with
+  magic native to the setting. Dark fantasy and science fantasy are excluded
+  as overall starting genres. Flooded lands, lava-dominated terrain and other
+  extreme environments can occur within bounded continents, regions or landforms.
+- Magic, gods, souls and mana must actually exist at game start. Their presence
+  is an initial fact. Gods may die, mana may disappear and magic may vanish
+  through events consistent with the world's established laws. Mana's starting
+  existence leaves room for systems using other resources.
+- Each world may author its own fundamental laws. Established laws are immutable
+  during play. An exception must be defined by the owning law before play and
+  apply to the case at hand. There are no additional universal in-world laws.
 
 ## 1. Game Vision
 

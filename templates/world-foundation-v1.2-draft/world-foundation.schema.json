@@ -68,13 +68,13 @@
     },
     "world_identity": {
       "type": "object",
-      "required": ["premise", "player_experience"],
+      "required": ["premise", "player_experience", "genre"],
       "additionalProperties": false,
       "properties": {
         "premise": {"$ref": "#/$defs/text"},
         "player_experience": {"$ref": "#/$defs/text"},
         "creative_direction": {"$ref": "#/$defs/text"},
-        "genre": {"$ref": "#/$defs/text"},
+        "genre": {"const": "classic medieval sword-and-sorcery fantasy"},
         "themes": {"$ref": "#/$defs/text_list"},
         "distinguishing_refs": {"$ref": "#/$defs/id_refs"},
         "overall_atmosphere": {"$ref": "#/$defs/text"}
@@ -93,6 +93,7 @@
     },
     "law": {
       "type": "object",
+      "description": "An established law is immutable during play. Exceptions are defined by the owning law before play.",
       "required": ["id", "name", "statement", "scope", "rule_kind"],
       "additionalProperties": false,
       "properties": {
@@ -132,11 +133,25 @@
     },
     "canon_and_knowledge": {
       "type": "object",
+      "required": ["initial_world_facts"],
       "additionalProperties": false,
       "properties": {
+        "initial_world_facts": {"$ref": "#/$defs/initial_world_facts"},
         "facts_and_claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
         "collective_knowledge": {"type": "array", "items": {"$ref": "#/$defs/collective_knowledge"}},
         "narrative_refs": {"$ref": "#/$defs/id_refs"}
+      }
+    },
+    "initial_world_facts": {
+      "description": "Objective existence at game start only. These facts do not determine current state or impose a universal magic resource.",
+      "type": "object",
+      "required": ["magic", "gods", "souls", "mana"],
+      "additionalProperties": false,
+      "properties": {
+        "magic": {"const": true},
+        "gods": {"const": true},
+        "souls": {"const": true},
+        "mana": {"const": true}
       }
     },
     "claim": {
